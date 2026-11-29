@@ -28,8 +28,24 @@ const faq = [
  
 ];
 
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+
 export default function Section15() {
+  const { locale } = useSiteLanguage();
+  const english = locale === "en";
   const [open, setOpen] = useState<number | null>(null);
+
+  const translations: Record<string, string> = {
+  "Qu'est-ce que CENIV ?": "What is CENIV?",
+  "CENIV est une entité média et créative dynamique, regroupant diverses branches pour offrir des expériences uniques et percutantes.": "CENIV brings together media, publishing, creative services and digital tools for the African diaspora.",
+  "Comment nous contacter ?": "How can I contact you?",
+  "Utilisez notre formulaire de contact ou envoyez un email à notre adresse professionnelle.": "Use our contact form or email us.",
+  "Où trouver nos réseaux ?": "Where can I follow CENIV?",
+  "Nos liens sont disponibles en pied de page pour vous connecter à notre univers.": "Find our links in the social media section.",
+  "Quelle est notre politique ?": "Where can I read your policies?",
+  "Consultez nos mentions légales et notre politique éditoriale pour plus de détails.": "See our legal notice and editorial policy for more details."
+};
+  const translate = (value: string) => english ? translations[value] ?? value : value;
 
   return (
     <section className="relative w-full py-8 md:py-16 flex items-center justify-center overflow-hidden">
@@ -45,7 +61,7 @@ export default function Section15() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7 }}
                 >
-                  Questions Fréquentes
+                  {english ? "Frequently asked questions" : "Questions Fréquentes"}
                 </motion.h2>
               </div>
             </div>
@@ -74,7 +90,7 @@ export default function Section15() {
                       onClick={() => setOpen(open === idx ? null : idx)}
                     >
                       <h4 className="panel-title-edit font-serif text-white text-lg md:text-xl mb-0">
-                        {item.question}
+                        {translate(item.question)}
                       </h4>
                       <div
                         className={`icon-wrapper w-12 h-12 min-w-12 flex items-center justify-center ml-4 rounded-full bg-[#586102] transition-all duration-300 shadow-lg`}
@@ -93,7 +109,7 @@ export default function Section15() {
                   >
                     <div className="panel-body mt-4">
                       <p className="panel-text font-serif text-white text-base md:text-lg mb-0">
-                        {item.answer}
+                        {translate(item.answer)}
                       </p>
                     </div>
                   </div>
