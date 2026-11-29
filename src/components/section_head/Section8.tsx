@@ -5,7 +5,13 @@ import { motion } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
 
 
-import { activities as slides } from "../../data/activities";
+import { activities } from "../../data/activities";
+
+const priority = ["Ceniv Blog", "Ceniv News", "Ceniv Édition"];
+const slides = [
+  ...priority.flatMap(name => activities.filter(activity => activity.name === name)),
+  ...activities.filter(activity => !priority.includes(activity.name)),
+];
 import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 
 export default function Section8() {
