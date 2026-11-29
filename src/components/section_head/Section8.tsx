@@ -1,7 +1,7 @@
 // src/components/section_head/Section8.tsx
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
 
 
@@ -22,6 +22,8 @@ export default function Section8() {
     align: "center"
   });
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
+  const pauseAfterInteraction = useRef<() => void>(() => {});
 
   useEffect(() => {
     if (!emblaApi) return;
@@ -38,13 +40,61 @@ export default function Section8() {
     };
   }, [emblaApi]);
 
+  useEffect(() => {
+    if (!emblaApi || prefersReducedMotion) return;
+
+    let timer: number | undefined;
+    let dragging = false;
+
+    function schedule(delay: number) {
+      window.clearTimeout(timer);
+      if (dragging || document.hidden) return;
+
+      timer = window.setTimeout(() => {
+        emblaApi?.scrollNext();
+        schedule(5000);
+      }, delay);
+    }
+
+    function onPointerDown() {
+      dragging = true;
+      window.clearTimeout(timer);
+    }
+
+    function onPointerUp() {
+      dragging = false;
+      schedule(15000);
+    }
+
+    function onVisibilityChange() {
+      if (document.hidden) dragging = false;
+      schedule(15000);
+    }
+
+    pauseAfterInteraction.current = () => schedule(15000);
+    emblaApi.on("pointerDown", onPointerDown);
+    emblaApi.on("pointerUp", onPointerUp);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    schedule(5000);
+
+    return () => {
+      window.clearTimeout(timer);
+      pauseAfterInteraction.current = () => {};
+      emblaApi.off("pointerDown", onPointerDown);
+      emblaApi.off("pointerUp", onPointerUp);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, [emblaApi, prefersReducedMotion]);
+
   const scrollPrev = () => {
+    pauseAfterInteraction.current();
     if (emblaApi) {
       emblaApi.scrollPrev();
     }
   };
 
   const scrollNext = () => {
+    pauseAfterInteraction.current();
     if (emblaApi) {
       emblaApi.scrollNext();
     }
@@ -97,7 +147,7 @@ export default function Section8() {
                             >{slide.name}</h4>
                             <p className="mb-3 px-3 text-center md:text-left">{english ? slide.en : slide.fr}</p>
                             {slide.url ? (
-                              <a className="mb-4 px-3 text-[#D4A373] underline" href={slide.url} tabIndex={idx === selectedIndex ? 0 : -1}>{english ? "Explore" : "Découvrir"} {slide.name}</a>
+                              <a className="mb-4 px-3 text-[#D4A373] underline" href={slide.url} onClick={() => pauseAfterInteraction.current()} tabIndex={idx === selectedIndex ? 0 : -1}>{english ? "Explore" : "Découvrir"} {slide.name}</a>
                             ) : (
                               <span className="mb-4 px-3 text-white/75">{english ? "In development" : "En préparation"}</span>
                             )}
@@ -159,7 +209,10 @@ export default function Section8() {
                     ? "bg-[#D4A373]" 
                     : "bg-white/30"
                 }`}
-                onClick={() => emblaApi?.scrollTo(index)}
+                onClick={() => {
+                  pauseAfterInteraction.current();
+                  emblaApi?.scrollTo(index);
+                }}
               />
             ))}
           </div>
