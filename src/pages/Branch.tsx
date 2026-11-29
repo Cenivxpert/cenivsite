@@ -38,53 +38,17 @@ const branches = [
           },
         ],
       },
-      {
-        name: "TikTok",
-        playlists: [
-          {
-            title: "Motivation (Shorts)",
-            objective:
-              "Inspirer et créer un lien émotionnel avec le public, en utilisant un format rapide et impactant.",
-          },
-          {
-            title: "Podcasts (Audio & Vidéos)",
-            objective:
-              "Partager des extraits marquants et engageants de vos podcasts complets pour attirer vers la version YouTube.",
-          },
-          {
-            title: "News in 1 Min – Afrique de l’Ouest & Centrale (Shorts)",
-            objective:
-              "Informer de façon rapide et visuelle sur l’actualité régionale.",
-          },
-          {
-            title: "Vibes (Vidéos)",
-            objective:
-              "Partager l’ambiance, les coulisses et les bons moments pour humaniser la marque.",
-          },
-          {
-            title: "CENIV Tips (Shorts)",
-            objective:
-              "Donner de la valeur avec de courts conseils applicables immédiatement.",
-          },
-        ],
-      },
     ],
     live: true,
     audience: "Diaspora, étudiants, stagiaires, professionnels",
     features: [
       "YouTube Short, vidéo format YouTube",
-      "TikTok short, live",
     ],
     links: [
       {
         name: "YouTube",
         url: "https://www.youtube.com/@CENIV-Diaspora",
         icon: "▶️",
-      },
-      {
-        name: "TikTok",
-        url: "http://www.tiktok.com/@cenivdiaspora",
-        icon: "🎵",
       },
     ],
   },

@@ -5,7 +5,6 @@ export default function SocialLinksLarge() {
     { name: 'Twitter (Sky)', url: 'https://twitter.com/ceniv', icon: '/assets/ico/icone_réseaux/ico/twitter_logo.ico' },
     { name: 'LinkedIn (Design, Digital & Communication)', url: 'https://www.linkedin.com/company/ceniv-design-digital-communication', icon: '/assets/ico/icone_réseaux/ico/linkedin_logo.ico' },
     { name: 'YouTube (TV)', url: 'https://www.youtube.com/@CENIV-Diaspora', icon: '/assets/ico/icone_réseaux/ico/youtube_logo.ico' },
-    { name: 'TikTok (TV cfie)', url: 'http://www.tiktok.com/@cenivdiaspora', icon: '/assets/ico/icone_réseaux/ico/tiktok_logo.ico' },
     { name: 'Facebook (News)', url: 'https://www.facebook.com/cenivnews', icon: '/assets/ico/icone_réseaux/ico/facebook_logo.ico' },
     { name: 'Facebook (Albeta Design)', url: 'https://www.facebook.com/CenivAlbetaDesign/', icon: '/assets/ico/icone_réseaux/ico/facebook_logo.ico' },
     { name: 'Instagram (Official)', url: 'https://www.instagram.com/ceniv_official/', icon: '/assets/ico/icone_réseaux/ico/instagram_logo_icon_186894.ico' },

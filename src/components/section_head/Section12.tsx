@@ -41,7 +41,7 @@ export default function Section12() {
                 transition={{ duration: 0.7, delay: 0.1 }}
                 style={{ maxWidth: "620px" }}
               >
-                Rejoignez notre univers digital et découvrez nos contenus exclusifs sur toutes nos plateformes. De YouTube à LinkedIn, en passant par TikTok et Facebook, nous vous offrons une expérience unique adaptée à chaque réseau social.
+                Rejoignez notre univers digital et découvrez nos contenus exclusifs sur toutes nos plateformes. De YouTube à LinkedIn, en passant par Facebook, nous vous offrons une expérience unique adaptée à chaque réseau social.
               </motion.p>
             </div>
           </div>

@@ -11,7 +11,6 @@ const jsonLd = {
   "logo": "https://www.ceniv.com/assets/ceniv-logo.svg",
   "sameAs": [
     "https://www.youtube.com/@CENIVTV",
-    "https://www.tiktok.com/@cenivdiaspora",
     "https://www.facebook.com/cenivnews",
     "https://www.linkedin.com/company/ceniv-design-digital-communication",
     "https://www.instagram.com/ceniv_official"
@@ -44,7 +43,7 @@ const tabs = [
     name: "Diakité Mamadou",
     role: "Reporter terrain",
     img: "/press/photos-video-hd/about-us/reporter_terrain2.jpg",
-    text: "Diakité réalise des interviews, micros-trottoirs et vidéos de motivation. Assure la présence de CENIV sur le terrain et le lien direct avec le public. Propose des sujets pertinents en accord avec la vision de CENIV et diffuse les contenus sur Tiktok et les autres canaux adaptés."
+    text: "Diakité réalise des interviews, micros-trottoirs et vidéos de motivation. Assure la présence de CENIV sur le terrain et le lien direct avec le public. Propose des sujets pertinents en accord avec la vision de CENIV et diffuse les contenus sur les canaux adaptés."
   }
 ];
 

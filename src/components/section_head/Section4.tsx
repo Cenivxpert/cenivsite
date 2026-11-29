@@ -17,9 +17,6 @@ const icons = [
                     <a href="https://www.youtube.com/@CENIV-Diaspora" target="_blank" rel="noopener noreferrer">
                         <img src="/assets/ico/icone_réseaux/ico/youtube_logo.ico" alt="YouTube" className="w-8 h-8 hover:opacity-80 transition-opacity" />
                     </a>
-                    <a href="http://www.tiktok.com/@cenivdiaspora" target="_blank" rel="noopener noreferrer">
-                        <img src="/assets/ico/icone_réseaux/ico/tiktok_logo.ico" alt="TikTok" className="w-8 h-8 hover:opacity-80 transition-opacity" />
-                    </a>
                 </div>
             </div>
         ),
@@ -71,7 +68,7 @@ const cards = [
     link: icons[0].link
   },
   {
-    title: "Ceniv Alberta Design",
+    title: "Ceniv Albeta Design",
     text: "L'art de la conception visuelle au service de votre identité.",
     icon: icons[1].icon,
     link: icons[1].link
