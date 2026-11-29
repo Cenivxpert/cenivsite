@@ -1,10 +1,13 @@
 // src/pages/NotFound.tsx
 import { motion } from "framer-motion";
+import { useSiteLanguage } from "../hooks/useSiteLanguage";
 import { Link } from "react-router-dom";
 
 export default function NotFound() {
+  const { locale, localizedPath } = useSiteLanguage();
+  const english = locale === 'en';
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-gray-100">
+    <div lang={locale} className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-gray-100">
       {/* Animation du "bonhomme" */}
       <motion.div
         className="relative w-48 h-48 mb-8"
@@ -48,8 +51,9 @@ export default function NotFound() {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3 }}
       >
-        Oups... Cette page n’existe pas ou a été déplacée.  
-        Mais ne vous inquiétez pas, notre petit bonhomme cherche le chemin !
+        {english
+          ? "This page doesn’t exist or has been moved."
+          : "Cette page n’existe pas ou a été déplacée."}
       </motion.p>
 
       {/* Bouton retour */}
@@ -59,10 +63,10 @@ export default function NotFound() {
         transition={{ delay: 0.6 }}
       >
         <Link
-          to="/"
+          to={localizedPath("/")}
           className="px-6 py-3 rounded-full bg-[#1834ebb5] hover:bg-[#ba4b0bce] transition text-white font-semibold shadow-lg"
         >
-          Retour à l’accueil
+          {english ? "Back to home" : "Retour à l’accueil"}
         </Link>
       </motion.div>
     </div>
