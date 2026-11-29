@@ -3,7 +3,11 @@
 import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+
 export default function Section3() {
+  const { locale, localizedPath } = useSiteLanguage();
+  const english = locale === "en";
   // Parallax dynamique
   const [bgPos, setBgPos] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
@@ -45,19 +49,19 @@ export default function Section3() {
             className="w-full"
           >
             <h2 className="font-serif text-white text-4xl md:text-5xl font-bold mb-6">
-              Prêt à Créer?
+              {english ? "Ready to create?" : "Prêt à Créer?"}
             </h2>
             <div className="text-wrapper">
               <p className="font-serif text-white text-xl md:text-2xl mb-6">
-                Que vous ayez une idée folle, un projet ambitieux ou simplement l'envie de collaborer, notre équipe est là pour donner vie à vos ambitions.
+                {english ? "Have a project in mind or want to collaborate? Let’s see what we can build together." : "Que vous ayez une idée folle, un projet ambitieux ou simplement l'envie de collaborer, notre équipe est là pour donner vie à vos ambitions."}
               </p>
             </div>
             <div className="mbr-section-btn mt-2">
               <a
                 className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition"
-                href="/contact"
+                href={localizedPath('/contact')}
               >
-                Contactez-nous
+                {english ? "Contact us" : "Contactez-nous"}
               </a>
             </div>
           </motion.div>
