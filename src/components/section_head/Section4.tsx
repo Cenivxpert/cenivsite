@@ -63,25 +63,32 @@ const icons = [
 const cards = [
   {
     title: "CENIV TV",
+    enText: "Videos on current affairs, personal journeys and entertainment.",
     text: "Contenu vidéo percutant qui ne laisse personne indifférent.",
     icon: icons[0].icon,
     link: icons[0].link
   },
   {
     title: "Ceniv Albeta Design",
+    enText: "Visual design for your brand and projects.",
     text: "L'art de la conception visuelle au service de votre identité.",
     icon: icons[1].icon,
     link: icons[1].link
   },
   {
     title: "Ceniv News",
+    enText: "News and analysis for African diaspora communities.",
     text: "Actualités brutes et analyses pertinentes, comprendre le monde.",
     icon: icons[2].icon,
     link: icons[2].link
   }
 ];
 
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+
 export default function Section4() {
+  const { locale } = useSiteLanguage();
+  const english = locale === "en";
   return (
     <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
 
@@ -95,7 +102,7 @@ export default function Section4() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            Nos Piliers Créatifs
+            {english ? "Our media and creative work" : "Nos Piliers Créatifs"}
           </motion.h2>
           <motion.p
             className="font-serif text-white text-xl md:text-xl text-center w-full md:w-1/2"
@@ -103,7 +110,7 @@ export default function Section4() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
-            Chaque branche de CENIV est une étoile dans notre constellation.
+            {english ? "Find our videos, designs and news on their official channels." : "Chaque branche de CENIV est une étoile dans notre constellation."}
           </motion.p>
         </div>
         {/* Cards */}
@@ -125,7 +132,7 @@ export default function Section4() {
                 </h4>
               </div>
               <p className="item-text font-serif text-white text-lg md:text-xl text-center mb-0">
-                {card.text}
+                {english ? card.enText : card.text}
               </p>
             </motion.div>
           ))}
