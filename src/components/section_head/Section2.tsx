@@ -3,7 +3,11 @@
 import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+
 export default function Section2() {
+  const { locale, localizedPath } = useSiteLanguage();
+  const english = locale === "en";
   // Parallax dynamique
   const [bgPos, setBgPos] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
@@ -43,7 +47,7 @@ export default function Section2() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
         >
-          Notre ADN
+          {english ? "What drives us" : "Notre ADN"}
         </motion.h1>
 
         <motion.p
@@ -52,7 +56,7 @@ export default function Section2() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
         >
-          Mission, Vision, Valeurs : Le cœur battant de CENIV.
+          {english ? "The mission, vision and values behind CENIV." : "Mission, Vision, Valeurs : Le cœur battant de CENIV."}
         </motion.p>
 
         <motion.p
@@ -61,18 +65,15 @@ export default function Section2() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
-          Nous sommes une force motrice, <br />
-          façonnant l'avenir des médias <br />
-          et de la création <br />
-          avec passion et intégrité.
+          {english ? "We make information and opportunities easier to find for the African diaspora." : "Nous facilitons l’accès à l’information et aux opportunités pour la diaspora africaine."}
         </motion.p>
 
         <div className="mbr-section-btn text-center mt-12 mb-16">
           <a
             className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition"
-            href="/about"
+            href={localizedPath('/about')}
           >
-            Notre Histoire
+            {english ? "Our story" : "Notre Histoire"}
           </a>
         </div>
       </div>
