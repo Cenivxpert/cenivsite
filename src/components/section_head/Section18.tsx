@@ -8,14 +8,18 @@ const contacts = [
   "Marrakech, Maroc",
 ];
 
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+
 export default function Section18() {
+  const { locale } = useSiteLanguage();
+  const english = locale === "en";
   return (
     <section className="relative w-full flex items-start justify-center overflow-hidden py-6">
       <div className="relative z-20 w-full container mx-auto px-4">
         <div className="row">
           <div className="col-12">
             <h2 className="mbr-section-title font-serif text-white text-4xl md:text-5xl font-bold mb-16 text-center">
-              Contactez-Nous
+              {english ? "Contact us" : "Contactez-Nous"}
             </h2>
           </div>
           <div className="col-12 flex flex-col md:flex-row gap-12">
