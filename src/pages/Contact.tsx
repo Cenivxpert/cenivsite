@@ -140,6 +140,7 @@ export default function Contact() {
       { name: "Instagram", url: "https://www.instagram.com/ceniv_official/", icon: "📸" },
       { name: "Facebook Design", url: "https://www.facebook.com/CenivAlbetaDesign/", icon: "🎨" },
       { name: "YouTube", url: "https://www.youtube.com/@CENIV-Diaspora", icon: "▶️" },
+      { name: "TikTok", url: "http://www.tiktok.com/@cenivdiaspora", icon: "🎵" }
     ]
   };
 

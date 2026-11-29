@@ -108,6 +108,7 @@ const contactInfo = {
     { name: "Twitter", url: "https://twitter.com/ceniv", icon: "🐦" },
     { name: "LinkedIn", url: "https://www.linkedin.com/company/ceniv-design-digital-communication", icon: "💼" },
     { name: "YouTube", url: "https://www.youtube.com/@CENIV-Diaspora", icon: "▶️" },
+    { name: "TikTok", url: "http://www.tiktok.com/@cenivdiaspora", icon: "🎵" },
     { name: "Facebook News", url: "https://www.facebook.com/cenivnews", icon: "📘" },
     { name: "Facebook Design", url: "https://www.facebook.com/CenivAlbetaDesign/", icon: "🎨" },
     { name: "Instagram", url: "https://www.instagram.com/ceniv_official/", icon: "📸" }

@@ -19,7 +19,7 @@ const contacts = [
     description: "Projets vidéo, documentaires et contenus audiovisuels"
   },
   {
-    department: "Ceniv Albeta Design",
+    department: "Ceniv Alberta Design",
     name: "Studio Créatif",
     email: "design@ceniv.com",
     phone: "+33 (0)1 XX XX XX XX", 
