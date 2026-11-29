@@ -1,6 +1,7 @@
 // src/pages/PressKit.tsx
 
 import { useState } from 'react';
+import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -103,7 +104,7 @@ const contactInfo = {
   email: "cenivxpert.mk96@outlook.com",
   phone: "+212 601 058 129",
   address: "Marrakech, Maroc",
-  website: "https://ceniv.vercel.app/",
+  website: "https://cenivxpert.com/",
   socials: [
     { name: "Twitter", url: "https://twitter.com/ceniv", icon: "🐦" },
     { name: "LinkedIn", url: "https://www.linkedin.com/company/ceniv-design-digital-communication", icon: "💼" },
@@ -114,14 +115,49 @@ const contactInfo = {
   ]
 };
 
+const englishCopy: Record<string, string> = {
+  "Documents officiels": "Official documents",
+  "Assets visuels": "Visual assets",
+  "Galerie média": "Media gallery",
+  "Communiqué de presse": "Press release",
+  "Document complet avec tous les détails officiels": "Full press document",
+  "Texte standard (Boilerplate)": "Company boilerplate",
+  "Description standard de CENIV pour vos articles": "Standard CENIV description for articles",
+  "Biographies des fondateurs": "Biographies from the launch",
+  "Profils détaillés de l'équipe dirigeante": "Profiles from the original press kit",
+  "Logo CENIV (Noir)": "CENIV logo (black)",
+  "Version haute résolution pour fond clair": "High-resolution version for light backgrounds",
+  "Logo CENIV (Blanc)": "CENIV logo (white)",
+  "Version haute résolution pour fond sombre": "High-resolution version for dark backgrounds",
+  "Logo vectoriel (Blanc)": "Vector logo (white)",
+  "Logo vectoriel (Noir)": "Vector logo (black)",
+  "Format vectoriel pour impression": "Vector file for print",
+  "Image de promotion": "Promotional image",
+  "Visuel officiel pour communication": "Official image for communications",
+  "Photos & Vidéos HD": "HD photos and videos",
+  "Collection complète : équipe, behind-the-scenes, événements": "Team, behind-the-scenes and event media",
+  "Espace Presse": "Press room",
+  "Dossier de Presse": "Press kit",
+  "Fondé le 10 mars 2025 à Marrakech": "Founded on 10 March 2025 in Marrakech",
+  "Ressources disponibles": "Available resources",
+  "Contact Presse": "Press enquiries",
+  "Téléphone": "Phone",
+  "Adresse": "Address",
+  "Site web": "Website",
+  "Suivez-nous": "Follow us"
+};
+
 export default function PressKit() {
+  const { locale } = useSiteLanguage();
+  const english = locale === "en";
+  const translate = (value: string) => english ? englishCopy[value] ?? value : value;
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
 
   return (
     <>
       <Helmet>
-        <title>Dossier de presse - CENIV</title>
-        <meta name="description" content="Téléchargez le dossier de presse de CENIV, incluant le communiqué, les logos, et les bios des fondateurs." />
+        <title>{english ? "Press kit | CENIV" : "Dossier de presse | CENIV"}</title>
+        <meta name="description" content={english ? "Find the CENIV press kit, logos and media resources." : "Retrouvez le dossier de presse, les logos et les ressources médias de CENIV."} />
         <meta name="keywords" content="CENIV, dossier de presse, communiqué, logos, bios fondateurs, média, design, communication" />
       </Helmet>
       <Navbar />
@@ -133,23 +169,22 @@ export default function PressKit() {
           <div className="text-center mb-16 animate-fade-in-up">
             <div className="inline-flex items-center gap-3 mb-6 px-6 py-3 bg-white/5 backdrop-blur-lg rounded-full border border-white/10">
               <span className="text-2xl">📰</span>
-              <span className="text-[#D4A373] font-semibold">Espace Presse</span>
+              <span className="text-[#D4A373] font-semibold">{translate("Espace Presse")}</span>
             </div>
             <h1 className="text-5xl md:text-7xl font-bold py-4 mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
-              Dossier de Presse
+              {translate("Dossier de Presse")}
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
-              Découvrez <span className="text-[#D4A373] font-semibold">CENIV</span>, une entité média et créative 
-              dédiée à la communication digitale pour la diaspora. 
+              {english ? "Find press materials for CENIV, a media and creative platform for the African diaspora." : "Retrouvez les ressources presse de CENIV, une plateforme média et créative pour la diaspora africaine."} 
               <br />
-              <span className="text-[#D4A373]">Fondé le 10 mars 2025 à Marrakech</span>
+              <span className="text-[#D4A373]">{translate("Fondé le 10 mars 2025 à Marrakech")}</span>
             </p>
           </div>
 
           {/* Resources Grid */}
           <div className="max-w-7xl mx-auto mb-16">
             <h2 className="text-3xl font-bold text-center mb-12 text-[#D4A373]">
-              Ressources disponibles
+              {translate("Ressources disponibles")}
             </h2>
             
             <div className="grid lg:grid-cols-3 gap-8">
@@ -167,7 +202,7 @@ export default function PressKit() {
                   <div className="flex items-center gap-4 mb-6">
                     <div className="text-4xl">{category.icon}</div>
                     <h3 className="text-2xl font-bold text-[#D4A373] group-hover:text-white transition-colors duration-300">
-                      {category.category}
+                      {translate(category.category)}
                     </h3>
                   </div>
 
@@ -198,14 +233,15 @@ export default function PressKit() {
                             <div className="flex-grow">
                               <div className="flex items-center gap-3 mb-2">
                                 <h4 className="font-bold text-white group-hover/item:text-[#D4A373] transition-colors">
-                                  {item.title}
+                                  {translate(item.title)}
+                                  {english && ["/press/CENIV_PressKit.pdf", "/press/founders_bios.pdf", "/press/boilerplate.txt"].includes(item.url) && " (French)"}
                                 </h4>
                                 <span className="px-2 py-1 bg-[#D4A373]/20 text-[#D4A373] text-xs rounded-full font-medium">
                                   {item.type}
                                 </span>
                               </div>
                               <p className="text-gray-300 text-sm leading-relaxed">
-                                {item.description}
+                                {translate(item.description)}
                               </p>
                             </div>
                             <div className="text-[#D4A373] opacity-0 group-hover/item:opacity-100 transition-opacity duration-300">
@@ -236,10 +272,10 @@ export default function PressKit() {
               <div className="text-center mb-8">
                 <div className="inline-flex items-center gap-3 mb-4 px-6 py-3 bg-[#D4A373]/10 rounded-full">
                   <span className="text-2xl">📞</span>
-                  <span className="text-[#D4A373] font-semibold text-xl">Contact Presse</span>
+                  <span className="text-[#D4A373] font-semibold text-xl">{translate("Contact Presse")}</span>
                 </div>
                 <p className="text-gray-300">
-                  Pour toute demande <br className="md:hidden" />d'information ou interview.
+                  {english ? "For press information or interview requests." : "Pour toute demande d’information ou d’interview."}
                 </p>
               </div>
 
@@ -259,7 +295,7 @@ export default function PressKit() {
                   <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors duration-300">
                     <div className="text-2xl">📱</div>
                     <div>
-                      <p className="text-[#D4A373] font-semibold">Téléphone</p>
+                      <p className="text-[#D4A373] font-semibold">{translate("Téléphone")}</p>
                       <a href={`tel:${contactInfo.phone}`} className="text-white hover:text-[#D4A373] transition-colors">
                         {contactInfo.phone}
                       </a>
@@ -269,7 +305,7 @@ export default function PressKit() {
                   <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors duration-300">
                     <div className="text-2xl">📍</div>
                     <div>
-                      <p className="text-[#D4A373] font-semibold">Adresse</p>
+                      <p className="text-[#D4A373] font-semibold">{translate("Adresse")}</p>
                       <p className="text-white">{contactInfo.address}</p>
                     </div>
                   </div>
@@ -277,7 +313,7 @@ export default function PressKit() {
                   <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors duration-300">
                     <div className="text-2xl">🌐</div>
                     <div>
-                      <p className="text-[#D4A373] font-semibold">Site web</p>
+                      <p className="text-[#D4A373] font-semibold">{translate("Site web")}</p>
                       <a href={contactInfo.website} target="_blank" rel="noopener noreferrer" 
                          className="text-white hover:text-[#D4A373] transition-colors">
                         {contactInfo.website}
@@ -289,7 +325,7 @@ export default function PressKit() {
                 {/* Social Networks */}
                 <div className="-ml-4 md:ml-0 mx-auto md:mx-0 max-w-md md:max-w-none">
                   <h4 className="text-xl font-bold text-[#D4A373] mb-6 text-center">
-                    Suivez-nous
+                    {translate("Suivez-nous")}
                   </h4>
                   <div className="grid grid-cols-2 gap-4">
                     {contactInfo.socials.map((social, idx) => (
