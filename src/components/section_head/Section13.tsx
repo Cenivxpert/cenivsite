@@ -23,7 +23,19 @@ const cards = [
   },
 ];
 
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+
 export default function Section13() {
+  const { locale, localizedPath } = useSiteLanguage();
+  const english = locale === "en";
+  const translations: Record<string, string> = {
+  "Mentions Légales": "Legal notice",
+  "Lire Ici": "Read more",
+  "Contact Pro": "Business enquiries",
+  "Politique Éditoriale": "Editorial policy"
+};
+  const translate = (value: string) => english ? translations[value] ?? value : value;
+
   return (
     <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden py-20">
 
@@ -39,7 +51,7 @@ export default function Section13() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7 }}
               >
-                Légalité &amp; Contact
+                {english ? "Legal and contact" : "Légalité & Contact"}
               </motion.h2>
               <div className="text-wrapper w-full">
                 <motion.p
@@ -48,7 +60,7 @@ export default function Section13() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.1 }}
                 >
-                  Les détails qui comptent.
+                  {english ? "Find our contact details and policies." : "Les détails qui comptent."}
                 </motion.p>
               </div>
             </div>
@@ -69,7 +81,7 @@ export default function Section13() {
                     <div className="image-wrap mb-8 md:mb-8">
                       <img
                         src={card.img}
-                        alt={card.title}
+                        alt={translate(card.title)}
                         className="w-full object-cover rounded-xl"
                         style={{
                           height: "300px",
@@ -79,16 +91,16 @@ export default function Section13() {
                     </div>
                     <div className="item-content">
                       <h4 className="item-title font-serif text-white text-xl md:text-2xl font-bold mb-4 text-center">
-                        {card.title}
+                        {translate(card.title)}
                       </h4>
                     </div>
                   </div>
                   <div className="mbr-section-btn flex justify-center mt-2 mb-4">
                     <a
                       className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-3 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition"
-                      href={card.link}
+                      href={card.link.startsWith("/") ? localizedPath(card.link) : card.link}
                     >
-                      {card.btn}
+                      {translate(card.btn)}
                     </a>
                   </div>
                 </div>
