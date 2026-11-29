@@ -13,8 +13,8 @@ const pressResources = [
     icon: "📋",
     items: [
       {
-        title: "Communiqué de presse",
-        description: "Document complet avec tous les détails officiels",
+        title: "Communiqué de lancement (archive)",
+        description: "Document historique relatif au lancement de CENIV",
         url: "/press/CENIV_PressKit.pdf",
         type: "PDF",
         action: "download",
@@ -29,8 +29,8 @@ const pressResources = [
         icon: "📝"
       },
       {
-        title: "Biographies des fondateurs",
-        description: "Profils détaillés de l'équipe dirigeante",
+        title: "Biographies du lancement (archives)",
+        description: "Profils historiques du dossier de lancement",
         url: "/press/founders_bios.pdf",
         type: "PDF",
         action: "download",
@@ -119,12 +119,12 @@ const englishCopy: Record<string, string> = {
   "Documents officiels": "Official documents",
   "Assets visuels": "Visual assets",
   "Galerie média": "Media gallery",
-  "Communiqué de presse": "Press release",
-  "Document complet avec tous les détails officiels": "Full press document",
+  "Communiqué de lancement (archive)": "Launch press release (archive)",
+  "Document historique relatif au lancement de CENIV": "Historical document from the launch of CENIV",
   "Texte standard (Boilerplate)": "Company boilerplate",
   "Description standard de CENIV pour vos articles": "Standard CENIV description for articles",
-  "Biographies des fondateurs": "Biographies from the launch",
-  "Profils détaillés de l'équipe dirigeante": "Profiles from the original press kit",
+  "Biographies du lancement (archives)": "Launch biographies (archive)",
+  "Profils historiques du dossier de lancement": "Profiles from the original press kit",
   "Logo CENIV (Noir)": "CENIV logo (black)",
   "Version haute résolution pour fond clair": "High-resolution version for light backgrounds",
   "Logo CENIV (Blanc)": "CENIV logo (white)",
@@ -220,7 +220,7 @@ export default function PressKit() {
                         style={{ animationDelay: `${categoryIdx * 0.2 + itemIdx * 0.1}s` }}
                       >
                         <a
-                          href={item.url}
+                          href={english && item.url === "/press/boilerplate.txt" ? "/press/boilerplate-en.txt" : item.url}
                           {...(item.action === 'download' ? { download: true } : {})}
                           target={item.action === 'navigate' ? '_self' : '_blank'}
                           rel="noopener noreferrer"
@@ -234,7 +234,7 @@ export default function PressKit() {
                               <div className="flex items-center gap-3 mb-2">
                                 <h4 className="font-bold text-white group-hover/item:text-[#D4A373] transition-colors">
                                   {translate(item.title)}
-                                  {english && ["/press/CENIV_PressKit.pdf", "/press/founders_bios.pdf", "/press/boilerplate.txt"].includes(item.url) && " (French)"}
+                                  {english && ["/press/CENIV_PressKit.pdf", "/press/founders_bios.pdf"].includes(item.url) && " (French)"}
                                 </h4>
                                 <span className="px-2 py-1 bg-[#D4A373]/20 text-[#D4A373] text-xs rounded-full font-medium">
                                   {item.type}
