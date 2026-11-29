@@ -80,7 +80,7 @@ export default function Contact() {
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error' | 'unavailable'>('idle');
   const [errors, setErrors] = useState<ValidationErrors>({});
 
   const validateForm = (): ValidationErrors => {
@@ -144,9 +144,13 @@ export default function Contact() {
     
     try {
       // Configuration EmailJS - À remplacer par vos vraies clés
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID';
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID';
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY';
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
+      if (!serviceId || !templateId || !publicKey || [serviceId, templateId, publicKey].some(value => value.startsWith('YOUR_'))) {
+        setSubmitStatus('unavailable');
+        return;
+      }
 
       // Préparer les données pour EmailJS
       const templateParams = {
@@ -358,6 +362,12 @@ export default function Contact() {
                   </motion.div>
                 )}
 
+                {submitStatus === 'unavailable' && (
+                  <p role="status" className="text-sm text-white">
+                    {english ? "The form is temporarily unavailable. Email us at " : "Le formulaire est temporairement indisponible. Écris-nous à "}
+                    <a className="underline break-all" href="mailto:cenivxpert.mk96@outlook.com">cenivxpert.mk96@outlook.com</a>.
+                  </p>
+                )}
                 {submitStatus === 'error' && (
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
