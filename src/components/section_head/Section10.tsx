@@ -19,7 +19,21 @@ const cards = [
   }
 ];
 
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+
 export default function Section10() {
+  const { locale } = useSiteLanguage();
+  const english = locale === "en";
+  const translations: Record<string, string> = {
+  "Transparence Totale": "Editorial transparency",
+  "Notre politique éditoriale garantit une information honnête et captivante. Pas de blabla inutile ici.": "Our editorial policy sets out how we cover and present the news.",
+  "Notre Ligne": "Editorial policy",
+  "Partenariats Stratégiques": "Partnerships",
+  "Collaborons pour créer des campagnes publicitaires qui marquent les esprits et génèrent de l'impact.": "Work with us on campaigns that reach your audience.",
+  "Nous contacter": "Contact us"
+};
+  const translate = (value: string) => english ? translations[value] ?? value : value;
+
   return (
     <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
 
@@ -40,17 +54,17 @@ export default function Section10() {
               >
                 <div className="item-content px-6 py-6 md:py-8 mb-0">
                   <h4 className="item-title font-serif text-white text-2xl md:text-3xl font-bold mb-2">
-                    {card.title}
+                    {translate(card.title)}
                   </h4>
                   <p className="item-text font-serif text-white text-lg md:text-xl mb-0">
-                    {card.text}
+                    {translate(card.text)}
                   </p>
                 </div>
                 <div className="item-img relative">
                   <div className="image-wrap">
                     <img
                       src={card.img}
-                      alt={card.title}
+                      alt={translate(card.title)}
                       className="w-full object-cover"
                       style={{
                         height: "320px",
@@ -64,7 +78,7 @@ export default function Section10() {
                       className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition w-full"
                       href={card.link}
                     >
-                      {card.btn}
+                      {translate(card.btn)}
                     </a>
                   </div>
                 </div>
