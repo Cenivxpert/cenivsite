@@ -3,7 +3,11 @@
 import { motion } from "framer-motion";
 import SocialLinksLarge from "../SocialLinksLarge";
 
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+
 export default function Section12() {
+  const { locale } = useSiteLanguage();
+  const english = locale === "en";
 
   return (
     <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden py-20">
@@ -22,7 +26,7 @@ export default function Section12() {
                 transition={{ duration: 0.7 }}
                 style={{ minWidth: "260px" }}
               >
-                Restons Connectés :{'\n'}Vos Liens Vers l'Infini
+                {english ? "Follow CENIV" : "Retrouvez CENIV sur les réseaux"}
               </motion.h2>
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
@@ -41,7 +45,7 @@ export default function Section12() {
                 transition={{ duration: 0.7, delay: 0.1 }}
                 style={{ maxWidth: "620px" }}
               >
-                Rejoignez notre univers digital et découvrez nos contenus exclusifs sur toutes nos plateformes. De YouTube à LinkedIn, en passant par Facebook, nous vous offrons une expérience unique adaptée à chaque réseau social.
+                {english ? "Follow CENIV on YouTube, LinkedIn and Facebook." : "Rejoignez notre univers digital et découvrez nos contenus exclusifs sur toutes nos plateformes. De YouTube à LinkedIn, en passant par Facebook, nous vous offrons une expérience unique adaptée à chaque réseau social."}
               </motion.p>
             </div>
           </div>
@@ -49,7 +53,7 @@ export default function Section12() {
           <div className="image-wrapper w-full flex items-start justify-end">
             <motion.img
               src="https://r.mobirisesite.com/1844272/assets/images/photo-1470090606874-79e96ff4d3e3.jpeg"
-              alt="Réseaux sociaux CENIV"
+              alt=""
               className="w-full max-w-[560px] object-cover rounded-2xl shadow-lg"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
