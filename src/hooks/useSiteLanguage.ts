@@ -6,7 +6,10 @@ export function useSiteLanguage() {
   const requested = parameters.get('lang');
   let saved: string | null = null;
   try { saved = window.localStorage.getItem('ceniv-language'); } catch { /* Storage can be unavailable. */ }
-  const locale = requested === 'en' || requested === 'fr' ? requested : saved === 'en' ? 'en' : 'fr';
+  const browserLocale = window.navigator.language.toLowerCase().startsWith('en') ? 'en' : 'fr';
+  const locale = requested === 'en' || requested === 'fr'
+    ? requested
+    : saved === 'en' || saved === 'fr' ? saved : browserLocale;
 
   function changeLanguage(next: 'fr' | 'en') {
     try { window.localStorage.setItem('ceniv-language', next); } catch { /* The URL also carries the choice. */ }
@@ -18,5 +21,11 @@ export function useSiteLanguage() {
     return location.pathname + '?' + search.toString() + location.hash;
   }
 
-  return { locale, changeLanguage, languageUrl, localizedPath: (path: string) => locale === 'en' ? path + '?lang=en' : path };
+  function localizedPath(path: string) {
+    const target = new URL(path, window.location.origin);
+    target.searchParams.set('lang', locale);
+    return target.pathname + target.search + target.hash;
+  }
+
+  return { locale, changeLanguage, languageUrl, localizedPath };
 }
