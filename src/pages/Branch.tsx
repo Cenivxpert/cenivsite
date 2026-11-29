@@ -180,7 +180,7 @@ export default function Branch() {
             {activities.map(activity => (
               <li className="rounded-3xl border border-white/10 bg-white/5 p-6" key={activity.name}>
                 <h2 className="text-xl font-bold text-[#D4A373]">{activity.name}</h2>
-                <p className="my-3 text-gray-300">{activity[locale]}</p>
+                <p className="my-3 text-gray-300">{english ? activity.en : activity.fr}</p>
                 {activity.url ? (
                   <a className="inline-block py-2 text-[#D4A373] underline" href={activity.url}>{english ? "Explore" : "Découvrir"} {activity.name}</a>
                 ) : (

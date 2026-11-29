@@ -89,7 +89,7 @@ export default function Section8() {
                               className="item-title font-section8 text-white text-2xl md:text-3xl font-medium mb-2 text-center md:text-left"
                               style={{ lineHeight: '1.8' }}
                             >{slide.name}</h4>
-                            <p className="mb-3 px-3 text-center md:text-left">{slide[locale]}</p>
+                            <p className="mb-3 px-3 text-center md:text-left">{english ? slide.en : slide.fr}</p>
                             {slide.url ? (
                               <a className="mb-4 px-3 text-[#D4A373] underline" href={slide.url} tabIndex={idx === selectedIndex ? 0 : -1}>{english ? "Explore" : "Découvrir"} {slide.name}</a>
                             ) : (
