@@ -13,6 +13,14 @@ const pressResources = [
     icon: "📋",
     items: [
       {
+        title: "Dossier de presse CENIV",
+        description: "Présentation actuelle de CENIV et de ses six activités",
+        url: "/press/ceniv-press-fr.pdf",
+        type: "PDF",
+        action: "download",
+        icon: "📄"
+      },
+      {
         title: "Communiqué de lancement (archive)",
         description: "Document historique relatif au lancement de CENIV",
         url: "/press/CENIV_PressKit.pdf",
@@ -100,6 +108,11 @@ const pressResources = [
   }
 ];
 
+const englishResourcePaths: Record<string, string> = {
+  "/press/boilerplate.txt": "/press/boilerplate-en.txt",
+  "/press/ceniv-press-fr.pdf": "/press/ceniv-press-en.pdf"
+};
+
 const contactInfo = {
   email: "cenivxpert.mk96@outlook.com",
   phone: "+212 601 058 129",
@@ -116,6 +129,8 @@ const contactInfo = {
 };
 
 const englishCopy: Record<string, string> = {
+  "Dossier de presse CENIV": "CENIV press kit",
+  "Présentation actuelle de CENIV et de ses six activités": "An overview of CENIV and its six activities",
   "Documents officiels": "Official documents",
   "Assets visuels": "Visual assets",
   "Galerie média": "Media gallery",
@@ -220,7 +235,7 @@ export default function PressKit() {
                         style={{ animationDelay: `${categoryIdx * 0.2 + itemIdx * 0.1}s` }}
                       >
                         <a
-                          href={english && item.url === "/press/boilerplate.txt" ? "/press/boilerplate-en.txt" : item.url}
+                          href={english ? englishResourcePaths[item.url] ?? item.url : item.url}
                           {...(item.action === 'download' ? { download: true } : {})}
                           target={item.action === 'navigate' ? '_self' : '_blank'}
                           rel="noopener noreferrer"
