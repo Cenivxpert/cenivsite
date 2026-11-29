@@ -1,6 +1,7 @@
 import './index.css'
-import { Routes, Route } from 'react-router-dom'
-import { HelmetProvider } from 'react-helmet-async'
+import { Routes, Route, useLocation } from 'react-router-dom'
+import { Helmet, HelmetProvider } from 'react-helmet-async'
+import { useSiteLanguage } from './hooks/useSiteLanguage'
 import Home from './pages/Home'
 import About from './pages/About'
 import PressKit from './pages/PressKit'
@@ -35,9 +36,20 @@ import Section18 from './components/section_head/Section18'
 
 import SocialLinksLarge from './components/SocialLinksLarge'
 
+const indexedPaths = new Set(["/","/about","/branch","/press","/contact","/photos-gallery","/mentions-legales","/politique-editoriale"])
+
 export default function App() {
+  const { pathname } = useLocation()
+  const { locale } = useSiteLanguage()
+  const path = pathname.replace(/\/$/, '') || '/'
+  const indexed = indexedPaths.has(path)
   return (
     <HelmetProvider>
+      <Helmet htmlAttributes={{ lang: locale }}>
+        {indexed && <link rel="canonical" href={`https://cenivxpert.com${path}`} />}
+        {indexed && <meta property="og:url" content={`https://cenivxpert.com${path}`} />}
+        {!indexed && <meta name="robots" content="noindex,follow" />}
+      </Helmet>
       <div className="min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-gray-100">
         <Routes>
         {/* Pages indépendantes (sans Header/Footer) */}
