@@ -1,3 +1,4 @@
+import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -7,18 +8,15 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "CENIV",
-  "url": "https://www.ceniv.com",
-  "logo": "https://www.ceniv.com/assets/ceniv-logo.svg",
+  "url": "https://cenivxpert.com",
+  "logo": "https://cenivxpert.com/assets/ico/ceniv_logo_rev_white2.png",
   "sameAs": [
-    "https://www.youtube.com/@CENIVTV",
+    "https://www.youtube.com/@CENIV-Diaspora",
     "https://www.facebook.com/cenivnews",
     "https://www.linkedin.com/company/ceniv-design-digital-communication",
     "https://www.instagram.com/ceniv_official"
   ],
-  "founder": [
-    {"@type": "Person", "name": "Nalimo Gongo Prince Dieu Merci"},
-    {"@type": "Person", "name": "Azane Christian Serge"}
-  ],
+  "founder": {"@type": "Person", "name": "Christian Serge Azane"},
   "foundingDate": "2025-03-10",
   "description": "CENIV est une entité média et créative dédiée à la communication digitale et visuelle."
 }
@@ -26,7 +24,7 @@ const jsonLd = {
 const tabs = [
   {
     label: "Product Designer",
-    name: "Christian Azane",
+    name: "Christian Serge Azane",
     role: "Product Identity Designer",
     img: "/press/photos-video-hd/about-us/product_designer2.jpg",
     text: "Chris crée des systèmes visuels audacieux et mémorables — des logos aux modèles sociaux — qui aident les marques personnelles à se démarquer avec style et cohérence sur toutes les plateformes. Création et maintenance sites web. Assure une qualité constante."
@@ -36,7 +34,7 @@ const tabs = [
     name: "Prince Nalimo",
     role: "Brand Strategist",
     img: "/press/photos-video-hd/about-us/brand_strategist2.jpg",
-    text: "Prince gère les marchés/opportunités CENIV et suit les partenariats. Aide les entrepreneurs et les créatifs à révéler leur histoire unique et à la positionner pour un impact maximal. Fort d'une expérience en storytelling et en marketing, il transforme leur vision personnelle en messages percutants."
+    text: "Prince Nalimo a participé au lancement de CENIV et a contribué à ses premiers travaux de stratégie de marque."
   },
   {
     label: "Reporter terrain",
@@ -47,7 +45,15 @@ const tabs = [
   }
 ];
 
+const profilesEnglish = [
+  { label: "Product designer", role: "Product identity designer", text: "Christian develops visual identities, social media templates and websites." },
+  { label: "Brand strategy", role: "Brand strategy at launch", text: "Prince Nalimo took part in launching CENIV and contributed to its early brand strategy." },
+  { label: "Field reporter", role: "Field reporter", text: "Diakité conducts interviews, street interviews and produces motivational videos." }
+];
+
 export default function About() {
+  const { locale } = useSiteLanguage();
+  const english = locale === "en";
   const [activeTab, setActiveTab] = useState(0);
 
   // Défilement automatique toutes les 15 secondes
@@ -62,28 +68,27 @@ export default function About() {
   return (
     <>
       <Helmet>
-        <title>À propos de CENIV</title>
-        <meta name="description" content="Découvrez CENIV, une entité média et créative dédiée à la diaspora." />
+        <title>{english ? "About CENIV" : "À propos de CENIV"}</title>
+        <meta name="description" content={english ? "Learn about CENIV, its mission and its origins." : "Découvrez la mission et les origines de CENIV."} />
         <meta name="keywords" content="CENIV, diaspora, média, design, communication" />
       </Helmet>
       <Navbar />
-      <main className="min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-gray-100 pt-20">
+      <main lang={locale} className="min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-gray-100 pt-20">
         <div className="w-full px-4 py-8">
           <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-          <h1 className="text-4xl md:text-5xl font-bold mb-8 text-white text-center">Qui sommes-nous ?</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-8 text-white text-center">{english ? "Who we are" : "Qui sommes-nous ?"}</h1>
           <div className="w-full space-y-8">
             <p className="text-lg md:text-xl text-white leading-relaxed text-center">
-              Nous sommes <span className="text-[#D4A373] font-semibold">CENIV</span>, un collectif vibrant qui façonne le futur des médias et de la création. <br />
-              <span className="text-[#D4A373] font-semibold">Notre mission</span> est de propulser les idées audacieuses et de raconter des histoires qui résonnent. <br />
-              <span className="text-[#D4A373] font-semibold">Notre vision ? </span> Un monde où la créativité n'a pas de limites et où l'information est accessible et engageante pour tous. <br />
-              <span className="text-[#D4A373] font-semibold">Nos valeurs</span> sont le courage, l'innovation et l'authenticité.
+              {english
+                ? "CENIV helps the African diaspora find information and opportunities, wherever they live. We highlight African talent and initiatives through our media, publications, creative services and digital tools."
+                : "CENIV facilite l’accès à l’information et aux opportunités pour la diaspora africaine, où qu’elle vive. Nos médias, publications, services créatifs et outils numériques donnent de la visibilité aux talents et aux initiatives africaines."}
             </p>
             {/* Section Tabs Mobirise style */}
             <section className="w-full bg-[#001822] rounded-xl py-10 px-8 md:px-16 lg:px-24 xl:px-32 shadow-lg mt-8 mx-auto">
               <div className="flex flex-col md:flex-row gap-16 items-start justify-between">
                 {/* Colonne gauche : Tabs + texte */}
                 <div className="w-full md:w-3/5 flex flex-col">
-                  <div className="flex flex-row gap-4 mb-8">
+                  <div className="flex flex-wrap gap-4 mb-8">
                     {tabs.map((tab, idx) => (
                       <button
                         key={idx}
@@ -96,15 +101,14 @@ export default function About() {
                         aria-selected={activeTab === idx}
                         role="tab"
                       >
-                        {tab.label}
+                        {english ? profilesEnglish[idx].label : tab.label}
                       </button>
                     ))}
                   </div>
                   <div className="mt-2">
                     <p 
                       className="font-serif text-white text-2xl md:text-3xl lg:text-4xl leading-relaxed mb-0"
-                      dangerouslySetInnerHTML={{ __html: tabs[activeTab].text }}
-                    />
+                    >{english ? profilesEnglish[activeTab].text : tabs[activeTab].text}</p>
                   </div>
                 </div>
                 {/* Colonne droite : image + nom + rôle */}
@@ -120,14 +124,16 @@ export default function About() {
                     {tabs[activeTab].name}
                   </h4>
                   <p className="item-role text-white text-lg md:text-xl font-medium text-left leading-relaxed">
-                    {tabs[activeTab].role}
+                    {english ? profilesEnglish[activeTab].role : tabs[activeTab].role}
                   </p>
                 </div>
               </div>
             </section>
             <div className="mt-12 text-center">
               <p className="text-white text-sm opacity-70 leading-relaxed">
-                Fondé le 10 mars 2025 à Marrakech, Maroc
+                {english
+                  ? "Christian Serge Azane launched CENIV in Marrakech on 10 March 2025. His experience studying abroad showed him how hard it could be to find information about internships, jobs and starting a business."
+                  : "Christian Serge Azane a lancé CENIV à Marrakech le 10 mars 2025. Son expérience d’étudiant à l’étranger lui a montré combien il pouvait être difficile de trouver des informations sur les stages, l’emploi et la création d’activité."}
               </p>
             </div>
           </div>
