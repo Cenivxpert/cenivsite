@@ -158,7 +158,7 @@ export default function Section8() {
                                 src={slide.image}
                                 loading="lazy"
                                 alt=""
-                                className="w-full h-[360px] md:h-[360px] object-cover rounded-xl"
+                                className={`w-full h-[360px] md:h-[360px] rounded-xl ${slide.image.startsWith("/assets/activities/") ? "object-contain" : "object-cover"}`}
                               />
                             </div>
                             {/* Shadow gradient overlay */}
