@@ -7,15 +7,15 @@ const cards = [
     title: "Transparence Totale",
     text: "Notre politique éditoriale garantit une information honnête et captivante. Pas de blabla inutile ici.",
     img: "https://r.mobirisesite.com/1844272/assets/images/photo-1708651950011-41558c65a135.jpeg",
-    link: "#",
+    link: "/politique-editoriale",
     btn: "Notre Ligne"
   },
   {
     title: "Partenariats Stratégiques",
     text: "Collaborons pour créer des campagnes publicitaires qui marquent les esprits et génèrent de l'impact.",
     img: "https://r.mobirisesite.com/1844272/assets/images/photo-1717769165971-c81dfab13a1c.jpeg",
-    link: "#",
-    btn: "Notre Ligne"
+    link: "/contact",
+    btn: "Nous contacter"
   }
 ];
 

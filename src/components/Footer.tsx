@@ -31,15 +31,15 @@ export default function Footer() {
           © {new Date().getFullYear()} CENIV — Tous droits réservés
         </div>
         {/* Liens à droite */}
-        <nav className="hidden md:flex md:w-auto flex-row justify-end items-center gap-4 text-white/70">
+        <nav aria-label="Navigation de pied de page" className="flex flex-wrap justify-center md:justify-end items-center gap-x-4 gap-y-2 pb-2 text-white/70">
           <a href="/" className="hover:text-[#D4A373] transition">
             Accueil
           </a>
-          <span className="mx-1">/</span>
+          <span aria-hidden="true">/</span>
           <a href="/contact" className="hover:text-[#D4A373] transition">
             Contact
           </a>
-          <span className="mx-1">/</span>
+          <span aria-hidden="true">/</span>
           <a href="/mentions-legales" className="hover:text-[#D4A373] transition">
             Mentions Légales
           </a>

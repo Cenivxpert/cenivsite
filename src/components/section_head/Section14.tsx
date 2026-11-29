@@ -19,12 +19,12 @@ const cards: Card[] = [
   {
     mainIcon: <FaCheckCircle />,
     mainIconColor: "#FFFFFF",
-    desc: "Dernières Nouvelles",
-    title: "Communiqués",
-    text: "Les dernières nouvelles.",
+    desc: "Actualités",
+    title: "Ceniv News",
+    text: "Suivez les publications de Ceniv News.",
     icon: <FaArrowRight />,
     iconColor: "#FFFFFF",
-    link: "/communiques"
+    link: "https://www.facebook.com/cenivnews"
   },
   {
     mainIcon: <FaCheckCircle />,
@@ -97,7 +97,7 @@ export default function Section14() {
                 <div className="item-wrap border border-[#586102] bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] flex flex-col overflow-hidden h-full rounded-3xl">
                   {/* Main Icon */}
                   <div className="icon-wrapper-main flex items-center justify-center bg-[#586102] h-[280px] rounded-t-3xl">
-                    <a href={card.link} className="flex items-center justify-center">
+                    <a href={card.link} aria-label={card.title} className="flex items-center justify-center">
                       <span style={{ fontSize: 132, color: card.mainIconColor }}>
                         {card.mainIcon}
                       </span>
@@ -114,7 +114,7 @@ export default function Section14() {
                     </div>
                     {/* Secondary Icon */}
                     <div className="icon-wrapper flex justify-end mt-auto">
-                      <a href={card.link}>
+                      <a href={card.link} aria-label={card.title}>
                         <span style={{ fontSize: 24, color: card.iconColor }}>
                           {card.icon}
                         </span>

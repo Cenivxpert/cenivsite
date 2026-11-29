@@ -6,7 +6,6 @@ import Navbar from "./Navbar";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 
-import Section1 from "./section_head/Section1";
 import Section2 from "./section_head/Section2";
 import Section3 from "./section_head/Section3";
 import Section4 from "./section_head/Section4";
@@ -21,7 +20,6 @@ import Section12 from "./section_head/Section12";
 import Section13 from "./section_head/Section13";
 import Section14 from "./section_head/Section14";
 import Section15 from "./section_head/Section15";
-import Section16 from "./section_head/Section16";
 import Section17 from "./section_head/Section17";
 import Section18 from "./section_head/Section18";
 import { useTikTokData } from "../hooks/useTikTokData";
@@ -41,13 +39,13 @@ const staticSlides: CarouselSlide[] = [
     img: "/press/photos-video-hd/Studio-Ceniv-1.jpg",
     title: "TV",
     text: "Vidéos qui captivent, histoires qui résonnent.",
-    link: "#tv"
+    link: "https://www.youtube.com/@CENIV-Diaspora"
   },
   {
     img: "/press/photos-video-hd/Ceniv-design.jpeg",
     title: "Design",
     text: "Esthétique audacieuse pour vos projets.",
-    link: "#design"
+    link: "/branch"
   }
 ];
 
@@ -256,7 +254,7 @@ export default function Header() {
           pour créer des expériences inoubliables.
         </motion.p>
         <motion.a
-          href="#"
+          href="/branch"
           className="inline-block bg-[#1834ebb5] text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition mb-16"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
@@ -266,7 +264,6 @@ export default function Header() {
         </motion.a>
       </div>
 
-      <Section1 />
       <Section2 />
       <Section3 />
       <Section4 />
@@ -281,7 +278,6 @@ export default function Header() {
       <Section13 />
       <Section14 />
       <Section15 />
-      <Section16 />
       <Section17 />
       <Section18 />
     </header>

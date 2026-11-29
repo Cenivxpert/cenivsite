@@ -9,7 +9,7 @@ const cards = [
     title: "Newsroom",
     text: "Accédez aux dernières nouvelles et aux ressources presse.",
     icon: <span className="mbr-iconfont mobi-mbri-right mobi-mbri text-white text-xl" />,
-    link: "#",
+    link: "https://www.facebook.com/cenivnews",
   },
   {
     number: "02",
@@ -17,7 +17,7 @@ const cards = [
     title: "Press Kit",
     text: "Téléchargez logos, photos et bios pour vos besoins.",
     icon: <span className="mbr-iconfont mobi-mbri-right mobi-mbri text-white text-xl" />,
-    link: "#",
+    link: "/press",
   },
 ];
 
@@ -85,7 +85,7 @@ export default function Section9() {
                     </div>
                   </div>
                   <div className="icon-wrapper text-right px-6 pb-6">
-                    <a href={card.link} className="inline-block">
+                    <a href={card.link} aria-label={card.title} className="inline-block">
                       {card.icon}
                     </a>
                   </div>
