@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import HomeHero from '../components/HomeHero'
 import { Helmet } from 'react-helmet-async'
 import { Link, NavLink, Navigate, useLocation } from 'react-router-dom'
 
@@ -78,11 +79,12 @@ export default function Vitrine({ page, locale }: { page: Page; locale: Locale }
           }}>{french ? 'English' : 'Français'}</Link>
         </div>
       </header>
-      <main id="contenu" className="mx-auto max-w-6xl px-5 py-14 md:py-20">
-        <h1 className="max-w-4xl text-4xl font-bold leading-tight md:text-6xl">{title}</h1>
-        {page === 'home' && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-200">{description}</p>}
+      <main id="contenu" className={page === 'home' ? 'pb-14 md:pb-20' : 'mx-auto max-w-6xl px-5 py-14 md:py-20'}>
+        {page === 'home'
+          ? <HomeHero french={french} heading={heading} description={description} />
+          : <h1 className="max-w-4xl text-4xl font-bold leading-tight md:text-6xl">{title}</h1>}
         {(page === 'home' || page === 'activities') && (
-          <section aria-label={routes.activities.labels[languageIndex]} className="mt-12">
+          <section aria-label={routes.activities.labels[languageIndex]} className={page === 'home' ? 'mx-auto mt-12 max-w-6xl px-5' : 'mt-12'}>
             {page === 'home' && <h2 className="mb-6 text-2xl font-bold">{routes.activities.labels[languageIndex]}</h2>}
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {activities.map(activity => (
