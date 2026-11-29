@@ -67,7 +67,7 @@ export default function Navbar() {
             transition={{ duration: 0.5, delay: 0.3 }}
           >
             <Link to={localizedPath('/branch')} className="text-white px-3 lg:px-4 py-2 rounded hover:bg-[#ba4b0bce] hover:underline decoration-black decoration-2 underline-offset-[6px] hover:scale-105 transition-all">
-              {english ? 'Services' : 'Services'}
+              {english ? 'Activities' : 'Activités'}
             </Link>
           </motion.li>
           <motion.li
@@ -143,7 +143,7 @@ export default function Navbar() {
             className="text-white px-3 lg:px-4 py-2 rounded hover:bg-[#ba4b0bce] hover:underline decoration-black decoration-2 underline-offset-[6px] hover:scale-105 transition-all" 
             onClick={() => setIsOpen(false)}
           >
-            {english ? 'Services' : 'Services'}
+            {english ? 'Activities' : 'Activités'}
           </Link>
           <Link 
             to={localizedPath('/press')} 

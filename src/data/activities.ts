@@ -1,0 +1,8 @@
+export const activities = [
+  { name: "CENIV TV", image: "https://r.mobirisesite.com/1844272/assets/images/photo-1485120819915-91622ebd2d00.jpeg", fr: "L’actualité, la motivation et le divertissement en vidéo.", en: "Current affairs, motivation and entertainment in video.", url: "https://www.youtube.com/@CENIV-Diaspora" },
+  { name: "Ceniv Albeta Design", image: "https://r.mobirisesite.com/1844272/assets/images/photo-1660480339323-e4c6c588442e.jpeg", fr: "Identité visuelle, affiches et supports pour les réseaux sociaux.", en: "Visual identities, posters and social media design.", url: "https://www.facebook.com/CenivAlbetaDesign/" },
+  { name: "Ceniv News", image: "https://r.mobirisesite.com/1844272/assets/images/photo-1686256329888-91782b1cc9b3.jpeg", fr: "L’actualité des diasporas africaines et de leurs pays d’origine.", en: "News from African diaspora communities and their countries of origin.", url: "https://www.facebook.com/cenivnews" },
+  { name: "Ceniv Blog", image: "/press/photos-video-hd/Ceniv-&-Centrafric-Community.jpg", fr: "Des ressources sur les études, l’emploi et l’entrepreneuriat.", en: "Resources on education, employment and entrepreneurship." },
+  { name: "Ceniv Pulse", image: "/press/photos-video-hd/Ceniv-coding.jpg", fr: "Un assistant pour auditer et gérer sa présence sur les réseaux sociaux.", en: "An assistant for auditing and managing your social media presence.", url: "https://ceniv-pulse.cenivxpert.com/" },
+  { name: "Ceniv Édition", image: "/press/photos-video-hd/Ceniv-vacance.jpg", fr: "Des guides numériques pour voyager et préparer ses projets.", en: "Digital guides for travel and everyday projects.", url: "https://ceniv-editions.cenivxpert.com/" },
+];

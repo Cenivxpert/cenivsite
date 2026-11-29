@@ -5,23 +5,12 @@ import { motion } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
 
 
-// Slides data
-const slides = [
-  {
-    title: "CENIV TV : <br/>L'Écran Qui Parle",
-    img: "https://r.mobirisesite.com/1844272/assets/images/photo-1485120819915-91622ebd2d00.jpeg",
-  },
-  {
-    title: "Ceniv Albeta Design : <br/>L'Art en Mouvement",
-    img: "https://r.mobirisesite.com/1844272/assets/images/photo-1660480339323-e4c6c588442e.jpeg",
-  },
-  {
-    title: "Ceniv News : <br/>L'Information Qui Compte",
-    img: "https://r.mobirisesite.com/1844272/assets/images/photo-1686256329888-91782b1cc9b3.jpeg",
-  },
-];
+import { activities as slides } from "../../data/activities";
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 
 export default function Section8() {
+  const { locale } = useSiteLanguage();
+  const english = locale === "en";
   const [emblaRef, emblaApi] = useEmblaCarousel({ 
     loop: true,
     align: "center"
@@ -69,7 +58,7 @@ export default function Section8() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
-              Nos Univers
+              {english ? "Our Activities" : "Nos Univers"}
             </motion.h2>
             <div className="text-wrapper w-full">
               <motion.p
@@ -78,7 +67,7 @@ export default function Section8() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}
               >
-                Chaque facette de CENIV brille de sa propre lumière.
+                {english ? "Explore the six activities of CENIV." : "Découvrez les six activités de CENIV."}
               </motion.p>
             </div>
           </div>
@@ -89,23 +78,30 @@ export default function Section8() {
                 <div className="embla__container embla__container-section8">
                   {slides.map((slide, idx) => (
                     <div
-                      key={idx}
+                      key={slide.name}
+                      aria-hidden={idx !== selectedIndex}
                       className="embla__slide slider-image item flex justify-center items-center min-w-full"
                     >
                       <div className="slide-content w-full flex flex-col md:flex-row items-center justify-center">
                         <div className="item-wrapper flex flex-col md:flex-row items-center w-full">
-                          <div className="item-content flex flex-col items-start text-left ml-8 md:ml-4 lg:ml-2 xl:ml-0">  {/* Sortir de la boîte */}
+                          <div className="item-content flex flex-col items-center md:items-start text-left md:ml-4 lg:ml-2 xl:ml-0">  {/* Sortir de la boîte */}
                             <h4 
                               className="item-title font-section8 text-white text-2xl md:text-3xl font-medium mb-2 text-center md:text-left"
                               style={{ lineHeight: '1.8' }}
-                              dangerouslySetInnerHTML={{ __html: slide.title }}
-                            ></h4>
+                            >{slide.name}</h4>
+                            <p className="mb-3 px-3 text-center md:text-left">{slide[locale]}</p>
+                            {slide.url ? (
+                              <a className="mb-4 px-3 text-[#D4A373] underline" href={slide.url} tabIndex={idx === selectedIndex ? 0 : -1}>{english ? "Explore" : "Découvrir"} {slide.name}</a>
+                            ) : (
+                              <span className="mb-4 px-3 text-white/75">{english ? "In development" : "En préparation"}</span>
+                            )}
                           </div>
                           <div className="item-img -mb-4 w-full md:w-3/5 relative">
                             <div className="item-wrap p-1 md:p-3 border-2 border-[#D4A373] rounded-3xl shadow-lg">
                               <img
-                                src={slide.img}
-                                alt={slide.title}
+                                src={slide.image}
+                                loading="lazy"
+                                alt=""
                                 className="w-full h-[360px] md:h-[360px] object-cover rounded-xl"
                               />
                             </div>
@@ -128,7 +124,7 @@ export default function Section8() {
               <button
                 className="embla__button embla__button--prev absolute -left-28 top-1/2 -translate-y-1/2 w-12 h-12 bg-[#1D2200] text-white rounded-full flex justify-center items-center shadow-lg hover:scale-105 transition"
                 onClick={scrollPrev}
-                aria-label="Précédent"
+                aria-label={english ? "Previous" : "Précédent"}
               >
                 <span className="mobi-mbri mobi-mbri-left mbr-iconfont text-2xl">
                   &#8592;
@@ -137,7 +133,7 @@ export default function Section8() {
               <button
                 className="embla__button embla__button--next absolute -right-28 top-1/2 -translate-y-1/2 w-12 h-12 bg-[#1D2200] text-white rounded-full flex justify-center items-center shadow-lg hover:scale-105 transition"
                 onClick={scrollNext}
-                aria-label="Suivant"
+                aria-label={english ? "Next" : "Suivant"}
               >
                 <span className="mobi-mbri mobi-mbri-right mbr-iconfont text-2xl">
                   &#8594;
@@ -147,10 +143,12 @@ export default function Section8() {
           </div>
           {/* Exemple : Indicateurs de slides */}
           <div className="flex justify-center mt-4 space-x-2">
-            {slides.map((_, index) => (
+            {slides.map((slide, index) => (
               <button
-                key={index}
-                className={`w-3 h-3 rounded-full transition-colors ${
+                key={slide.name}
+                aria-label={slide.name}
+                aria-pressed={selectedIndex === index}
+                className={`w-8 h-8 rounded-full border-[10px] border-[#001822] transition-colors ${
                   selectedIndex === index 
                     ? "bg-[#D4A373]" 
                     : "bg-white/30"
