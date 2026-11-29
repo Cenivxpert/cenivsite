@@ -48,7 +48,21 @@ const cards: Card[] = [
   }
 ];
 
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+
 export default function Section14() {
+  const { locale, localizedPath } = useSiteLanguage();
+  const english = locale === "en";
+  const translations: Record<string, string> = {
+  "Actualités": "News",
+  "Suivez les publications de Ceniv News.": "Follow Ceniv News.",
+  "Dossier de Presse": "Press kit",
+  "Nos outils.": "Press resources.",
+  "Fondateurs": "Founders",
+  "Nos visages.": "Meet the people behind CENIV."
+};
+  const translate = (value: string) => english ? translations[value] ?? value : value;
+
   return (
     <section className="relative w-full py-16 md:py-24 flex items-center justify-center overflow-hidden">
       {/* Content */}
@@ -64,7 +78,7 @@ export default function Section14() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7 }}
               >
-                Au Cœur de l'Action
+                {english ? "News and resources" : "Au Cœur de l'Action"}
               </motion.h2>
               <div className="text-wrapper w-full">
                 <motion.p
@@ -73,7 +87,7 @@ export default function Section14() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.1 }}
                 >
-                  Accédez à notre univers médiatique.
+                  {english ? "Find our news, press kit and biographies." : "Accédez à notre univers médiatique."}
                 </motion.p>
               </div>
             </div>
@@ -97,7 +111,7 @@ export default function Section14() {
                 <div className="item-wrap border border-[#586102] bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] flex flex-col overflow-hidden h-full rounded-3xl">
                   {/* Main Icon */}
                   <div className="icon-wrapper-main flex items-center justify-center bg-[#586102] h-[280px] rounded-t-3xl">
-                    <a href={card.link} aria-label={card.title} className="flex items-center justify-center">
+                    <a href={card.link.startsWith("/") ? localizedPath(card.link) : card.link} aria-label={translate(card.title)} className="flex items-center justify-center">
                       <span style={{ fontSize: 132, color: card.mainIconColor }}>
                         {card.mainIcon}
                       </span>
@@ -106,15 +120,15 @@ export default function Section14() {
                   {/* Texts */}
                   <div className="text-wrap px-6 py-6 flex-grow flex flex-col justify-between">
                     <div>
-                      <p className="item-desc font-serif text-white text-lg mb-2">{card.desc}</p>
+                      <p className="item-desc font-serif text-white text-lg mb-2">{translate(card.desc)}</p>
                       <h4 className="item-title font-serif text-white text-2xl font-bold mb-2">
-                        {card.title}
+                        {translate(card.title)}
                       </h4>
-                      <p className="item-text font-serif text-white text-base md:text-lg mb-4">{card.text}</p>
+                      <p className="item-text font-serif text-white text-base md:text-lg mb-4">{translate(card.text)}</p>
                     </div>
                     {/* Secondary Icon */}
                     <div className="icon-wrapper flex justify-end mt-auto">
-                      <a href={card.link} aria-label={card.title}>
+                      <a href={card.link.startsWith("/") ? localizedPath(card.link) : card.link} aria-label={translate(card.title)}>
                         <span style={{ fontSize: 24, color: card.iconColor }}>
                           {card.icon}
                         </span>
