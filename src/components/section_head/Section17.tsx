@@ -12,7 +12,11 @@ interface FormData {
   email: string;
 }
 
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+
 export default function Section17() {
+  const { locale } = useSiteLanguage();
+  const english = locale === "en";
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: ''
@@ -112,7 +116,7 @@ export default function Section17() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7 }}
                   >
-                    Parlons Affaires
+                    {english ? "Work with us" : "Parlons Affaires"}
                   </motion.h2>
                   <div className="text-wrapper">
                     <motion.p
@@ -121,7 +125,7 @@ export default function Section17() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.7, delay: 0.1 }}
                     >
-                      Envoyez-nous un message, nous vous contacterons dans les plus brefs délais.
+                      {english ? "Get in touch and we’ll get back to you." : "Envoyez-nous un message, nous vous contacterons dans les plus brefs délais."}
                     </motion.p>
                   </div>
                 </div>
@@ -134,7 +138,7 @@ export default function Section17() {
                   <div className="dragArea row flex flex-col gap-4">
                     <div className="form-group mb-3 w-full">
                       <label htmlFor="section17-name" className="sr-only">
-                        Nom complet
+                        {english ? "Full name" : "Nom complet"}
                       </label>
                       <input
                         type="text"
@@ -142,16 +146,16 @@ export default function Section17() {
                         name="name"
                         value={formData.name}
                         onChange={handleInputChange}
-                        placeholder="Nom"
+                        placeholder={english ? "Name" : "Nom"}
                         className="form-control w-full px-4 py-3 rounded-lg border border-white bg-transparent text-white text-lg placeholder:text-white/70 focus:border-[#D4A373] transition"
                         autoComplete="name"
                         required
-                        aria-label="Nom complet"
+                        aria-label={english ? "Full name" : "Nom complet"}
                       />
                     </div>
                     <div className="form-group mb-3 w-full">
                       <label htmlFor="section17-email" className="sr-only">
-                        Adresse email
+                        {english ? "Email address" : "Adresse email"}
                       </label>
                       <input
                         type="email"
@@ -163,7 +167,7 @@ export default function Section17() {
                         className="form-control w-full px-4 py-3 rounded-lg border border-white bg-transparent text-white text-lg placeholder:text-white/70 focus:border-[#D4A373] transition"
                         autoComplete="email"
                         required
-                        aria-label="Adresse email"
+                        aria-label={english ? "Email address" : "Adresse email"}
                       />
                     </div>
                     
@@ -174,7 +178,7 @@ export default function Section17() {
                         animate={{ opacity: 1, y: 0 }}
                         className="bg-green-500/20 border border-green-400/30 rounded-lg p-4 text-green-200 text-center"
                       >
-                        ✅ Message envoyé avec succès ! Nous vous contacterons bientôt.
+                        {english ? "✅ Message sent. We’ll be in touch soon." : "✅ Message envoyé avec succès ! Nous vous contacterons bientôt."}
                       </motion.div>
                     )}
                     
@@ -184,7 +188,7 @@ export default function Section17() {
                         animate={{ opacity: 1, y: 0 }}
                         className="bg-red-500/20 border border-red-400/30 rounded-lg p-4 text-red-200 text-center"
                       >
-                        ❌ Erreur lors de l'envoi. Veuillez réessayer.
+                        {english ? "❌ Your message could not be sent. Please try again." : "❌ Erreur lors de l'envoi. Veuillez réessayer."}
                       </motion.div>
                     )}
                     
@@ -198,7 +202,7 @@ export default function Section17() {
                             : 'bg-[#D4A373] text-[#1D2200] hover:bg-[#ba4b0bce]'
                         }`}
                       >
-                        {isSubmitting ? 'Envoi en cours...' : 'Envoyer'}
+                        {isSubmitting ? (english ? 'Sending…' : 'Envoi en cours…') : (english ? 'Send' : 'Envoyer')}
                       </button>
                     </div>
                   </div>
