@@ -21,7 +21,17 @@ const cards = [
   },
 ];
 
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+
 export default function Section9() {
+  const { locale } = useSiteLanguage();
+  const english = locale === "en";
+  const translations: Record<string, string> = {
+  "Accédez aux dernières nouvelles et aux ressources presse.": "Read the latest news and find press resources.",
+  "Téléchargez logos, photos et bios pour vos besoins.": "Download logos, photos and biographies."
+};
+  const translate = (value: string) => english ? translations[value] ?? value : value;
+
   return (
     <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
 
@@ -35,7 +45,7 @@ export default function Section9() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            Au Cœur de l'Action
+            {english ? "News and press" : "Au Cœur de l'Action"}
           </motion.h2>
           <motion.p
             className="font-serif text-white text-xl md:text-xl text-center w-full md:w-1/2 mbr-text"
@@ -43,7 +53,7 @@ export default function Section9() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
-            Plongez dans notre centre névralgique de l'information.
+            {english ? "Find our latest news and press resources." : "Plongez dans notre centre névralgique de l'information."}
           </motion.p>
         </div>
         {/* Cards */}
@@ -65,7 +75,7 @@ export default function Section9() {
                     <div className="image-wrap">
                       <img
                         src={card.img}
-                        alt={card.title}
+                        alt={translate(card.title)}
                         className="w-full object-cover"
                         style={{
                           height: "680px",
@@ -80,12 +90,12 @@ export default function Section9() {
                       </p>
                     </div>
                     <div className="item-content px-6 py-6">
-                      <h4 className="item-title font-serif text-white text-2xl mb-2">{card.title}</h4>
-                      <p className="item-text font-serif text-white text-lg mb-0">{card.text}</p>
+                      <h4 className="item-title font-serif text-white text-2xl mb-2">{translate(card.title)}</h4>
+                      <p className="item-text font-serif text-white text-lg mb-0">{translate(card.text)}</p>
                     </div>
                   </div>
                   <div className="icon-wrapper text-right px-6 pb-6">
-                    <a href={card.link} aria-label={card.title} className="inline-block">
+                    <a href={card.link} aria-label={translate(card.title)} className="inline-block">
                       {card.icon}
                     </a>
                   </div>
