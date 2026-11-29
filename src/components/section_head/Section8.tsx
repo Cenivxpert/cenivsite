@@ -158,17 +158,17 @@ export default function Section8() {
                                 src={slide.image}
                                 loading="lazy"
                                 alt=""
-                                className={`w-full h-[360px] md:h-[360px] rounded-xl ${slide.image.startsWith("/assets/activities/") ? "bg-[#001822] object-contain" : "object-cover"}`}
+                                className="w-full h-[360px] md:h-[360px] object-cover rounded-xl"
                               />
                             </div>
                             {/* Shadow gradient overlay */}
-                            {!slide.image.startsWith("/assets/activities/") && <div
+                            <div
                               className="absolute -bottom-2 left-0 w-full h-3/5 rounded-xl pointer-events-none"
                               style={{
                                 background:
                                   "linear-gradient(0deg, #001822 35%, transparent 98%)",
                               }}
-                            ></div>}
+                            ></div>
                           </div>
                         </div>
                       </div>
