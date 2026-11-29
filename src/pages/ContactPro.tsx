@@ -1,35 +1,27 @@
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FaArrowLeft, FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin } from 'react-icons/fa';
+import { FaArrowLeft, FaEnvelope, FaMapMarkerAlt, FaLinkedin } from 'react-icons/fa';
 
 const contacts = [
   {
     department: "Direction Générale",
     name: "Équipe CENIV",
-    email: "direction@ceniv.com",
-    phone: "+33 (0)1 XX XX XX XX",
     description: "Pour les partenariats stratégiques et collaborations"
   },
   {
     department: "CENIV TV",
     name: "Production Audiovisuelle",
-    email: "tv@ceniv.com", 
-    phone: "+33 (0)1 XX XX XX XX",
     description: "Projets vidéo, documentaires et contenus audiovisuels"
   },
   {
     department: "Ceniv Alberta Design",
     name: "Studio Créatif",
-    email: "design@ceniv.com",
-    phone: "+33 (0)1 XX XX XX XX", 
     description: "Identité visuelle, branding et design graphique"
   },
   {
     department: "Ceniv News",
     name: "Rédaction",
-    email: "news@ceniv.com",
-    phone: "+33 (0)1 XX XX XX XX",
     description: "Couverture médiatique et relations presse"
   }
 ];
@@ -93,14 +85,8 @@ export default function ContactPro() {
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
                       <FaEnvelope className="text-[#D4A373]" />
-                      <a href={`mailto:${contact.email}`} className="text-white hover:text-[#D4A373] transition-colors">
-                        {contact.email}
-                      </a>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <FaPhone className="text-[#D4A373]" />
-                      <a href={`tel:${contact.phone}`} className="text-white hover:text-[#D4A373] transition-colors">
-                        {contact.phone}
+                      <a href={`mailto:cenivxpert.mk96@outlook.com?subject=${encodeURIComponent(contact.department)}`} className="text-white hover:text-[#D4A373] transition-colors">
+                        Écrire à CENIV
                       </a>
                     </div>
                   </div>
@@ -124,10 +110,7 @@ export default function ContactPro() {
                     Adresse
                   </h4>
                   <p className="text-gray-300 leading-relaxed">
-                    CENIV<br />
-                    [Adresse complète à compléter]<br />
-                    [Code postal] [Ville]<br />
-                    France
+                    Marrakech, Maroc
                   </p>
                 </div>
                 
