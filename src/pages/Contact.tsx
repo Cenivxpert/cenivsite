@@ -1,3 +1,4 @@
+import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
@@ -23,7 +24,55 @@ interface ValidationErrors {
   message?: string;
 }
 
+const englishCopy: Record<string, string> = {
+  "Contactez-Nous": "Contact us",
+  "Envoyez-nous un message": "Send us a message",
+  "Nom complet *": "Full name *",
+  "Email *": "Email *",
+  "Sujet *": "Subject *",
+  "Message *": "Message *",
+  "Votre nom": "Your name",
+  "votre@email.com": "you@example.com",
+  "Choisir un sujet": "Select a subject",
+  "Design & Branding": "Design & branding",
+  "Développement Web": "Web development",
+  "Communication Digitale": "Digital communications",
+  "Audiovisuel & Média": "Video, audio & media",
+  "Partenariat": "Partnership",
+  "Autre": "Other",
+  "Décrivez votre projet en détail...": "Tell us about your project…",
+  "Envoi en cours...": "Sending…",
+  "Envoyer le message": "Send message",
+  "✅ Message envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.": "✅ Message sent. We’ll get back to you as soon as possible.",
+  "❌ Une erreur s'est produite. Veuillez réessayer ou nous contacter directement.": "❌ Your message could not be sent. Try again or contact us directly.",
+  "Message envoyé !": "Message sent!",
+  "Merci de nous avoir contactés. Notre équipe vous répondra sous 24h.": "Thanks for getting in touch. Our team will reply within 24 hours.",
+  "Nos Coordonnées": "Contact details",
+  "Téléphone": "Phone",
+  "Localisation": "Location",
+  "Site web": "Website",
+  "Suivez-nous": "Follow us",
+  "Disponibilités": "Hours",
+  "Lundi - Vendredi": "Monday–Friday",
+  "Samedi": "Saturday",
+  "Dimanche": "Sunday",
+  "Fermé": "Closed",
+  "💡 Réponse garantie sous 24h les jours ouvrables": "💡 We reply within 24 hours on business days",
+  "9h00 - 18h00": "09:00–18:00",
+  "10h00 - 16h00": "10:00–16:00",
+  "Le nom est requis": "Enter your name.",
+  "Le nom doit contenir au moins 2 caractères": "Enter at least 2 characters.",
+  "L'email est requis": "Enter your email address.",
+  "Format d'email invalide": "Enter a valid email address.",
+  "Le sujet est requis": "Select a subject.",
+  "Le message est requis": "Enter a message.",
+  "Le message doit contenir au moins 10 caractères": "Enter at least 10 characters."
+};
+
 export default function Contact() {
+  const { locale } = useSiteLanguage();
+  const english = locale === "en";
+  const translate = (text: string) => english ? englishCopy[text] ?? text : text;
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
@@ -133,8 +182,8 @@ export default function Contact() {
   const contactInfo = {
     email: "cenivxpert.mk96@outlook.com",
     phone: "+212 601 058 129",
-    address: "Marrakech, Maroc",
-    website: "https://ceniv.vercel.app",
+    address: english ? "Marrakech, Morocco" : "Marrakech, Maroc",
+    website: "https://cenivxpert.com",
     socials: [
       { name: "LinkedIn", url: "https://www.linkedin.com/company/ceniv-design-digital-communication", icon: "💼" },
       { name: "Instagram", url: "https://www.instagram.com/ceniv_official/", icon: "📸" },
@@ -143,7 +192,12 @@ export default function Contact() {
     ]
   };
 
-  const services = [
+  const services = english ? [
+    { name: "Graphic design", icon: "🎨", description: "Logos, visual identity and branding" },
+    { name: "Web design", icon: "💻", description: "Websites, applications and UI/UX" },
+    { name: "Communications", icon: "📢", description: "Strategy, social media and content" },
+    { name: "Video and audio", icon: "🎬", description: "Videos, podcasts and editing" },
+  ] : [
     { name: "Design Graphique", icon: "🎨", description: "Logo, identité visuelle, branding" },
     { name: "Web Design", icon: "💻", description: "Sites web, applications, UI/UX" },
     { name: "Communication", icon: "📢", description: "Stratégie, réseaux sociaux, content" },
@@ -154,7 +208,7 @@ export default function Contact() {
     <>
       <Helmet>
         <title>Contact - CENIV</title>
-        <meta name="description" content="Contactez CENIV pour vos projets de design, communication digitale et création de contenu. Devis gratuit disponible." />
+        <meta name="description" content={english ? "Contact CENIV for design, digital communications and media projects." : "Contactez CENIV pour vos projets de design, de communication digitale et de création de contenu."} />
         <meta name="keywords" content="CENIV, contact, devis, design, communication digitale, Marrakech" />
       </Helmet>
       <Navbar />
@@ -169,11 +223,10 @@ export default function Contact() {
               <span className="text-[#D4A373] font-semibold">Contact</span>
             </div>
             <h1 className="text-5xl md:text-7xl font-bold py-4 mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
-              Contactez-Nous
+              {translate("Contactez-Nous")}
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
-              Prêt à donner vie à vos projets ? <span className="text-[#D4A373] font-semibold">CENIV</span> est là pour vous accompagner 
-              dans votre transformation digitale et créative.
+              {english ? "Talk to CENIV about your design, digital communications or media project." : "Parlons de ton projet de design, de communication digitale ou de création de contenu."}
             </p>
           </div>
 
@@ -202,13 +255,13 @@ export default function Contact() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <h2 className="text-3xl font-bold text-[#D4A373] mb-8">Envoyez-nous un message</h2>
+              <h2 className="text-3xl font-bold text-[#D4A373] mb-8">{translate("Envoyez-nous un message")}</h2>
               
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="name" className="block text-white font-semibold mb-2">
-                      Nom complet *
+                      {translate("Nom complet *")}
                     </label>
                     <input
                       type="text"
@@ -218,13 +271,13 @@ export default function Contact() {
                       onChange={handleInputChange}
                       required
                       className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:border-[#D4A373] focus:outline-none focus:ring-2 focus:ring-[#D4A373]/50 transition-all"
-                      placeholder="Votre nom"
+                      placeholder={translate("Votre nom")}
                     />
                   </div>
                   
                   <div>
                     <label htmlFor="email" className="block text-white font-semibold mb-2">
-                      Email *
+                      {translate("Email *")}
                     </label>
                     <input
                       type="email"
@@ -234,14 +287,14 @@ export default function Contact() {
                       onChange={handleInputChange}
                       required
                       className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:border-[#D4A373] focus:outline-none focus:ring-2 focus:ring-[#D4A373]/50 transition-all"
-                      placeholder="votre@email.com"
+                      placeholder={translate("votre@email.com")}
                     />
                   </div>
                 </div>
 
                 <div>
                   <label htmlFor="subject" className="block text-white font-semibold mb-2">
-                    Sujet *
+                    {translate("Sujet *")}
                   </label>
                   <select
                     id="subject"
@@ -251,19 +304,19 @@ export default function Contact() {
                     required
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:border-[#D4A373] focus:outline-none focus:ring-2 focus:ring-[#D4A373]/50 transition-all"
                   >
-                    <option value="" className="bg-[#001822]">Choisir un sujet</option>
-                    <option value="design" className="bg-[#001822]">Design & Branding</option>
-                    <option value="web" className="bg-[#001822]">Développement Web</option>
-                    <option value="communication" className="bg-[#001822]">Communication Digitale</option>
-                    <option value="audiovisuel" className="bg-[#001822]">Audiovisuel & Média</option>
-                    <option value="partenariat" className="bg-[#001822]">Partenariat</option>
-                    <option value="autre" className="bg-[#001822]">Autre</option>
+                    <option value="" className="bg-[#001822]">{translate("Choisir un sujet")}</option>
+                    <option value="design" className="bg-[#001822]">{translate("Design & Branding")}</option>
+                    <option value="web" className="bg-[#001822]">{translate("Développement Web")}</option>
+                    <option value="communication" className="bg-[#001822]">{translate("Communication Digitale")}</option>
+                    <option value="audiovisuel" className="bg-[#001822]">{translate("Audiovisuel & Média")}</option>
+                    <option value="partenariat" className="bg-[#001822]">{translate("Partenariat")}</option>
+                    <option value="autre" className="bg-[#001822]">{translate("Autre")}</option>
                   </select>
                 </div>
 
                 <div>
                   <label htmlFor="message" className="block text-white font-semibold mb-2">
-                    Message *
+                    {translate("Message *")}
                   </label>
                   <textarea
                     id="message"
@@ -273,7 +326,7 @@ export default function Contact() {
                     required
                     rows={6}
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:border-[#D4A373] focus:outline-none focus:ring-2 focus:ring-[#D4A373]/50 transition-all resize-none"
-                    placeholder="Décrivez votre projet en détail..."
+                    placeholder={translate("Décrivez votre projet en détail...")}
                   />
                 </div>
 
@@ -285,11 +338,11 @@ export default function Contact() {
                   {isSubmitting ? (
                     <>
                       <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#001822]"></div>
-                      Envoi en cours...
+                      {translate("Envoi en cours...")}
                     </>
                   ) : (
                     <>
-                      <span>Envoyer le message</span>
+                      <span>{translate("Envoyer le message")}</span>
                       <span>🚀</span>
                     </>
                   )}
@@ -301,7 +354,7 @@ export default function Contact() {
                     animate={{ opacity: 1, y: 0 }}
                     className="bg-green-500/20 border border-green-500/50 rounded-xl p-4 text-green-300"
                   >
-                    ✅ Message envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.
+                    {translate("✅ Message envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.")}
                   </motion.div>
                 )}
 
@@ -311,7 +364,7 @@ export default function Contact() {
                     animate={{ opacity: 1, y: 0 }}
                     className="bg-red-500/20 border border-red-500/50 rounded-xl p-4 text-red-300"
                   >
-                    ❌ Une erreur s'est produite. Veuillez réessayer ou nous contacter directement.
+                    {translate("❌ Une erreur s'est produite. Veuillez réessayer ou nous contacter directement.")}
                   </motion.div>
                 )}
 
@@ -333,9 +386,9 @@ export default function Contact() {
                         className="bg-[#001f2b] border border-[#D4A373]/40 rounded-3xl p-8 shadow-2xl text-center max-w-sm mx-auto"
                       >
                         <div className="text-6xl mb-4 animate-bounce">✅</div>
-                        <h3 className="text-2xl font-bold text-[#D4A373] mb-2">Message envoyé !</h3>
+                        <h3 className="text-2xl font-bold text-[#D4A373] mb-2">{translate("Message envoyé !")}</h3>
                         <p className="text-gray-300 mb-6">
-                          Merci de nous avoir contactés. Notre équipe vous répondra sous 24h.
+                          {translate("Merci de nous avoir contactés. Notre équipe vous répondra sous 24h.")}
                         </p>
                         <button
                           onClick={() => setSubmitStatus('idle')}
@@ -361,7 +414,7 @@ export default function Contact() {
             >
               {/* Coordonnées */}
               <div className="bg-white/5 backdrop-blur-lg rounded-3xl p-8 border border-white/10">
-                <h3 className="text-2xl font-bold text-[#D4A373] mb-6">Nos Coordonnées</h3>
+                <h3 className="text-2xl font-bold text-[#D4A373] mb-6">{translate("Nos Coordonnées")}</h3>
                 <div className="space-y-4">
                   <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
                     <div className="text-2xl">✉️</div>
@@ -376,7 +429,7 @@ export default function Contact() {
                   <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
                     <div className="text-2xl">📱</div>
                     <div>
-                      <p className="text-[#D4A373] font-semibold">Téléphone</p>
+                      <p className="text-[#D4A373] font-semibold">{translate("Téléphone")}</p>
                       <a href={`tel:${contactInfo.phone}`} className="text-white hover:text-[#D4A373] transition-colors">
                         {contactInfo.phone}
                       </a>
@@ -386,7 +439,7 @@ export default function Contact() {
                   <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
                     <div className="text-2xl">📍</div>
                     <div>
-                      <p className="text-[#D4A373] font-semibold">Localisation</p>
+                      <p className="text-[#D4A373] font-semibold">{translate("Localisation")}</p>
                       <p className="text-white">{contactInfo.address}</p>
                     </div>
                   </div>
@@ -394,7 +447,7 @@ export default function Contact() {
                   <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
                     <div className="text-2xl">🌐</div>
                     <div>
-                      <p className="text-[#D4A373] font-semibold">Site web</p>
+                      <p className="text-[#D4A373] font-semibold">{translate("Site web")}</p>
                       <a href={contactInfo.website} target="_blank" rel="noopener noreferrer" 
                          className="text-white hover:text-[#D4A373] transition-colors">
                         {contactInfo.website}
@@ -406,7 +459,7 @@ export default function Contact() {
 
               {/* Réseaux sociaux */}
               <div className="bg-white/5 backdrop-blur-lg rounded-3xl p-8 border border-white/10">
-                <h3 className="text-2xl font-bold text-[#D4A373] mb-6">Suivez-nous</h3>
+                <h3 className="text-2xl font-bold text-[#D4A373] mb-6">{translate("Suivez-nous")}</h3>
                 <div className="grid grid-cols-1 gap-3">
                   {contactInfo.socials.map((social) => (
                     <a
@@ -425,23 +478,23 @@ export default function Contact() {
 
               {/* Horaires */}
               <div className="bg-white/5 backdrop-blur-lg rounded-3xl p-8 border border-white/10">
-                <h3 className="text-2xl font-bold text-[#D4A373] mb-6">Disponibilités</h3>
+                <h3 className="text-2xl font-bold text-[#D4A373] mb-6">{translate("Disponibilités")}</h3>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-gray-300">Lundi - Vendredi</span>
-                    <span className="text-white font-semibold">9h00 - 18h00</span>
+                    <span className="text-gray-300">{translate("Lundi - Vendredi")}</span>
+                    <span className="text-white font-semibold">{translate("9h00 - 18h00")}</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-gray-300">Samedi</span>
-                    <span className="text-white font-semibold">10h00 - 16h00</span>
+                    <span className="text-gray-300">{translate("Samedi")}</span>
+                    <span className="text-white font-semibold">{translate("10h00 - 16h00")}</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-gray-300">Dimanche</span>
-                    <span className="text-red-300">Fermé</span>
+                    <span className="text-gray-300">{translate("Dimanche")}</span>
+                    <span className="text-red-300">{translate("Fermé")}</span>
                   </div>
                   <div className="mt-4 p-3 bg-[#D4A373]/10 rounded-xl">
                     <p className="text-sm text-[#D4A373]">
-                      💡 Réponse garantie sous 24h les jours ouvrables
+                      {translate("💡 Réponse garantie sous 24h les jours ouvrables")}
                     </p>
                   </div>
                 </div>
