@@ -81,7 +81,7 @@ export default function Navbar() {
             transition={{ duration: 0.5, delay: 0.4 }}
           >
             <details className="group relative">
-              <summary className="flex cursor-pointer list-none items-center gap-2 whitespace-nowrap rounded px-3 py-2 text-white hover:bg-[#e48a1f] hover:text-[#001822] focus-visible:bg-[#e48a1f] focus-visible:text-[#001822] focus-visible:outline [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center gap-2 whitespace-nowrap rounded px-3 py-2 text-white hover:bg-[#ba4b0bce] hover:underline decoration-black decoration-2 underline-offset-[6px] focus-visible:bg-[#ba4b0bce] focus-visible:underline focus-visible:outline [&::-webkit-details-marker]:hidden">
                 {mediaLabel} <span aria-hidden="true" className="group-open:rotate-180">⌄</span>
               </summary>
               <ul className="absolute right-0 top-full mt-2 min-w-48 rounded-xl border border-white/20 bg-[#082630] p-2 shadow-xl">
@@ -90,7 +90,7 @@ export default function Navbar() {
                     <Link to={localizedPath(path)} onClick={(event) => {
                       const details = event.currentTarget.closest("details");
                       if (details) details.open = false;
-                    }} className="block rounded-lg px-3 py-2 text-white hover:bg-[#e48a1f] hover:text-[#001822] focus-visible:bg-[#e48a1f] focus-visible:text-[#001822] focus-visible:outline">{label}</Link>
+                    }} className="block rounded-lg px-3 py-2 text-white hover:bg-[#ba4b0bce] hover:underline decoration-black decoration-2 underline-offset-[6px] focus-visible:bg-[#ba4b0bce] focus-visible:underline focus-visible:outline">{label}</Link>
                   </li>
                 ))}
               </ul>
@@ -165,7 +165,7 @@ export default function Navbar() {
           <div className="my-2 border-y border-white/15 py-2">
             <p className="px-3 py-1 text-sm font-semibold text-[#f3c495]">{mediaLabel}</p>
             {mediaLinks.map(({ path, label }) => (
-              <Link key={path} to={localizedPath(path)} onClick={() => setIsOpen(false)} className="flex min-h-11 items-center rounded px-3 text-white hover:bg-[#e48a1f] hover:text-[#001822] focus-visible:bg-[#e48a1f] focus-visible:text-[#001822] focus-visible:outline">{label}</Link>
+              <Link key={path} to={localizedPath(path)} onClick={() => setIsOpen(false)} className="flex min-h-11 items-center rounded px-3 text-white hover:bg-[#ba4b0bce] hover:underline decoration-black decoration-2 underline-offset-[6px] focus-visible:bg-[#ba4b0bce] focus-visible:underline focus-visible:outline">{label}</Link>
             ))}
           </div>
           <Link 
