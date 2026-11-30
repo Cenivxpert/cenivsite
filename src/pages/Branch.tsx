@@ -2,7 +2,7 @@ import { activities } from "../data/activities";
 import { useSiteLanguage } from "../hooks/useSiteLanguage";
 // src/pages/Branch.tsx
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -150,18 +150,37 @@ const branches = [
 // Styles supprimés - remplacés par Tailwind CSS
 
 const activityThemes = [
-  { name: "Ceniv Blog", background: "#13142e", accent: "#7c4fe0", frame: "#201b42" },
-  { name: "Ceniv News", background: "#271e11", accent: "#c48a27", frame: "#352616" },
-  { name: "Ceniv Édition", background: "#142821", accent: "#609176", frame: "#1b352a" },
-  { name: "CENIV TV", background: "#2a161e", accent: "#d34768", frame: "#351824" },
-  { name: "Ceniv Albeta Design", background: "#102433", accent: "#379ccc", frame: "#163245" },
-  { name: "Ceniv Pulse", background: "#1a1936", accent: "#6366e9", frame: "#24224a" },
+  { name: "Ceniv Blog", actionFr: "", actionEn: "", background: "#13142e", accent: "#7c4fe0", frame: "#201b42" },
+  { name: "Ceniv News", actionFr: "Lire les actualités", actionEn: "Read the news", background: "#271e11", accent: "#c48a27", frame: "#352616" },
+  { name: "Ceniv Édition", actionFr: "Explorer les guides", actionEn: "Browse the guides", background: "#142821", accent: "#609176", frame: "#1b352a" },
+  { name: "CENIV TV", actionFr: "Voir les vidéos", actionEn: "Watch the videos", background: "#2a161e", accent: "#d34768", frame: "#351824" },
+  { name: "Ceniv Albeta Design", actionFr: "Voir les créations", actionEn: "View the designs", background: "#102433", accent: "#379ccc", frame: "#163245" },
+  { name: "Ceniv Pulse", actionFr: "Ouvrir Pulse", actionEn: "Open Pulse", background: "#1a1936", accent: "#6366e9", frame: "#24224a" },
 ];
+
+function ScrollActivityCard({ titleId, background, children }: React.PropsWithChildren<{ titleId: string; background: string }>) {
+  const anchor = React.useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: anchor, offset: ["start end", "end start"] });
+  const scale = useTransform(scrollYProgress, [0, 0.42, 0.58, 1], [0.85, 1, 1, 0.85]);
+  const y = useTransform(scrollYProgress, [0, 0.42, 0.58, 1], [36, 0, 0, -36]);
+
+  return (
+    <div ref={anchor} className="min-w-0">
+      <motion.article
+        aria-labelledby={titleId}
+        className="relative isolate grid overflow-hidden rounded-[2rem] border border-white/20 shadow-2xl shadow-black/30 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+        style={reduceMotion ? { backgroundColor: background } : { backgroundColor: background, scale, y }}
+      >
+        {children}
+      </motion.article>
+    </div>
+  );
+}
 
 export default function Branch() {
   const { locale } = useSiteLanguage();
   const english = locale === "en";
-  const reduceMotion = useReducedMotion();
   const [hoveredCard, setHoveredCard] = React.useState<number | null>(null);
   const [selectedBranch, setSelectedBranch] = React.useState<number | null>(null);
 
@@ -188,22 +207,13 @@ export default function Branch() {
           </div>
 
           <div className="mx-auto mb-10 grid max-w-7xl gap-6 lg:mb-16">
-            {activityThemes.map(({ name, background, accent, frame }) => {
+            {activityThemes.map(({ name, actionFr, actionEn, background, accent, frame }) => {
               const activity = activities.find((entry) => entry.name === name);
               if (!activity) return null;
 
               const titleId = `activity-${name.toLowerCase().replaceAll(" ", "-")}`;
               return (
-                <motion.article
-                  key={name}
-                  aria-labelledby={titleId}
-                  initial={reduceMotion ? false : { y: 20 }}
-                  whileInView={{ y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
-                  className="relative isolate grid overflow-hidden rounded-[2rem] border border-white/20 shadow-2xl shadow-black/30 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
-                  style={{ backgroundColor: background }}
-                >
+                <ScrollActivityCard key={name} titleId={titleId} background={background}>
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 -z-10"
@@ -220,8 +230,9 @@ export default function Branch() {
                         : english ? activity.en : activity.fr}
                     </p>
                     {activity.url ? (
-                      <a className="mt-5 inline-flex min-h-11 items-center rounded-full border border-white/40 bg-white/10 px-4 py-2 text-sm text-white hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href={activity.url}>
-                        {english ? "Explore" : "Découvrir"} {activity.name}
+                      <a className="mt-5 inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#15172e] shadow-md hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href={activity.url}>
+                        <span aria-hidden="true" className="text-base" style={{ color: background }}>↗</span>
+                        {english ? actionEn : actionFr}
                       </a>
                     ) : (
                       <span className="mt-5 inline-flex rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-sm text-white">
@@ -233,7 +244,7 @@ export default function Branch() {
                     <img src={activity.image} alt="" className="aspect-[4/3] w-full object-cover object-top md:aspect-[16/10]" loading={name === "Ceniv Blog" ? "eager" : "lazy"} />
                     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3" style={{ backgroundImage: `linear-gradient(to top, ${frame}, transparent)` }} />
                   </figure>
-                </motion.article>
+                </ScrollActivityCard>
               );
             })}
           </div>
