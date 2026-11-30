@@ -158,8 +158,8 @@ export default function Section12() {
         }
         @media (max-width: 1023px), (hover: none), (pointer: coarse) {
           .ceniv-stage-light::before { display: none; }
-          .ceniv-stage-light::after { right: 25%; transform: rotate(-16deg); }
-          .ceniv-stage-light-extra::after { right: -20%; transform: rotate(19deg); }
+          .ceniv-stage-light::after { right: 25%; transform: rotate(16deg); }
+          .ceniv-stage-light-extra::after { right: -20%; transform: rotate(-19deg); }
         }
         @keyframes ceniv-amber-sweep {
           from { transform: rotate(28deg); }
