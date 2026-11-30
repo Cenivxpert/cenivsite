@@ -30,6 +30,7 @@ export default function Footer() {
         [english ? "Activities" : "Activités", localizedPath("/branch")],
         [english ? "Press" : "Presse", localizedPath("/press")],
         ["Contact", localizedPath("/contact")],
+        [english ? "Business enquiries" : "Contact pro", localizedPath("/contact-pro")],
       ],
     },
     {
