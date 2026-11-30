@@ -237,7 +237,7 @@ export default function Branch() {
                         {english ? actionEn : actionFr}
                       </a>
                     ) : (
-                      <span className="mt-5 inline-flex rounded-full border border-[#FFAB66]/25 bg-[#FFAB66]/10 px-3 py-1.5 text-sm text-white transition-colors duration-200 group-data-[in-view=true]/activity:border-[#FFAB66] group-data-[in-view=true]/activity:bg-[#FFAB66] group-data-[in-view=true]/activity:text-[#24140A] group-hover/activity:border-[#FFAB66] group-hover/activity:bg-[#FFAB66] group-hover/activity:text-[#24140A] group-active/activity:border-[#FFAB66] group-active/activity:bg-[#FFAB66] group-active/activity:text-[#24140A] motion-reduce:transition-none">
+                      <span className="mt-5 inline-flex rounded-full border border-[#FF8000]/25 bg-[#FF8000]/10 px-3 py-1.5 text-sm text-white transition-colors duration-200 group-data-[in-view=true]/activity:border-[#FF8000] group-data-[in-view=true]/activity:bg-[#FF8000] group-data-[in-view=true]/activity:text-[#24140A] group-hover/activity:border-[#FF8000] group-hover/activity:bg-[#FF8000] group-hover/activity:text-[#24140A] group-active/activity:border-[#FF8000] group-active/activity:bg-[#FF8000] group-active/activity:text-[#24140A] motion-reduce:transition-none">
                         {english ? "In development" : "En préparation"}
                       </span>
                     )}
