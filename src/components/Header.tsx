@@ -200,7 +200,7 @@ export default function Header() {
                   }}
                   className="peer sr-only"
                 />
-                <span aria-hidden="true" className="h-3 w-3 rounded-full border border-white bg-[#102831] peer-checked:border-[#9DE7B1] peer-checked:bg-[#9DE7B1] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-white" />
+                <span aria-hidden="true" className={`h-3 w-3 rounded-full border peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-white ${slide.url ? "border-white bg-[#102831] peer-checked:border-[#9DE7B1] peer-checked:bg-[#9DE7B1]" : "border-[#FF8000] bg-[#FF8000]/25 peer-checked:bg-[#FF8000]"}`} />
               </label>
             ))}
           </fieldset>
