@@ -79,7 +79,7 @@ export default function Section14() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7 }}
               >
-                {english ? "News and resources" : "Au Cœur de l'Action"}
+                {english ? "News and resources" : "Actualités et ressources"}
               </motion.h2>
               <div className="text-wrapper w-full">
                 <motion.p
@@ -88,7 +88,7 @@ export default function Section14() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.1 }}
                 >
-                  {english ? "Find our news, press kit and biographies." : "Accédez à notre univers médiatique."}
+                  {english ? "Find our news, press kit and the story behind CENIV." : "Accédez à notre univers médiatique."}
                 </motion.p>
               </div>
             </div>
