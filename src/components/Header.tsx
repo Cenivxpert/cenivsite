@@ -1,10 +1,10 @@
 // src/components/Header.tsx
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Navbar from "./Navbar";
 import useEmblaCarousel from "embla-carousel-react";
-import Autoplay from "embla-carousel-autoplay";
+import { activities } from "../data/activities";
 
 import Section2 from "./section_head/Section2";
 import Section3 from "./section_head/Section3";
@@ -24,60 +24,35 @@ import Section17 from "./section_head/Section17";
 import Section18 from "./section_head/Section18";
 import { useSiteLanguage } from "../hooks/useSiteLanguage";
 
-// Type pour les slides
-interface CarouselSlide {
-  img: string;
-  title: string;
-  text: string;
-  link: string;
-}
-
-// Slides statiques (TV et Design)
-const staticSlides: CarouselSlide[] = [
-  {
-    img: "/press/photos-video-hd/Studio-Ceniv-1.jpg",
-    title: "TV",
-    text: "Vidéos qui captivent, histoires qui résonnent.",
-    link: "https://www.youtube.com/@CENIV-Diaspora"
-  },
-  {
-    img: "/press/photos-video-hd/Ceniv-design.jpeg",
-    title: "Design",
-    text: "Esthétique audacieuse pour vos projets.",
-    link: "/branch"
-  }
+const universeNames = [
+  "Ceniv Blog", "Ceniv News", "Ceniv Édition", "CENIV TV", "Ceniv Albeta Design", "Ceniv Pulse",
 ];
+
+const universeSlides = universeNames.flatMap((name) => activities.filter((activity) => activity.name === name));
 
 export default function Header() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
-  const slides: CarouselSlide[] = [
-    { ...staticSlides[0], text: english ? "News, stories and entertainment." : staticSlides[0].text },
-    { ...staticSlides[1], title: "Ceniv Albeta Design", text: english ? "Design for your projects." : staticSlides[1].text, link: localizedPath("/branch") },
-    {
-      img: "/press/photos-video-hd/Ceniv-&-Centrafric-Community.jpg",
-      title: "Ceniv News",
-      text: english ? "Follow us on Facebook." : "Suivez-nous sur Facebook.",
-      link: "https://www.facebook.com/cenivnews"
-    }
-  ];
-  
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    { 
-      loop: true,
-      skipSnaps: false,
-      dragFree: false
-    },
-    [Autoplay({ 
-      delay: 4000, 
-      stopOnInteraction: false,
-      stopOnMouseEnter: true,
-      playOnInit: true
-    })]
-  );
-  
-  // États avec valeurs par défaut sécurisées
+  const reducedMotion = useReducedMotion();
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [playing, setPlaying] = useState<boolean | null>(null);
+  const [resumeAt, setResumeAt] = useState(0);
+  const autoPlay = playing ?? !reducedMotion;
+
+  useEffect(() => {
+    if (!emblaApi || !autoPlay) return;
+    const timer = window.setTimeout(() => emblaApi.scrollNext(), Math.max(5000, resumeAt - Date.now()));
+    return () => window.clearTimeout(timer);
+  }, [emblaApi, autoPlay, currentIndex, resumeAt]);
+
+  const delayAutoplay = () => setResumeAt(Date.now() + 15000);
+  const changeSlide = (direction: "previous" | "next") => {
+    delayAutoplay();
+    if (direction === "previous") emblaApi?.scrollPrev(Boolean(reducedMotion));
+    else emblaApi?.scrollNext(Boolean(reducedMotion));
+  };
+
   const [bgPos, setBgPos] = useState(0);
   const headerRef = useRef<HTMLElement>(null);
 
@@ -173,24 +148,43 @@ export default function Header() {
           {english ? "Welcome to CENIV" : "Bienvenue chez CENIV"}
         </motion.h1>
 
-        {/* Carousel */}
-        <div className="w-full flex flex-col items-center mb-8 sm:mb-12 xl:mb-16 px-4">
-          <div className="relative w-full max-w-xl mx-auto">
-            <div ref={emblaRef} className="overflow-hidden rounded-2xl">
-              <div className="flex">
-                {slides.map((slide, idx) => (
-                  <div
-                    key={`slide-${slide.title}-${idx}`}
-                    className="min-w-full flex items-center px-3 sm:px-5 py-4 bg-[#23270094] rounded-2xl border-2 border-[#586102] hover:border-[#e1760a] transition-colors duration-300 cursor-pointer"
-                    style={{ boxSizing: "border-box" }}
-                  >
-                    {/* Image à gauche */}
-                    <img
-                      src={slide.img}
-                      alt={slide.title}
-                      className="w-16 h-16 sm:w-28 sm:h-20 xl:w-[160px] xl:h-[112px] shrink-0 rounded-2xl object-cover mr-3 xl:mr-4"
-                    />
-                    {/* Texte à droite */}
+        <section aria-labelledby="universe-heading" className="mx-auto mb-8 w-full max-w-2xl px-4 sm:mb-12 xl:mb-16">
+          <h2 id="universe-heading" className="mb-3 text-center text-lg font-semibold text-white">
+            {english ? "Our worlds" : "Nos univers"}
+          </h2>
+          <div ref={emblaRef} onPointerDownCapture={delayAutoplay} className="overflow-hidden rounded-2xl">
+            <div className="flex touch-pan-y">
+              {universeSlides.map((slide, index) => (
+                <div key={slide.name} aria-hidden={index !== currentIndex} className="flex min-w-0 flex-[0_0_100%] items-center gap-3 rounded-2xl border border-white/25 bg-[#102831] p-3 sm:gap-5 sm:p-5">
+                  <img src={slide.image} alt="" draggable={false} className="h-24 w-20 shrink-0 rounded-xl object-cover object-top sm:h-28 sm:w-40" />
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-semibold text-white sm:text-lg">{slide.name}</h3>
+                    <p className="mt-1 text-sm text-white/90 sm:text-base">{english ? slide.en : slide.fr}</p>
+                    {slide.url ? (
+                      <a tabIndex={index === currentIndex ? 0 : -1} onFocus={delayAutoplay} href={slide.url} className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-3 text-sm font-semibold text-[#102831] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                        {english ? "Visit site" : "Visiter le site"} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <span className="mt-2 inline-block rounded-full bg-[#FF8000] px-3 py-1 text-sm font-semibold text-[#24140A]">
+                        {english ? "In development" : "En préparation"}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="mt-3 flex items-center justify-center gap-3 text-sm text-white">
+            <button type="button" aria-label={english ? "Previous activity" : "Activité précédente"} onClick={() => changeSlide("previous")} className="h-11 w-11 rounded-full border border-white/40 bg-[#102831] hover:bg-[#204350]">←</button>
+            <span className="tabular-nums">{currentIndex + 1} / {universeSlides.length}</span>
+            <button type="button" aria-label={english ? "Next activity" : "Activité suivante"} onClick={() => changeSlide("next")} className="h-11 w-11 rounded-full border border-white/40 bg-[#102831] hover:bg-[#204350]">→</button>
+            <button type="button" onClick={() => setPlaying(!autoPlay)} className="min-h-11 rounded-full border border-white/40 bg-[#102831] px-3 hover:bg-[#204350]">
+              {autoPlay ? "Pause" : english ? "Play" : "Reprendre"}
+            </button>
+          </div>
+        </section>
+
+        {/* Texte à droite */}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-1">
                         <h4 className="font-serif text-white text-sm font-semibold sm:text-base">{slide.title}</h4>
