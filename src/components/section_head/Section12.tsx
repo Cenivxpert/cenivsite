@@ -98,17 +98,20 @@ export default function Section12() {
         </div>
       </div>
       <style>{`
+        .ceniv-platforms { scrollbar-width: none; }
+        .ceniv-platforms::-webkit-scrollbar { display: none; }
+
         @keyframes ceniv-platform-scroll {
           to { transform: translateX(-50%); }
         }
 
         @media (prefers-reduced-motion: no-preference) {
-          .ceniv-platforms:not(:focus-within) { overflow-x: clip; }
+          .ceniv-platforms:not(:has(a:focus-visible)) { overflow-x: clip; }
           .ceniv-platform-copy { display: flex; }
           .ceniv-platform-track { animation: ceniv-platform-scroll 68s linear infinite; }
           .ceniv-platforms:active .ceniv-platform-track { animation-play-state: paused; }
-          .ceniv-platforms:focus-within .ceniv-platform-track { animation: none; }
-          .ceniv-platforms:focus-within .ceniv-platform-copy { display: none; }
+          .ceniv-platforms:has(a:focus-visible) .ceniv-platform-track { animation: none; }
+          .ceniv-platforms:has(a:focus-visible) .ceniv-platform-copy { display: none; }
         }
 
         @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
