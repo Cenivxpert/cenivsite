@@ -134,7 +134,7 @@ export default function Section12() {
           background: conic-gradient(from 144deg at 50% 0%, transparent, #29c8be60 28deg, #24aaa650 41deg, transparent 72deg);
           transform: rotate(-17deg);
         }
-        @media (prefers-reduced-motion: no-preference) {
+        @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
           .ceniv-stage-light {
             transform: translateX(var(--ceniv-stage-pointer, 0%));
             transition: transform 420ms ease-out;
@@ -152,9 +152,15 @@ export default function Section12() {
           background: conic-gradient(from 145deg at 50% 0%, transparent, #ed81764a 27deg, #f59a8340 42deg, transparent 72deg);
           transform: rotate(16deg);
         }
-        @media (prefers-reduced-motion: no-preference) {
+        @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
           .ceniv-stage-light-extra::before { animation: ceniv-teal-sweep 11s ease-in-out -5s infinite alternate-reverse; }
           .ceniv-stage-light-extra::after { animation: ceniv-amber-sweep 13s ease-in-out -8s infinite alternate-reverse; }
+        }
+        @media (max-width: 1023px), (hover: none), (pointer: coarse) {
+          .ceniv-stage-light::before { left: 0; transform: rotate(-10deg); }
+          .ceniv-stage-light::after { right: -10%; transform: rotate(14deg); }
+          .ceniv-stage-light-extra::before { left: -20%; transform: rotate(-24deg); }
+          .ceniv-stage-light-extra::after { right: -22%; transform: rotate(25deg); }
         }
         @keyframes ceniv-amber-sweep {
           from { transform: rotate(28deg); }
