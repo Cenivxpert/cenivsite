@@ -2,7 +2,6 @@ import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { useState, useEffect } from "react";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -21,48 +20,10 @@ const jsonLd = {
   "description": "CENIV est une entité média et créative dédiée à la communication digitale et visuelle."
 }
 
-const tabs = [
-  {
-    label: "Product Designer",
-    name: "Christian Serge Azane",
-    role: "Product Identity Designer",
-    img: "/press/photos-video-hd/about-us/product_designer2.jpg",
-    text: "Christian crée des identités visuelles, des modèles pour les réseaux sociaux et des sites web."
-  },
-  {
-    label: "Brand Strategist",
-    name: "Prince Nalimo",
-    role: "Brand Strategist",
-    img: "/press/photos-video-hd/about-us/brand_strategist2.jpg",
-    text: "Prince Nalimo a participé au lancement de CENIV et a contribué à ses premiers travaux de stratégie de marque."
-  },
-  {
-    label: "Reporter terrain",
-    name: "Diakité Mamadou",
-    role: "Reporter terrain",
-    img: "/press/photos-video-hd/about-us/reporter_terrain2.jpg",
-    text: "Diakité réalise des interviews, micros-trottoirs et vidéos de motivation. Assure la présence de CENIV sur le terrain et le lien direct avec le public. Propose des sujets pertinents en accord avec la vision de CENIV et diffuse les contenus sur les canaux adaptés."
-  }
-];
-
-const profilesEnglish = [
-  { label: "Product designer", role: "Product identity designer", text: "Christian develops visual identities, social media templates and websites." },
-  { label: "Brand strategy", role: "Brand strategy at launch", text: "Prince Nalimo took part in launching CENIV and contributed to its early brand strategy." },
-  { label: "Field reporter", role: "Field reporter", text: "Diakité conducts interviews, street interviews and produces motivational videos." }
-];
-
 export default function About() {
   const { locale } = useSiteLanguage();
   const english = locale === "en";
-  const [activeTab, setActiveTab] = useState(0);
-
-  // Défilement automatique toutes les 15 secondes
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveTab(current => (current + 1) % tabs.length);
-    }, 15000); // 15 secondes
-
-    return () => clearInterval(interval);
+  return () => clearInterval(interval);
   }, []); // Le tableau vide signifie que cet effet ne s'exécute qu'une fois au montage
 
   return (
@@ -83,59 +44,28 @@ export default function About() {
                 ? "CENIV helps the African diaspora find information and opportunities, wherever they live. We highlight African talent and initiatives through our media, publications, creative services and digital tools."
                 : "CENIV facilite l’accès à l’information et aux opportunités pour la diaspora africaine, où qu’elle vive. Nos médias, publications, services créatifs et outils numériques donnent de la visibilité aux talents et aux initiatives africaines."}
             </p>
-            {/* Section Tabs Mobirise style */}
-            <section className="w-full bg-[#001822] rounded-xl py-10 px-8 md:px-16 lg:px-24 xl:px-32 shadow-lg mt-8 mx-auto">
-              <div className="flex flex-col lg:flex-row gap-8 xl:gap-16 items-start justify-between">
-                {/* Colonne gauche : Tabs + texte */}
-                <div className="w-full lg:w-3/5 flex flex-col">
-                  <div className="flex flex-wrap gap-4 mb-8">
-                    {tabs.map((tab, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => setActiveTab(idx)}
-                        className={`px-6 py-2 rounded-lg font-serif text-lg transition outline-none
-                          ${activeTab === idx
-                            ? "bg-white text-black font-semibold"
-                            : "bg-[#232323] text-white"}`}
-                        style={{ border: "none" }}
-                        aria-selected={activeTab === idx}
-                        role="tab"
-                      >
-                        {english ? profilesEnglish[idx].label : tab.label}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="mt-2">
-                    <p 
-                      className="font-serif text-white text-base sm:text-lg lg:text-3xl leading-relaxed mb-0"
-                    >{english ? profilesEnglish[activeTab].text : tabs[activeTab].text}</p>
-                  </div>
-                </div>
-                {/* Colonne droite : image + nom + rôle */}
-                <div className="w-full lg:w-2/5 flex flex-col items-start justify-center">
-                  <div className="image-wrap mb-4">
-                    <img
-                      src={tabs[activeTab].img}
-                      alt={tabs[activeTab].name}
-                      className="rounded-2xl object-cover aspect-square w-[220px] max-w-full lg:w-[300px] shadow"
-                    />
-                  </div>
-                  <h4 className="font-serif text-white text-xl sm:text-2xl lg:text-4xl font-bold mb-2 text-left leading-snug">
-                    {tabs[activeTab].name}
-                  </h4>
-                  <p className="item-role text-white text-base sm:text-lg lg:text-xl font-medium text-left leading-relaxed">
-                    {english ? profilesEnglish[activeTab].role : tabs[activeTab].role}
-                  </p>
-                </div>
+            <section aria-labelledby="our-story" className="mx-auto w-full max-w-4xl rounded-xl bg-[#001822] px-5 py-8 shadow-lg sm:px-10 sm:py-10">
+              <h2 id="our-story" className="mb-6 text-2xl font-bold text-white sm:text-3xl">
+                {english ? "Our story" : "Notre histoire"}
+              </h2>
+              <div className="space-y-5 text-base leading-relaxed text-gray-100 sm:text-lg">
+                <p>
+                  {english
+                    ? "Christian Serge Azane launched CENIV in Marrakech on 10 March 2025. As an international student in Morocco, he struggled to find clear information about internships, jobs and starting a business. Scholarships and opportunities in students’ home countries were also hard to discover."
+                    : "Christian Serge Azane a lancé CENIV à Marrakech le 10 mars 2025. Étudiant étranger au Maroc, il peinait à trouver des informations claires sur les stages, l’emploi et la création d’activité. Les bourses et les opportunités dans les pays d’origine étaient elles aussi difficiles à repérer."}
+                </p>
+                <p>
+                  {english
+                    ? "That experience shaped CENIV’s mission: make useful information and opportunities easier to find, and give African talent and initiatives more visibility. CENIV pursues this through its media, publications, creative services and digital tools."
+                    : "De cette expérience est née la mission de CENIV : faciliter l’accès à l’information et aux opportunités, et donner plus de visibilité aux talents et aux initiatives africaines. CENIV développe ses médias, ses publications, ses services créatifs et ses outils numériques dans ce but."}
+                </p>
+                <p>
+                  {english
+                    ? "CENIV is starting in Marrakech with West and Central African diaspora communities in Morocco. The plan is to reach more communities across Morocco, establish a presence in Côte d’Ivoire and, if the approach proves effective, expand to France and other countries. The long-term ambition is to become a leading digital organisation in Africa and serve the African diaspora worldwide."
+                    : "CENIV commence à Marrakech auprès des diasporas d’Afrique de l’Ouest et d’Afrique centrale vivant au Maroc. Le projet prévoit de s’élargir au reste du Maroc, de s’implanter en Côte d’Ivoire puis, si l’approche répond aux besoins des communautés, de se développer en France et dans d’autres pays. À long terme, CENIV ambitionne de devenir un acteur de référence du numérique en Afrique et de servir la diaspora africaine dans le monde."}
+                </p>
               </div>
             </section>
-            <div className="mt-12 text-center">
-              <p className="text-white text-sm opacity-70 leading-relaxed">
-                {english
-                  ? "Christian Serge Azane launched CENIV in Marrakech on 10 March 2025. His experience studying abroad showed him how hard it could be to find information about internships, jobs and starting a business."
-                  : "Christian Serge Azane a lancé CENIV à Marrakech le 10 mars 2025. Son expérience d’étudiant à l’étranger lui a montré combien il pouvait être difficile de trouver des informations sur les stages, l’emploi et la création d’activité."}
-              </p>
-            </div>
           </div>
         </div>
       </main>
