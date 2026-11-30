@@ -253,101 +253,115 @@ export default function Branch() {
             <h2 id="activity-details" className="mb-5 text-2xl font-bold text-[#D4A373] md:text-3xl">
               {english ? "Formats and channels" : "Formats et canaux"}
             </h2>
-            <div className="divide-y divide-white/15 rounded-2xl border border-white/15 bg-white/5">
-              {branches.map((branch) => (
-                <details key={branch.name} className="group px-4 sm:px-6">
-                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold text-white hover:text-[#D4A373] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4A373] [&::-webkit-details-marker]:hidden">
-                    {branch.name}
-                    <span aria-hidden="true" className="shrink-0 text-[#D4A373] motion-safe:transition-transform group-open:rotate-180">↓</span>
-                  </summary>
-                  <div className="pb-5">
-                    {branch.links && (
-                      <div className="mb-5 flex flex-wrap gap-2">
-                        {branch.links.map((link) => (
-                          <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-sm hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
-                            <span aria-hidden="true">{link.icon}</span>
-                            {link.name}
-                          </a>
-                        ))}
-                      </div>
-                    )}
-                    <div lang="fr">
-                  {branch.platforms.map((platform) => (
-                    <div key={platform.name} className="mb-6">
-                      <h3 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-                        <div className="w-2 h-2 rounded-full bg-[#D4A373]" />
-                        {platform.name}
-                      </h3>
-                      <div className="space-y-3">
-                        {platform.playlists.map((playlist) => (
-                          <div
-                            key={playlist.title}
-                            className="rounded-r-xl border-l-4 border-[#D4A373] bg-[#D4A373]/10 p-4"
-                          >
-                            <h4 className="font-bold text-white mb-2 flex items-center gap-2">
-                              <span className="text-[#D4A373]">▶</span>
-                              {playlist.title}
-                            </h4>
-                            <p className="text-gray-300 text-sm leading-relaxed">
-                              🎯 {playlist.objective}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
+            <div className="grid gap-3">
+              {branches.map((branch) => {
+                const { background, accent } = activityThemes.find((theme) => theme.name === branch.name)
+                  ?? { background: "#102831", accent: "#D4A373" };
 
-                  {/* Informations supplémentaires */}
-                  <div className="space-y-4 mt-6">
-                    {branch.live && (
-                      <div className="flex items-center gap-2 text-red-400 font-semibold">
-                        <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
-                        Live disponible
-                      </div>
-                    )}
-
-                    {branch.services && (
-                      <div className="bg-blue-500/10 rounded-xl p-4">
-                        <h4 className="font-bold text-blue-300 mb-2">Services :</h4>
-                        <div className="flex flex-wrap gap-2">
-                          {branch.services.map((service) => (
-                            <span
-                              key={service}
-                              className="px-3 py-1 bg-blue-500/20 text-blue-200 rounded-full text-sm
-                                hover:bg-blue-500/30 transition-colors duration-200"
+                return (
+                  <details
+                    key={branch.name}
+                    className="group relative isolate overflow-hidden rounded-2xl border px-4 sm:px-6"
+                    style={{
+                      backgroundColor: background,
+                      borderColor: `${accent}80`,
+                      backgroundImage: `radial-gradient(ellipse at top right, ${accent}66, transparent 70%), linear-gradient(${accent}18 1px, transparent 1px), linear-gradient(90deg, ${accent}18 1px, transparent 1px)`,
+                      backgroundSize: "100% 100%, 48px 48px, 48px 48px",
+                    }}
+                  >
+                    <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold text-white hover:text-[#D4A373] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4A373] [&::-webkit-details-marker]:hidden">
+                      {branch.name}
+                      <span aria-hidden="true" className="shrink-0 text-[#D4A373] motion-safe:transition-transform group-open:rotate-180">↓</span>
+                    </summary>
+                    <div className="pb-5">
+                      {branch.links && (
+                        <div className="mb-5 flex flex-wrap gap-2">
+                          {branch.links.map((link) => (
+                            <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-sm hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+                              <span aria-hidden="true">{link.icon}</span>
+                              {link.name}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                      <div lang="fr">
+                    {branch.platforms.map((platform) => (
+                      <div key={platform.name} className="mb-6">
+                        <h3 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
+                          <div className="w-2 h-2 rounded-full bg-[#D4A373]" />
+                          {platform.name}
+                        </h3>
+                        <div className="space-y-3">
+                          {platform.playlists.map((playlist) => (
+                            <div
+                              key={playlist.title}
+                              className="rounded-r-xl border-l-4 border-[#D4A373] bg-[#D4A373]/10 p-4"
                             >
-                              {service}
-                            </span>
+                              <h4 className="font-bold text-white mb-2 flex items-center gap-2">
+                                <span className="text-[#D4A373]">▶</span>
+                                {playlist.title}
+                              </h4>
+                              <p className="text-gray-300 text-sm leading-relaxed">
+                                🎯 {playlist.objective}
+                              </p>
+                            </div>
                           ))}
                         </div>
                       </div>
-                    )}
+                    ))}
 
-                    {branch.features && (
-                      <div className="bg-green-500/10 rounded-xl p-4">
-                        <h4 className="font-bold text-green-300 mb-2">Fonctionnalités :</h4>
-                        <ul className="space-y-1">
-                          {branch.features.map((feature) => (
-                            <li key={feature} className="text-green-200 text-sm flex items-center gap-2">
-                              <span className="text-green-400">✓</span>
-                              {feature}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
+                    {/* Informations supplémentaires */}
+                    <div className="space-y-4 mt-6">
+                      {branch.live && (
+                        <div className="flex items-center gap-2 text-red-400 font-semibold">
+                          <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
+                          Live disponible
+                        </div>
+                      )}
 
-                    {branch.audience && (
-                      <div className="bg-purple-500/10 rounded-xl p-4">
-                        <h4 className="font-bold text-purple-300 mb-2">Public cible :</h4>
-                        <p className="text-purple-200 text-sm italic">{branch.audience}</p>
-                      </div>
-                    )}
-                  </div>
+                      {branch.services && (
+                        <div className="bg-blue-500/10 rounded-xl p-4">
+                          <h4 className="font-bold text-blue-300 mb-2">Services :</h4>
+                          <div className="flex flex-wrap gap-2">
+                            {branch.services.map((service) => (
+                              <span
+                                key={service}
+                                className="px-3 py-1 bg-blue-500/20 text-blue-200 rounded-full text-sm
+                                  hover:bg-blue-500/30 transition-colors duration-200"
+                              >
+                                {service}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {branch.features && (
+                        <div className="bg-green-500/10 rounded-xl p-4">
+                          <h4 className="font-bold text-green-300 mb-2">Fonctionnalités :</h4>
+                          <ul className="space-y-1">
+                            {branch.features.map((feature) => (
+                              <li key={feature} className="text-green-200 text-sm flex items-center gap-2">
+                                <span className="text-green-400">✓</span>
+                                {feature}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {branch.audience && (
+                        <div className="bg-purple-500/10 rounded-xl p-4">
+                          <h4 className="font-bold text-purple-300 mb-2">Public cible :</h4>
+                          <p className="text-purple-200 text-sm italic">{branch.audience}</p>
+                        </div>
+                      )}
                     </div>
-                  </div>
-                </details>
-              ))}
+                      </div>
+                    </div>
+                  </details>
+                );
+              })}
             </div>
           </section>
         </div>
