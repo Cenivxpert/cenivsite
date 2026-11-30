@@ -184,42 +184,6 @@ export default function Header() {
           </div>
         </section>
 
-        {/* Texte à droite */}
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <h4 className="font-serif text-white text-sm font-semibold sm:text-base">{slide.title}</h4>
-                      </div>
-                      <p className="font-serif text-white text-sm sm:text-base">{slide.text}</p>
-                    </div>
-                    {/* Flèche avec transition douce - toujours présente pour éviter les rerenders */}
-                    <div className={`flex flex-col justify-end items-end h-full ml-2 xl:ml-6 transition-opacity duration-300 ${idx === currentIndex ? 'opacity-100' : 'opacity-0'}`}>
-                      <button
-                        onClick={() => {
-                          try {
-                            window.location.assign(slide.link);
-                          } catch (error) {
-                            console.warn('Navigation error:', error);
-                          }
-                        }}
-                        className="bg-transparent p-0 m-0 focus:outline-none"
-                        aria-label={`${english ? "Explore" : "Voir plus sur"} ${slide.title}`}
-                        disabled={idx !== currentIndex}
-                      >
-                        <img
-                          src="/assets/ico/fleche-courbe.png"
-                          alt="Flèche"
-                          className="w-6 h-6 xl:w-8 xl:h-8"
-                          draggable={false}
-                        />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* Texte d'accroche et bouton après le carousel */}
         <motion.p
           className="font-serif text-white text-base sm:text-xl xl:text-4xl font-medium mb-7 xl:mb-12 text-center max-w-2xl px-4 xl:px-2"
