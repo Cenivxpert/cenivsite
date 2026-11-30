@@ -130,18 +130,7 @@ export default function Header() {
       </div>
 
       {/* Contenu du header */}
-      <div className="relative isolate z-10 flex min-h-screen flex-col items-center justify-center pt-8 pb-4">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10"
-          style={{
-            backgroundImage: [
-              "radial-gradient(ellipse at 50% 24%, rgba(255, 179, 103, .24), transparent 42%)",
-              "radial-gradient(ellipse at 88% 60%, rgba(40, 176, 166, .22), transparent 46%)",
-              "linear-gradient(180deg, transparent 20%, rgba(0, 24, 34, .52) 64%, #001822 100%)",
-            ].join(", "),
-          }}
-        />
+      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen pt-8 pb-4">
         {/* Logo */}
         <motion.img
           src="https://r.mobirisesite.com/1844272/assets/images/photo-1543349689-727c21d183a6-h_mfpua919.jpg"
