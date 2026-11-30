@@ -158,23 +158,8 @@ export default function Section12() {
         }
         @media (max-width: 1023px), (hover: none), (pointer: coarse) {
           .ceniv-stage-light::before { display: none; }
-          .ceniv-stage-light::after,
-          .ceniv-stage-light-extra::after {
-            top: 0;
-            width: 50%;
-            height: 100%;
-            transform: none;
-            mask-image: none;
-          }
-          .ceniv-stage-light::after {
-            left: 0;
-            right: auto;
-            background: radial-gradient(ellipse at left 35%, #29c8be60, transparent 96%);
-          }
-          .ceniv-stage-light-extra::after {
-            right: 0;
-            background: radial-gradient(ellipse at right 35%, #ed817655, transparent 96%);
-          }
+          .ceniv-stage-light::after { right: 25%; transform: rotate(-16deg); }
+          .ceniv-stage-light-extra::after { right: -20%; transform: rotate(19deg); }
         }
         @keyframes ceniv-amber-sweep {
           from { transform: rotate(28deg); }
