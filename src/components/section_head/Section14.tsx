@@ -31,7 +31,7 @@ const cards: Card[] = [
     mainIconColor: "#FFFFFF",
     desc: "Kit",
     title: "Dossier de Presse",
-    text: "Nos outils.",
+    text: "Les documents et visuels de CENIV pour la presse.",
     icon: <FaArrowRight />,
     iconColor: "#FFFFFF",
     link: "/press"
@@ -39,9 +39,9 @@ const cards: Card[] = [
   {
     mainIcon: <FaCheckCircle />,
     mainIconColor: "#FFFFFF",
-    desc: "Fondateurs",
-    title: "Bios",
-    text: "Nos visages.",
+    desc: "À propos",
+    title: "Notre histoire",
+    text: "Les débuts de CENIV et la direction que prend le projet.",
     icon: <FaArrowRight />,
     iconColor: "#FFFFFF",
     link: "/about"
@@ -57,9 +57,10 @@ export default function Section14() {
   "Actualités": "News",
   "Suivez les publications de Ceniv News.": "Follow Ceniv News.",
   "Dossier de Presse": "Press kit",
-  "Nos outils.": "Press resources.",
-  "Fondateurs": "Founders",
-  "Nos visages.": "Meet the people behind CENIV."
+  "Les documents et visuels de CENIV pour la presse.": "CENIV documents and images for the press.",
+  "À propos": "About",
+  "Notre histoire": "Our story",
+  "Les débuts de CENIV et la direction que prend le projet.": "How CENIV began and where it is headed."
 };
   const translate = (value: string) => english ? translations[value] ?? value : value;
 
