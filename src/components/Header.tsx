@@ -25,16 +25,16 @@ import Section18 from "./section_head/Section18";
 import { useSiteLanguage } from "../hooks/useSiteLanguage";
 
 const universeActions = [
-  ["Ceniv Blog", "", ""],
-  ["Ceniv News", "Lire les actualités", "Read the news"],
-  ["Ceniv Édition", "Explorer les guides", "Browse the guides"],
-  ["CENIV TV", "Voir les vidéos", "Watch the videos"],
-  ["Ceniv Albeta Design", "Voir les créations", "View the designs"],
-  ["Ceniv Pulse", "Ouvrir Pulse", "Open Pulse"],
+  ["Ceniv Blog", "", "", "#13142e", "#7c4fe0"],
+  ["Ceniv News", "Lire les actualités", "Read the news", "#271e11", "#c48a27"],
+  ["Ceniv Édition", "Explorer les guides", "Browse the guides", "#142821", "#609176"],
+  ["CENIV TV", "Voir les vidéos", "Watch the videos", "#2a161e", "#d34768"],
+  ["Ceniv Albeta Design", "Voir les créations", "View the designs", "#102433", "#379ccc"],
+  ["Ceniv Pulse", "Ouvrir Pulse", "Open Pulse", "#1a1936", "#6366e9"],
 ];
 
-const universeSlides = universeActions.flatMap(([name, actionFr, actionEn]) =>
-  activities.filter((activity) => activity.name === name).map((activity) => ({ ...activity, actionFr, actionEn })),
+const universeSlides = universeActions.flatMap(([name, actionFr, actionEn, background, accent]) =>
+  activities.filter((activity) => activity.name === name).map((activity) => ({ ...activity, actionFr, actionEn, background, accent })),
 );
 
 export default function Header() {
@@ -164,7 +164,7 @@ export default function Header() {
           <div ref={emblaRef} onPointerDownCapture={delayAutoplay} className="overflow-hidden rounded-2xl">
             <div className="flex touch-pan-y">
               {universeSlides.map((slide, index) => (
-                <div key={slide.name} aria-hidden={index !== currentIndex} className="flex min-w-0 flex-[0_0_100%] items-center gap-3 rounded-2xl border border-white/25 bg-[#102831] p-3 sm:gap-5 sm:p-5">
+                <div key={slide.name} aria-hidden={index !== currentIndex} className="flex min-w-0 flex-[0_0_100%] items-center gap-3 rounded-2xl border p-3 sm:gap-5 sm:p-5" style={{ backgroundColor: slide.background, borderColor: `${slide.accent}80`, backgroundImage: `radial-gradient(ellipse at top right, ${slide.accent}55, transparent 72%)` }}>
                   <img src={slide.image} alt="" draggable={false} className="h-24 w-20 shrink-0 rounded-xl object-cover object-top sm:h-28 sm:w-40" />
                   <div className="min-w-0 flex-1">
                     <h3 className="font-semibold text-white sm:text-lg">{slide.name}</h3>
