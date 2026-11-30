@@ -31,7 +31,16 @@ export default function Section12() {
   const english = locale === "en";
 
   return (
-    <section className="relative isolate w-full overflow-hidden bg-[#001822] py-10 sm:py-12 lg:py-16">
+    <section
+      className="relative isolate w-full overflow-hidden bg-[#001822] py-10 sm:py-12 lg:py-16"
+      onPointerMove={(event) => {
+        if (event.pointerType !== "mouse") return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        const offset = (event.clientX - bounds.left) / bounds.width - 0.5;
+        event.currentTarget.style.setProperty("--ceniv-stage-pointer", `${offset * 20}%`);
+      }}
+      onPointerLeave={(event) => event.currentTarget.style.removeProperty("--ceniv-stage-pointer")}
+    >
       <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
       <div aria-hidden="true" className="ceniv-stage-light pointer-events-none absolute inset-0 -z-10" />
       <div aria-hidden="true" className="ceniv-stage-light ceniv-stage-light-extra pointer-events-none absolute inset-0 -z-10" />
@@ -126,6 +135,10 @@ export default function Section12() {
           transform: rotate(-17deg);
         }
         @media (prefers-reduced-motion: no-preference) {
+          .ceniv-stage-light {
+            transform: translateX(var(--ceniv-stage-pointer, 0%));
+            transition: transform 420ms ease-out;
+          }
           .ceniv-stage-light::before { animation: ceniv-amber-sweep 7s ease-in-out infinite alternate; }
           .ceniv-stage-light::after { animation: ceniv-teal-sweep 9s ease-in-out -3s infinite alternate; }
         }
