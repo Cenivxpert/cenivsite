@@ -53,14 +53,14 @@ export default function MentionsLegales() {
                 <p className="mb-6 leading-relaxed">
                   <strong>CENIV</strong><br />
                   {english ? "Media and creative organisation" : "Entité média et créative"}<br />
-                  {english ? "Registered office: pending confirmation" : "Siège social : à confirmer"}<br />
-                  {english ? "Phone: pending confirmation" : "Téléphone : à confirmer"}<br />
+                  {english ? "Registered office: Marrakech, Morocco" : "Siège social : Marrakech, Maroc"}<br />
+                  {english ? "Phone:" : "Téléphone :"} <a href="tel:+212601058129">+212 601 058 129</a><br />
                   Email : contact@ceniv.com
                 </p>
 
                 <h3 className="text-xl font-semibold text-white mb-4">{english ? "Publication director" : "Directeur de publication"}</h3>
                 <p className="mb-6 leading-relaxed">
-                  {english ? "Name pending confirmation" : "Nom à confirmer"}
+                  Christian Serge Azane
                 </p>
 
                 <h3 className="text-xl font-semibold text-white mb-4">{english ? "Hosting" : "Hébergement"}</h3>
