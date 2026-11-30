@@ -1,5 +1,6 @@
 // src/components/section_head/Section17.tsx
 
+import EmailAddress from "../EmailAddress";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from '@emailjs/browser';
@@ -12,13 +13,17 @@ interface FormData {
   email: string;
 }
 
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+
 export default function Section17() {
+  const { locale } = useSiteLanguage();
+  const english = locale === "en";
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error' | 'unavailable'>('idle');
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -42,9 +47,13 @@ export default function Section17() {
     
     try {
       // Configuration EmailJS - même que dans Contact.tsx
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID';
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID';
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY';
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
+      if (!serviceId || !templateId || !publicKey || [serviceId, templateId, publicKey].some(value => value.startsWith('YOUR_'))) {
+        setSubmitStatus('unavailable');
+        return;
+      }
 
       // Préparer les données pour EmailJS
       const templateParams = {
@@ -112,7 +121,7 @@ export default function Section17() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7 }}
                   >
-                    Parlons Affaires
+                    {english ? "Work with us" : "Parlons Affaires"}
                   </motion.h2>
                   <div className="text-wrapper">
                     <motion.p
@@ -121,7 +130,7 @@ export default function Section17() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.7, delay: 0.1 }}
                     >
-                      Envoyez-nous un message, nous vous contacterons dans les plus brefs délais.
+                      {english ? "Get in touch and we’ll get back to you." : "Envoyez-nous un message, nous vous contacterons dans les plus brefs délais."}
                     </motion.p>
                   </div>
                 </div>
@@ -134,7 +143,7 @@ export default function Section17() {
                   <div className="dragArea row flex flex-col gap-4">
                     <div className="form-group mb-3 w-full">
                       <label htmlFor="section17-name" className="sr-only">
-                        Nom complet
+                        {english ? "Full name" : "Nom complet"}
                       </label>
                       <input
                         type="text"
@@ -142,16 +151,16 @@ export default function Section17() {
                         name="name"
                         value={formData.name}
                         onChange={handleInputChange}
-                        placeholder="Nom"
+                        placeholder={english ? "Name" : "Nom"}
                         className="form-control w-full px-4 py-3 rounded-lg border border-white bg-transparent text-white text-lg placeholder:text-white/70 focus:border-[#D4A373] transition"
                         autoComplete="name"
                         required
-                        aria-label="Nom complet"
+                        aria-label={english ? "Full name" : "Nom complet"}
                       />
                     </div>
                     <div className="form-group mb-3 w-full">
                       <label htmlFor="section17-email" className="sr-only">
-                        Adresse email
+                        {english ? "Email address" : "Adresse email"}
                       </label>
                       <input
                         type="email"
@@ -163,7 +172,7 @@ export default function Section17() {
                         className="form-control w-full px-4 py-3 rounded-lg border border-white bg-transparent text-white text-lg placeholder:text-white/70 focus:border-[#D4A373] transition"
                         autoComplete="email"
                         required
-                        aria-label="Adresse email"
+                        aria-label={english ? "Email address" : "Adresse email"}
                       />
                     </div>
                     
@@ -174,17 +183,23 @@ export default function Section17() {
                         animate={{ opacity: 1, y: 0 }}
                         className="bg-green-500/20 border border-green-400/30 rounded-lg p-4 text-green-200 text-center"
                       >
-                        ✅ Message envoyé avec succès ! Nous vous contacterons bientôt.
+                        {english ? "✅ Message sent. We’ll be in touch soon." : "✅ Message envoyé avec succès ! Nous vous contacterons bientôt."}
                       </motion.div>
                     )}
                     
+                    {submitStatus === 'unavailable' && (
+                      <p role="status" className="text-sm text-white">
+                        {english ? "The form is temporarily unavailable. Email us at " : "Le formulaire est temporairement indisponible. Écris-nous à "}
+                        <a className="underline" href="mailto:cenivxpert.mk96@outlook.com"><EmailAddress address="cenivxpert.mk96@outlook.com" /></a>.
+                      </p>
+                    )}
                     {submitStatus === 'error' && (
                       <motion.div
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
                         className="bg-red-500/20 border border-red-400/30 rounded-lg p-4 text-red-200 text-center"
                       >
-                        ❌ Erreur lors de l'envoi. Veuillez réessayer.
+                        {english ? "❌ Your message could not be sent. Please try again." : "❌ Erreur lors de l'envoi. Veuillez réessayer."}
                       </motion.div>
                     )}
                     
@@ -198,7 +213,7 @@ export default function Section17() {
                             : 'bg-[#D4A373] text-[#1D2200] hover:bg-[#ba4b0bce]'
                         }`}
                       >
-                        {isSubmitting ? 'Envoi en cours...' : 'Envoyer'}
+                        {isSubmitting ? (english ? 'Sending…' : 'Envoi en cours…') : (english ? 'Send' : 'Envoyer')}
                       </button>
                     </div>
                   </div>

@@ -26,3 +26,22 @@ body {
   white-space: nowrap;
   border-width: 0;
 }
+@media (max-width: 1024px) {
+  h1:is([class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="text-6xl"], [class*="text-7xl"]) {
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    line-height: 1.15;
+  }
+
+  h2:is([class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="text-6xl"], [class*="text-7xl"]) {
+    font-size: clamp(1.5rem, 4.7vw, 2.5rem);
+    line-height: 1.2;
+  }
+}
+
+/* Keep the mailbox and domain intact unless a single part exceeds the available width. */
+.email-address-part {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}

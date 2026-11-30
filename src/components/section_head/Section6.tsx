@@ -2,12 +2,16 @@
 
 import { motion } from "framer-motion";
 
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+
 export default function Section6() {
+  const { locale, localizedPath } = useSiteLanguage();
+  const english = locale === "en";
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative w-full lg:min-h-screen flex items-center justify-center overflow-hidden">
 
       {/* Content */}
-      <div className="relative z-20 w-full container mx-auto px-4 py-20">
+      <div className="relative z-20 w-full container mx-auto px-4 py-10 sm:py-14 lg:py-20">
         <div className="flex flex-col items-center content-wrapper px-0 md:px-[12%]">
           {/* Title & Description */}
           <div className="title-wrapper mb-16 md:mb-12 flex flex-col items-center">
@@ -17,17 +21,16 @@ export default function Section6() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
-              Salle de Presse
+              {english ? "Press room" : "Salle de Presse"}
             </motion.h2>
             <div className="text-wrapper w-full">
               <motion.p
-                className="font-serif text-white text-xl md:text-xl text-center w-full mx-auto"
+                className="font-serif text-white text-base sm:text-lg lg:text-xl text-center w-full mx-auto"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}
               >
-                Accédez à nos communiqués, notre kit presse complet <br />
-                et tout ce qu'il faut savoir sur CENIV.
+                {english ? "Find the CENIV press kit and media resources." : "Retrouvez le dossier de presse et les ressources médias de CENIV."}
               </motion.p>
             </div>
           </div>
@@ -35,7 +38,7 @@ export default function Section6() {
           <div className="image-wrapper w-full flex justify-center mb-12 md:mb-16">
             <img
               src="https://r.mobirisesite.com/1844272/assets/images/photo-1713647266218-1a2eb84b6718.jpeg"
-              alt="Salle de Presse CENIV"
+              alt=""
               className="rounded-2xl object-cover w-full"
               style={{ height: "600px", maxHeight: "600px" }}
             />
@@ -44,9 +47,9 @@ export default function Section6() {
           <div className="mbr-section-btn text-center">
             <a
               className="btn btn-secondary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition"
-              href="/press"
+              href={localizedPath('/press')}
             >
-              Accéder
+              {english ? "Open the press room" : "Accéder"}
             </a>
           </div>
         </div>

@@ -6,7 +6,6 @@ import Navbar from "./Navbar";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 
-import Section1 from "./section_head/Section1";
 import Section2 from "./section_head/Section2";
 import Section3 from "./section_head/Section3";
 import Section4 from "./section_head/Section4";
@@ -21,10 +20,9 @@ import Section12 from "./section_head/Section12";
 import Section13 from "./section_head/Section13";
 import Section14 from "./section_head/Section14";
 import Section15 from "./section_head/Section15";
-import Section16 from "./section_head/Section16";
 import Section17 from "./section_head/Section17";
 import Section18 from "./section_head/Section18";
-import { useTikTokData } from "../hooks/useTikTokData";
+import { useSiteLanguage } from "../hooks/useSiteLanguage";
 
 // Type pour les slides
 interface CarouselSlide {
@@ -32,7 +30,6 @@ interface CarouselSlide {
   title: string;
   text: string;
   link: string;
-  isTikTok?: boolean;
 }
 
 // Slides statiques (TV et Design)
@@ -41,29 +38,27 @@ const staticSlides: CarouselSlide[] = [
     img: "/press/photos-video-hd/Studio-Ceniv-1.jpg",
     title: "TV",
     text: "Vidéos qui captivent, histoires qui résonnent.",
-    link: "#tv"
+    link: "https://www.youtube.com/@CENIV-Diaspora"
   },
   {
     img: "/press/photos-video-hd/Ceniv-design.jpeg",
     title: "Design",
     text: "Esthétique audacieuse pour vos projets.",
-    link: "#design"
+    link: "/branch"
   }
 ];
 
 export default function Header() {
-  // Hook TikTok pour récupérer la dernière vidéo
-  const { videoData, loading } = useTikTokData();
-  
-  // Créer les slides dynamiquement en combinant statique + TikTok
+  const { locale, localizedPath } = useSiteLanguage();
+  const english = locale === "en";
   const slides: CarouselSlide[] = [
-    ...staticSlides,
+    { ...staticSlides[0], text: english ? "News, stories and entertainment." : staticSlides[0].text },
+    { ...staticSlides[1], title: "Ceniv Albeta Design", text: english ? "Design for your projects." : staticSlides[1].text, link: localizedPath("/branch") },
     {
-      img: loading ? "/press/photos-video-hd/Ceniv-&-Centrafric-Community.jpg" : videoData.thumbnail,
-      title: videoData.title,
-      text: videoData.description,
-      link: videoData.url,
-      isTikTok: true
+      img: "/press/photos-video-hd/Ceniv-&-Centrafric-Community.jpg",
+      title: "Ceniv News",
+      text: english ? "Follow us on Facebook." : "Suivez-nous sur Facebook.",
+      link: "https://www.facebook.com/cenivnews"
     }
   ];
   
@@ -170,53 +165,40 @@ export default function Header() {
         />
         {/* Titre */}
         <motion.h1
-          className="text-white font-serif font-bold text-2xl md:text-5xl mb-20 text-center"
+          className="text-white font-serif font-bold text-[clamp(1.5rem,5vw,2.5rem)] xl:text-5xl mb-10 xl:mb-20 px-4 text-center"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
-          Bienvenue chez CENIV
+          {english ? "Welcome to CENIV" : "Bienvenue chez CENIV"}
         </motion.h1>
 
         {/* Carousel */}
-        <div className="w-full flex flex-col items-center mb-16 px-4">
+        <div className="w-full flex flex-col items-center mb-8 sm:mb-12 xl:mb-16 px-4">
           <div className="relative w-full max-w-xl mx-auto">
             <div ref={emblaRef} className="overflow-hidden rounded-2xl">
               <div className="flex">
                 {slides.map((slide, idx) => (
                   <div
                     key={`slide-${slide.title}-${idx}`}
-                    className="min-w-full flex items-center px-5 py-4 bg-[#23270094] rounded-2xl border-2 border-[#586102] hover:border-[#e1760a] transition-colors duration-300 cursor-pointer"
+                    className="min-w-full flex items-center px-3 sm:px-5 py-4 bg-[#23270094] rounded-2xl border-2 border-[#586102] hover:border-[#e1760a] transition-colors duration-300 cursor-pointer"
                     style={{ boxSizing: "border-box" }}
                   >
                     {/* Image à gauche */}
                     <img
                       src={slide.img}
                       alt={slide.title}
-                      className="w-[160px] h-[112px] rounded-2xl object-cover mr-4"
+                      className="w-16 h-16 sm:w-28 sm:h-20 xl:w-[160px] xl:h-[112px] shrink-0 rounded-2xl object-cover mr-3 xl:mr-4"
                     />
                     {/* Texte à droite */}
-                    <div className="flex-1">
+                    <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <h4 className="font-serif text-white text-base font-semibold">{slide.title}</h4>
-                        {slide.isTikTok && (
-                          <div className="flex items-center gap-1">
-                            <span className="text-xs bg-gradient-to-r from-[#ff0050] to-[#00f2ea] text-white px-2 py-0.5 rounded-full font-bold">
-                              LIVE
-                            </span>
-                            <img src="/assets/ico/icone_réseaux/ico/tiktok_logo.ico" alt="TikTok" className="w-4 h-4" />
-                          </div>
-                        )}
+                        <h4 className="font-serif text-white text-sm font-semibold sm:text-base">{slide.title}</h4>
                       </div>
-                      <p className="font-serif text-white text-base">{slide.text}</p>
-                      {slide.isTikTok && !loading && (
-                        <p className="text-xs text-gray-400 mt-1">
-                          Dernière vidéo • {videoData.views || ''} vues
-                        </p>
-                      )}
+                      <p className="font-serif text-white text-sm sm:text-base">{slide.text}</p>
                     </div>
                     {/* Flèche avec transition douce - toujours présente pour éviter les rerenders */}
-                    <div className={`flex flex-col justify-end items-end h-full ml-6 transition-opacity duration-300 ${idx === currentIndex ? 'opacity-100' : 'opacity-0'}`}>
+                    <div className={`flex flex-col justify-end items-end h-full ml-2 xl:ml-6 transition-opacity duration-300 ${idx === currentIndex ? 'opacity-100' : 'opacity-0'}`}>
                       <button
                         onClick={() => {
                           try {
@@ -226,13 +208,13 @@ export default function Header() {
                           }
                         }}
                         className="bg-transparent p-0 m-0 focus:outline-none"
-                        aria-label={`Voir plus sur ${slide.title}`}
+                        aria-label={`${english ? "Explore" : "Voir plus sur"} ${slide.title}`}
                         disabled={idx !== currentIndex}
                       >
                         <img
                           src="/assets/ico/fleche-courbe.png"
                           alt="Flèche"
-                          className="w-8 h-8"
+                          className="w-6 h-6 xl:w-8 xl:h-8"
                           draggable={false}
                         />
                       </button>
@@ -246,27 +228,26 @@ export default function Header() {
 
         {/* Texte d'accroche et bouton après le carousel */}
         <motion.p
-          className="font-serif text-white text-2xl md:text-4xl font-medium mb-12 text-center max-w-2xl px-2"
+          className="font-serif text-white text-base sm:text-xl xl:text-4xl font-medium mb-7 xl:mb-12 text-center max-w-2xl px-4 xl:px-2"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
         >
-          Plongez dans un univers <br />
-          où média et créativité fusionnent <br />
-          pour créer des expériences inoubliables.
+          {english
+            ? "CENIV shares news and opportunities with the African diaspora worldwide."
+            : "CENIV partage l’actualité et les opportunités avec la diaspora africaine dans le monde."}
         </motion.p>
         <motion.a
-          href="#"
+          href={localizedPath("/branch")}
           className="inline-block bg-[#1834ebb5] text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition mb-16"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
         >
-          Voir Plus
+          {english ? "Explore our activities" : "Découvrir les activités"}
         </motion.a>
       </div>
 
-      <Section1 />
       <Section2 />
       <Section3 />
       <Section4 />
@@ -281,7 +262,6 @@ export default function Header() {
       <Section13 />
       <Section14 />
       <Section15 />
-      <Section16 />
       <Section17 />
       <Section18 />
     </header>

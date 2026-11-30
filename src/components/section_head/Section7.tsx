@@ -4,35 +4,49 @@ import { useRef, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
 
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+
 const slides = [
   {
     img: "https://r.mobirisesite.com/1844272/assets/images/photo-1571107983363-e9591aa18639.jpeg",
     title: "Mission",
-    text: "Propulser la créativité, amplifier les voix, <br/>et construire des ponts entre les cultures grâce <br/>à des récits percutants.",
+    enTitle: "Mission",
+    text: "Rendre l’information et les opportunités plus accessibles à la diaspora africaine.",
+    enText: "Make information and opportunities easier to find for the African diaspora.",
   },
   {
     img: "https://r.mobirisesite.com/1844272/assets/images/photo-1694098255907-a9e4a6ce96e2.jpeg",
     title: "Vision",
-    text: "Devenir la référence mondiale pour l'innovation média <br/>et l'expression artistique audacieuse, <br/>inspirant l'avenir créatif.",
+    enTitle: "Vision",
+    text: "Devenir un acteur de référence du numérique en Afrique.",
+    enText: "Become a leading name in Africa’s digital sector.",
   },
   {
     img: "https://r.mobirisesite.com/1844272/assets/images/photo-1707914688546-5e9499a95d92.jpeg",
     title: "Valeurs",
-    text: "Intégrité, audace, collaboration <br/>et une passion dévorante pour l'excellence créative, <br/>guidant nos actions quotidiennes.",
+    enTitle: "Values",
+    text: "Intégrité, audace et collaboration guident notre travail.",
+    enText: "Integrity, boldness and collaboration guide our work.",
   },
   {
     img: "https://r.mobirisesite.com/1844272/assets/images/photo-1518106483637-3370c2448997.jpeg",
     title: "Histoire",
-    text: "Né d'une étincelle vive, CENIV a grandi <br/>pour devenir un phare d'innovation, <br/>réunissant les esprits les plus brillants.",
+    enTitle: "History",
+    text: "CENIV est né de l’expérience d’un étudiant à l’étranger. Découvrez son histoire sur la page À propos.",
+    enText: "CENIV grew out of a student’s experience abroad. Learn its story on the About page.",
   },
   {
     img: "https://r.mobirisesite.com/1844272/assets/images/photo-1724339289597-6d562f096dad.jpeg",
-    title: "Branches",
-    text: "Découvrez nos divisions : <br/>CENIV TV, Ceniv Alberta Design, Ceniv News, <br/>et notre présence LinkedIn déjà forte et active.",
+    title: "Activités",
+    enTitle: "Activities",
+    text: "Découvrez Ceniv Blog, Ceniv News, Ceniv Édition, CENIV TV, Ceniv Albeta Design et Ceniv Pulse.",
+    enText: "Explore Ceniv Blog, Ceniv News, Ceniv Édition, CENIV TV, Ceniv Albeta Design and Ceniv Pulse.",
   }
 ];
 
 export default function Section7() {
+  const { locale, localizedPath } = useSiteLanguage();
+  const english = locale === "en";
   const [emblaRef, emblaApi] = useEmblaCarousel({ 
     loop: true,
     align: "center"
@@ -120,18 +134,18 @@ export default function Section7() {
     <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
 
       {/* Content */}
-      <div className="relative z-20 w-full container mx-auto px-12 py-20">
+      <div className="relative z-20 w-full container mx-auto px-4 sm:px-8 xl:px-12 py-20">
         <div className="content-wrapper flex flex-col items-center">
           {/* Title & Description */}
           <div className="title-wrapper mb-14 md:mb-12 flex flex-col items-center">
             <div className="desc-wrapper w-full flex justify-center mb-4">
               <motion.p
-                className="font-serif text-white text-xl md:text-2xl text-center w-full md:w-1/2 mb-4"
+                className="font-serif text-white text-base sm:text-lg lg:text-2xl text-center w-full max-w-2xl xl:w-1/2 mb-4"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7 }}
               >
-                Notre ADN Créatif
+                {english ? "Who we are" : "Notre ADN créatif"}
               </motion.p>
             </div>
             <motion.h2
@@ -140,17 +154,18 @@ export default function Section7() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
-              CENIV : Plus Qu'un Média
+              {english ? "CENIV is more than a media platform" : "CENIV, plus qu’un média"}
             </motion.h2>
             <div className="text-wrapper w-full flex justify-center">
               <motion.p
-                className="font-serif text-white text-lg md:text-xl text-center w-full md:w-1/2 mb-0"
+                className="font-serif text-white text-base sm:text-lg lg:text-xl text-center w-full max-w-2xl xl:w-1/2 mb-0"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}
               >
-                Bienvenue dans l'univers CENIV, où les idées prennent vie et les histoires captivent. <br />
-                Nous sommes un collectif dynamique de créateurs et de penseurs, façonnant l'avenir du contenu média. Préparez-vous à être ébloui.
+                {english
+                  ? "Our media, publications, creative services and digital tools serve the African diaspora worldwide."
+                  : "Nos médias, publications, services créatifs et outils numériques s’adressent à la diaspora africaine partout dans le monde."}
               </motion.p>
             </div>
           </div>
@@ -167,14 +182,14 @@ export default function Section7() {
                       <div className="item-img mb-8 w-full max-w-4xl">
                         <img
                           src={slide.img}
-                          alt={slide.title}
+                          alt=""
                           className="rounded-2xl object-cover w-full transition-all duration-300 border border-transparent hover:border-[#D4A373] hover:shadow-md hover:scale-[1.005] cursor-pointer"
                           style={{ height: "480px" }}
                         />
                       </div>
                       <div className="item-content flex flex-col items-center text-center max-w-2xl">
                         <h4 className="font-serif text-white text-3xl md:text-4xl font-bold mb-4">
-                          {slide.title}
+                          {english ? slide.enTitle : slide.title}
                         </h4>
                         <p 
                           className="font-serif text-white text-base md:text-lg leading-relaxed"
@@ -184,29 +199,29 @@ export default function Section7() {
                             marginLeft: "8px",
                             marginRight: "8px"
                           }}
-                          dangerouslySetInnerHTML={{ __html: slide.text }}
-                        ></p>
+                        >{english ? slide.enText : slide.text}</p>
                       </div>
                     </div>
                   </div>
                 ))}
               </div>
               
-              {/* Navigation Buttons */}
-              <button
-                className="absolute -left-48 -bottom-32 w-14 h-14 bg-[#1D2200] text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition-all hover:scale-110 hover:bg-[#2a3300] z-10"
-                onClick={scrollPrev}
-                aria-label="Previous"
-              >
-                ‹
-              </button>
-              <button
-                className="absolute -right-48 -bottom-32 w-14 h-14 bg-[#1D2200] text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition-all hover:scale-110 hover:bg-[#2a3300] z-10"
-                onClick={scrollNext}
-                aria-label="Next"
-              >
-                ›
-              </button>
+              <div className="mt-4 flex justify-center gap-4 xl:contents">
+                <button
+                  className="xl:absolute xl:-left-48 xl:-bottom-32 w-14 h-14 bg-[#1D2200] text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition-all hover:scale-110 hover:bg-[#2a3300] z-10"
+                  onClick={scrollPrev}
+                  aria-label={english ? "Previous" : "Précédent"}
+                >
+                  ‹
+                </button>
+                <button
+                  className="xl:absolute xl:-right-48 xl:-bottom-32 w-14 h-14 bg-[#1D2200] text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition-all hover:scale-110 hover:bg-[#2a3300] z-10"
+                  onClick={scrollNext}
+                  aria-label={english ? "Next" : "Suivant"}
+                >
+                  ›
+                </button>
+              </div>
             </div>
             
             {/* Dots indicator */}
@@ -220,7 +235,7 @@ export default function Section7() {
                       : 'bg-white/30 hover:bg-white/50'
                   }`}
                   onClick={() => emblaApi?.scrollTo(idx)}
-                  aria-label={`Aller à la slide ${idx + 1}`}
+                  aria-label={`${english ? "Go to slide" : "Aller à la diapositive"} ${idx + 1}`}
                 />
               ))}
             </div>
@@ -228,10 +243,10 @@ export default function Section7() {
           {/* Button */}
           <div className="mbr-section-btn text-center mt-10">
             <a
-              className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition mt-24 inline-block"
-              href="/branch"
+              className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition mt-2 lg:mt-24 inline-block"
+              href={localizedPath("/branch")}
             >
-              En Savoir Plus
+              {english ? "Explore our activities" : "Découvrir les activités"}
             </a>
           </div>
         </div>

@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/communiques", "destination": "/press", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/" }
   ]

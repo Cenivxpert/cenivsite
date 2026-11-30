@@ -1,45 +1,47 @@
+import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FaArrowLeft, FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin } from 'react-icons/fa';
+import { FaArrowLeft, FaEnvelope, FaMapMarkerAlt, FaLinkedin } from 'react-icons/fa';
+
+const englishContacts = [
+  { department: "Management", name: "CENIV team", description: "Partnerships and collaboration" },
+  { department: "CENIV TV", name: "Video production", description: "Video projects and documentaries" },
+  { department: "Ceniv Albeta Design", name: "Creative studio", description: "Brand identity and graphic design" },
+  { department: "Ceniv News", name: "Newsroom", description: "Media coverage and press relations" }
+];
 
 const contacts = [
   {
     department: "Direction Générale",
     name: "Équipe CENIV",
-    email: "direction@ceniv.com",
-    phone: "+33 (0)1 XX XX XX XX",
-    description: "Pour les partenariats stratégiques et collaborations"
+    description: "Partenariats et collaborations"
   },
   {
     department: "CENIV TV",
     name: "Production Audiovisuelle",
-    email: "tv@ceniv.com", 
-    phone: "+33 (0)1 XX XX XX XX",
-    description: "Projets vidéo, documentaires et contenus audiovisuels"
+    description: "Vidéos et documentaires"
   },
   {
-    department: "Ceniv Alberta Design",
+    department: "Ceniv Albeta Design",
     name: "Studio Créatif",
-    email: "design@ceniv.com",
-    phone: "+33 (0)1 XX XX XX XX", 
-    description: "Identité visuelle, branding et design graphique"
+    description: "Identité visuelle et design graphique"
   },
   {
     department: "Ceniv News",
     name: "Rédaction",
-    email: "news@ceniv.com",
-    phone: "+33 (0)1 XX XX XX XX",
     description: "Couverture médiatique et relations presse"
   }
 ];
 
 export default function ContactPro() {
+  const { locale, localizedPath } = useSiteLanguage();
+  const english = locale === 'en';
   return (
     <>
       <Helmet>
-        <title>Contact Professionnel - CENIV</title>
-        <meta name="description" content="Contacts professionnels CENIV - Partenariats, collaborations et projets" />
+        <title>{english ? "Business contact - CENIV" : "Contact Professionnel - CENIV"}</title>
+        <meta name="description" content={english ? "CENIV business contacts for partnerships and projects" : "Contacts professionnels CENIV - Partenariats, collaborations et projets"} />
       </Helmet>
 
       <div className="min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
@@ -47,11 +49,11 @@ export default function ContactPro() {
         <header className="relative py-20">
           <div className="container mx-auto px-4">
             <Link 
-              to="/" 
+              to={localizedPath("/")}
               className="inline-flex items-center gap-2 text-[#D4A373] hover:text-white transition-colors mb-8"
             >
               <FaArrowLeft />
-              Retour à l'accueil
+              {english ? "Back to home" : "Retour à l'accueil"}
             </Link>
             
             <motion.h1
@@ -60,7 +62,7 @@ export default function ContactPro() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
-              Contact Professionnel
+              {english ? "Business contact" : "Contact Professionnel"}
             </motion.h1>
             
             <motion.p
@@ -69,7 +71,7 @@ export default function ContactPro() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
             >
-              Collaborons ensemble sur vos projets créatifs et médiatiques
+              {english ? "Work with us on creative and media projects" : "Collaborons ensemble sur vos projets créatifs et médiatiques"}
             </motion.p>
           </div>
         </header>
@@ -78,10 +80,10 @@ export default function ContactPro() {
         <main className="container mx-auto px-4 pb-20">
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-              {contacts.map((contact, idx) => (
+              {(english ? englishContacts : contacts).map((contact, idx) => (
                 <motion.div
                   key={idx}
-                  className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-8 hover:border-[#D4A373] transition-colors duration-300"
+                  className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8 hover:border-[#D4A373] transition-colors duration-300"
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.1 * idx }}
@@ -93,14 +95,8 @@ export default function ContactPro() {
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
                       <FaEnvelope className="text-[#D4A373]" />
-                      <a href={`mailto:${contact.email}`} className="text-white hover:text-[#D4A373] transition-colors">
-                        {contact.email}
-                      </a>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <FaPhone className="text-[#D4A373]" />
-                      <a href={`tel:${contact.phone}`} className="text-white hover:text-[#D4A373] transition-colors">
-                        {contact.phone}
+                      <a href={`mailto:cenivxpert.mk96@outlook.com?subject=${encodeURIComponent(contact.department)}`} className="text-white hover:text-[#D4A373] transition-colors">
+                        {english ? "Email CENIV" : "Écrire à CENIV"}
                       </a>
                     </div>
                   </div>
@@ -110,31 +106,28 @@ export default function ContactPro() {
 
             {/* Informations générales */}
             <motion.div
-              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-8"
+              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.5 }}
             >
-              <h3 className="text-2xl font-bold text-[#D4A373] mb-6">Informations générales</h3>
+              <h3 className="text-2xl font-bold text-[#D4A373] mb-6">{english ? "General information" : "Informations générales"}</h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>
                   <h4 className="text-xl font-semibold text-white mb-4 flex items-center gap-3">
                     <FaMapMarkerAlt className="text-[#D4A373]" />
-                    Adresse
+                    {english ? "Location" : "Adresse"}
                   </h4>
                   <p className="text-gray-300 leading-relaxed">
-                    CENIV<br />
-                    [Adresse complète à compléter]<br />
-                    [Code postal] [Ville]<br />
-                    France
+                    {english ? "Marrakech, Morocco" : "Marrakech, Maroc"}
                   </p>
                 </div>
                 
                 <div>
                   <h4 className="text-xl font-semibold text-white mb-4 flex items-center gap-3">
                     <FaLinkedin className="text-[#D4A373]" />
-                    Réseaux professionnels
+                    {english ? "Professional networks" : "Réseaux professionnels"}
                   </h4>
                   <div className="space-y-2">
                     <a 
@@ -150,11 +143,11 @@ export default function ContactPro() {
               </div>
               
               <div className="mt-8 pt-8 border-t border-[#586102]">
-                <h4 className="text-xl font-semibold text-white mb-4">Horaires d'ouverture</h4>
+                <h4 className="text-xl font-semibold text-white mb-4">{english ? "Opening hours" : "Horaires d'ouverture"}</h4>
                 <p className="text-gray-300">
-                  Lundi - Vendredi : 9h00 - 18h00<br />
-                  Samedi : 10h00 - 16h00<br />
-                  Dimanche : Fermé
+                  {english ? "Monday–Friday: 9 am–6 pm" : "Lundi - Vendredi : 9h00 - 18h00"}<br />
+                  {english ? "Saturday: 10 am–4 pm" : "Samedi : 10h00 - 16h00"}<br />
+                  {english ? "Sunday: Closed" : "Dimanche : Fermé"}
                 </p>
               </div>
             </motion.div>

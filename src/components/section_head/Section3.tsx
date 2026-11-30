@@ -3,7 +3,11 @@
 import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+
 export default function Section3() {
+  const { locale, localizedPath } = useSiteLanguage();
+  const english = locale === "en";
   // Parallax dynamique
   const [bgPos, setBgPos] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
@@ -35,9 +39,9 @@ export default function Section3() {
       <div className="absolute inset-0 bg-[#060606] opacity-70 z-10"></div>
 
       {/* Content */}
-      <div className="relative z-20 w-full flex flex-col md:flex-row items-center justify-center container mx-auto py-20 px-4">
+      <div className="relative z-20 w-full flex flex-col md:flex-row items-center justify-center container mx-auto py-10 sm:py-14 lg:py-20 px-4">
         {/* Text Card */}
-        <div className="w-full md:w-1/2 flex flex-col items-start justify-center px-8 py-8">
+        <div className="w-full md:w-1/2 flex flex-col items-start justify-center px-0 py-4 sm:px-4 lg:px-8 lg:py-8">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -45,25 +49,25 @@ export default function Section3() {
             className="w-full"
           >
             <h2 className="font-serif text-white text-4xl md:text-5xl font-bold mb-6">
-              Prêt à Créer?
+              {english ? "Ready to create?" : "Prêt à Créer?"}
             </h2>
             <div className="text-wrapper">
-              <p className="font-serif text-white text-xl md:text-2xl mb-6">
-                Que vous ayez une idée folle, un projet ambitieux ou simplement l'envie de collaborer, notre équipe est là pour donner vie à vos ambitions.
+              <p className="font-serif text-white text-base sm:text-lg lg:text-2xl mb-6">
+                {english ? "Have a project or want to collaborate? Let’s talk." : "Un projet ou une envie de collaborer ? Parlons-en."}
               </p>
             </div>
             <div className="mbr-section-btn mt-2">
               <a
                 className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition"
-                href="/contact"
+                href={localizedPath('/contact')}
               >
-                Contactez-nous
+                {english ? "Contact us" : "Contactez-nous"}
               </a>
             </div>
           </motion.div>
         </div>
         {/* Image Card */}
-        <div className="w-full md:w-1/2 flex items-center justify-center px-8 py-8">
+        <div className="w-full md:w-1/2 flex items-center justify-center px-0 py-4 sm:px-4 lg:px-8 lg:py-8">
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}

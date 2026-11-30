@@ -20,14 +20,14 @@ const cards = [
 
 export default function Section16() {
   return (
-    <section className="relative w-full py-16 md:py-24 flex items-center justify-center overflow-hidden">
+    <section className="newsroom-section relative w-full py-10 sm:py-16 md:py-24 flex items-center justify-center overflow-hidden">
 
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4">
         {/* Title */}
         <div className="row">
           <div className="col-12">
-            <div className="title-wrapper mb-16 md:mb-12 flex flex-col items-center">
+            <div className="title-wrapper mb-6 lg:mb-12 flex flex-col items-center">
               <motion.h2
                 className="mbr-section-title font-serif text-white text-4xl md:text-5xl font-bold mb-2 text-center"
                 initial={{ opacity: 0, y: 40 }}
@@ -40,11 +40,11 @@ export default function Section16() {
           </div>
         </div>
         {/* Cards */}
-        <div className="row items-wrapper flex flex-col md:flex-row gap-8 mx-[-32px] justify-center">
+        <div className="row items-wrapper flex flex-col md:flex-row gap-4 lg:gap-8 lg:mx-[-32px] justify-center">
           {cards.map((card, idx) => (
             <motion.div
               key={idx}
-              className="item features-image w-full md:w-1/2 px-8 md:px-4 mb-8 md:mb-0 flex"
+              className="item features-image w-full md:w-1/2 lg:px-4 flex"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 * idx }}
@@ -87,25 +87,22 @@ export default function Section16() {
       </div>
       {/* Responsive styles */}
       <style>{`
-        .items-wrapper { margin-left: -32px; margin-right: -32px; }
-        .item { padding-left: 32px; padding-right: 32px; }
+        @media (min-width: 1024px) {
+          .newsroom-section .item { padding-inline: 32px; }
+        }
         
         /* Tablette uniquement */
         @media (min-width: 768px) and (max-width: 992px) {
-          .item-wrap { flex-direction: column !important; }
-          .item-img, .item-content { width: 100% !important; }
-          .item-img img { height: 160px !important; max-height: 160px !important; }
-          .item { margin-bottom: 24px !important; }
-          .title-wrapper { margin-bottom: 40px !important; }
+          .newsroom-section .item-wrap { flex-direction: column !important; }
+          .newsroom-section .item-img, .newsroom-section .item-content { width: 100% !important; }
+          .newsroom-section .item-img img { height: 160px !important; max-height: 160px !important; }
         }
         
         /* Mobile spécifique */
         @media (max-width: 767px) {
-          .item-wrap { flex-direction: column !important; }
-          .item-img, .item-content { width: 100% !important; }
-          .item-img img { height: 120px !important; max-height: 120px !important; }
-          .item { margin-bottom: 28px !important; }
-          .title-wrapper { margin-bottom: 48px !important; }
+          .newsroom-section .item-wrap { flex-direction: column !important; }
+          .newsroom-section .item-img, .newsroom-section .item-content { width: 100% !important; }
+          .newsroom-section .item-img img { height: 120px !important; max-height: 120px !important; }
         }
       `}</style>
     </section>

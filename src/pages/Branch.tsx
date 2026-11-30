@@ -1,3 +1,5 @@
+import { activities } from "../data/activities";
+import { useSiteLanguage } from "../hooks/useSiteLanguage";
 // src/pages/Branch.tsx
 import React from "react";
 import { Helmet } from 'react-helmet-async';
@@ -38,53 +40,17 @@ const branches = [
           },
         ],
       },
-      {
-        name: "TikTok",
-        playlists: [
-          {
-            title: "Motivation (Shorts)",
-            objective:
-              "Inspirer et créer un lien émotionnel avec le public, en utilisant un format rapide et impactant.",
-          },
-          {
-            title: "Podcasts (Audio & Vidéos)",
-            objective:
-              "Partager des extraits marquants et engageants de vos podcasts complets pour attirer vers la version YouTube.",
-          },
-          {
-            title: "News in 1 Min – Afrique de l’Ouest & Centrale (Shorts)",
-            objective:
-              "Informer de façon rapide et visuelle sur l’actualité régionale.",
-          },
-          {
-            title: "Vibes (Vidéos)",
-            objective:
-              "Partager l’ambiance, les coulisses et les bons moments pour humaniser la marque.",
-          },
-          {
-            title: "CENIV Tips (Shorts)",
-            objective:
-              "Donner de la valeur avec de courts conseils applicables immédiatement.",
-          },
-        ],
-      },
     ],
     live: true,
-    audience: "Diaspora, étudiants, stagiaires, professionnels",
+    audience: "Diaspora, étudiants et professionnels",
     features: [
       "YouTube Short, vidéo format YouTube",
-      "TikTok short, live",
     ],
     links: [
       {
         name: "YouTube",
         url: "https://www.youtube.com/@CENIV-Diaspora",
         icon: "▶️",
-      },
-      {
-        name: "TikTok",
-        url: "http://www.tiktok.com/@cenivdiaspora",
-        icon: "🎵",
       },
     ],
   },
@@ -183,13 +149,15 @@ const branches = [
 // Styles supprimés - remplacés par Tailwind CSS
 
 export default function Branch() {
+  const { locale } = useSiteLanguage();
+  const english = locale === "en";
   const [hoveredCard, setHoveredCard] = React.useState<number | null>(null);
   const [selectedBranch, setSelectedBranch] = React.useState<number | null>(null);
 
   return (
     <>
       <Helmet>
-        <title>Branches & Pages - CENIV</title>
+        <title>{english ? "Activities" : "Activités"} | CENIV</title>
         <meta name="description" content="Découvrez les différentes branches et pages de CENIV, chacune dédiée à un aspect unique de notre écosystème média et créatif." />
         <meta name="keywords" content="CENIV, branches, pages, médias, design, communication, diaspora" />
       </Helmet>
@@ -197,20 +165,33 @@ export default function Branch() {
 
       {/* Hero Section */}
       <div className="min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
-        <div className="container mx-auto px-4 py-16">
+        <div className="container mx-auto px-4 pt-24 pb-10 sm:pb-12 lg:pb-16">
           {/* Header avec animation */}
-          <div className="text-center mb-16 animate-fade-in-up">
-            <h1 className="text-5xl md:text-7xl font-bold py-4 mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
-              Nos Services
+          <div className="text-center mb-10 lg:mb-16 animate-fade-in-up">
+            <h1 className="text-5xl md:text-7xl font-bold py-2 lg:py-4 mb-4 lg:mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
+              {english ? "Our Activities" : "Nos activités"}
             </h1>
-            <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              Découvrez l'écosystème complet de <span className="text-[#D4A373] font-semibold">CENIV</span>, 
-              chaque branche étant dédiée à un aspect unique de notre univers média et créatif.
+            <p className="text-base sm:text-lg lg:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+              {english ? "Explore the six activities of CENIV." : "Découvrez les six activités de CENIV."}
             </p>
           </div>
 
+          <ul className="mx-auto mb-10 lg:mb-16 grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {activities.map(activity => (
+              <li className="rounded-3xl border border-white/10 bg-white/5 p-4 sm:p-6" key={activity.name}>
+                <h2 className="text-xl font-bold text-[#D4A373]">{activity.name}</h2>
+                <p className="my-3 text-gray-300">{english ? activity.en : activity.fr}</p>
+                {activity.url ? (
+                  <a className="inline-block py-2 text-[#D4A373] underline" href={activity.url}>{english ? "Explore" : "Découvrir"} {activity.name}</a>
+                ) : (
+                  <span className="text-gray-300">{english ? "In development" : "En préparation"}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+
           {/* Grid des branches */}
-          <div className="grid md:grid-cols-2 gap-8 max-w-7xl mx-auto">
+          <div lang="fr" className="grid md:grid-cols-2 gap-8 max-w-7xl mx-auto">
             {branches.map((branch, idx) => (
               <div
                 key={branch.name}
