@@ -12,8 +12,8 @@ const officialChannels = [
   { name: "Ceniv News", url: "https://www.facebook.com/cenivnews", icon: "/assets/ico/icone_réseaux/ico/facebook_logo.ico" },
   { name: "Ceniv Albeta Design", url: "https://www.facebook.com/CenivAlbetaDesign/", icon: "/assets/ico/icone_réseaux/ico/facebook_logo.ico" },
   { name: "CENIV Official", url: "https://www.instagram.com/ceniv_official/", icon: "/assets/ico/icone_réseaux/ico/instagram_logo_icon_186894.ico" },
-  { name: "Ceniv Édition", url: "https://ceniv-editions.cenivxpert.com/", icon: null },
-  { name: "Ceniv Pulse", url: "https://ceniv-pulse.cenivxpert.com/", icon: null },
+  { name: "Ceniv Édition", url: "https://ceniv-editions.cenivxpert.com/", icon: "/assets/ico/ceniv-edition-white.webp" },
+  { name: "Ceniv Pulse", url: "https://ceniv-pulse.cenivxpert.com/", icon: "/assets/ico/ceniv-pulse-chameleon.webp" },
 ];
 
 const channelColors: Record<string, string> = {
@@ -67,7 +67,7 @@ export default function Section12() {
                     {officialChannels.map(({ name, url, icon }) => (
                       <li key={url}>
                         <a href={url} aria-label={name === "X" ? "X · CENIV" : undefined} style={{ "--channel-color": channelColors[name] ?? "#fff" } as CSSProperties} tabIndex={duplicate ? -1 : undefined} className="group inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium text-white/75 hover:text-[var(--channel-color)] focus-visible:text-[var(--channel-color)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2">
-                          {icon && <img src={icon} alt="" width={22} height={22} className="h-[22px] w-[22px] object-contain grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0" />}
+                          {icon && <img src={icon} alt="" width={22} height={22} className={`h-[22px] object-contain ${name === "Ceniv Pulse" ? "w-7" : "w-8 grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0"}`} />}
                           {name === "X" ? (
                             <span className="grid h-7 w-7 place-items-center rounded-md bg-white/80 group-hover:bg-white group-focus-visible:bg-white">
                               <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="black">
