@@ -98,7 +98,7 @@ export default function PhotosGallery() {
       <Navbar />
 
       <section className="min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
-        <div className="container mx-auto px-4 py-10 sm:py-14 lg:py-20">
+        <div className="container mx-auto px-4 pt-24 pb-10 sm:pb-14 lg:pb-20">
           
           {/* Header Hero Section */}
           <div className="text-center mb-10 lg:mb-16 animate-fade-in-up">
