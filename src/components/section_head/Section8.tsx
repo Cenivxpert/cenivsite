@@ -154,12 +154,14 @@ export default function Section8() {
                           </div>
                           <div className="item-img -mb-4 w-full md:w-3/5 relative">
                             <div className="item-wrap p-1 md:p-3 border-2 border-[#D4A373] rounded-3xl shadow-lg">
+                              <div className="activity-thumbnail overflow-hidden rounded-xl">
                               <img
                                 src={slide.image}
                                 loading="lazy"
                                 alt=""
-                                className={`w-full h-[360px] md:h-[360px] rounded-xl ${slide.image.startsWith("/assets/activities/") ? "object-contain object-top" : "object-cover"}`}
+                                className={`block w-full ${slide.image.startsWith("/assets/activities/") ? "h-auto" : "h-full object-cover"}`}
                               />
+                              </div>
                             </div>
                             {/* Shadow gradient overlay */}
                             <div
@@ -227,7 +229,7 @@ export default function Section8() {
         .embla-section8 .embla__slide { min-width: 100%; max-width: 100%; }
         .embla-section8 .item-content { width: 50%; }
         .embla-section8 .item-img { width: 45%; }
-        .embla-section8 .item-wrap img { height: 360px; }
+        .embla-section8 .activity-thumbnail { height: 360px; }
 
         /* Tablette uniquement (768px à 992px) */
         @media (min-width: 768px) and (max-width: 992px) { 
@@ -247,7 +249,7 @@ export default function Section8() {
           .embla-section8 { padding-left: 0; padding-right: 0; }
           .embla-section8 .item-content { width: 100%; }
           .embla-section8 .item-img { width: 100%; }
-          .embla-section8 .item-wrap img { height: 300px; }
+          .embla-section8 .activity-thumbnail { height: 300px; }
         }
       `}</style>
     </section>
