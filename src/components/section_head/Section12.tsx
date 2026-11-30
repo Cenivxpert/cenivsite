@@ -157,10 +157,9 @@ export default function Section12() {
           .ceniv-stage-light-extra::after { animation: ceniv-amber-sweep 13s ease-in-out -8s infinite alternate-reverse; }
         }
         @media (max-width: 1023px), (hover: none), (pointer: coarse) {
-          .ceniv-stage-light::before { left: 0; transform: rotate(-10deg); }
-          .ceniv-stage-light::after { right: -10%; transform: rotate(14deg); }
-          .ceniv-stage-light-extra::before { left: -20%; transform: rotate(-24deg); }
-          .ceniv-stage-light-extra::after { right: -22%; transform: rotate(25deg); }
+          .ceniv-stage-light::before { display: none; }
+          .ceniv-stage-light::after { right: 25%; transform: rotate(-16deg); }
+          .ceniv-stage-light-extra::after { right: -20%; transform: rotate(19deg); }
         }
         @keyframes ceniv-amber-sweep {
           from { transform: rotate(28deg); }
