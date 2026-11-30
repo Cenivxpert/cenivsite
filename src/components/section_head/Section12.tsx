@@ -31,17 +31,17 @@ export default function Section12() {
   const english = locale === "en";
 
   return (
-    <section className="relative w-full lg:min-h-screen flex items-center justify-center overflow-hidden py-10 sm:py-14 lg:py-20">
+    <section className="relative w-full overflow-hidden py-10 sm:py-12 lg:py-16">
 
       <div className="relative z-20 w-full container mx-auto px-4">
         {/* GRID - desktop: 2 cols, mobile 1 col */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           {/* G A U C H E : Titre + Tabs + Texte */}
           <div className="flex min-w-0 flex-col justify-start">
             {/* Ligne horizontal : titre + onglets */}
 
               <motion.h2
-                className="mbr-section-title font-serif text-white text-2xl md:text-3xl font-bold mb-0 mt-8 text-center lg:min-w-[260px] lg:text-left whitespace-pre-line"
+                className="mbr-section-title font-serif text-white text-2xl md:text-3xl font-bold mb-0 text-center lg:min-w-[260px] lg:text-left whitespace-pre-line"
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7 }}
@@ -89,7 +89,7 @@ export default function Section12() {
             <motion.img
               src="https://r.mobirisesite.com/1844272/assets/images/photo-1470090606874-79e96ff4d3e3.jpeg"
               alt=""
-              className="h-[min(75vw,450px)] w-full max-w-[560px] object-cover lg:h-[580px] rounded-2xl shadow-lg"
+              className="aspect-[4/3] w-full max-w-[560px] object-cover rounded-2xl shadow-lg"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.3 }}
