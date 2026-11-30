@@ -66,8 +66,8 @@ export default function Section12() {
                   <ul key={String(duplicate)} aria-hidden={duplicate || undefined} className={`w-max shrink-0 items-center gap-4 px-2 py-2 ${duplicate ? "ceniv-platform-copy hidden" : "flex"}`}>
                     {officialChannels.map(({ name, url, icon }) => (
                       <li key={url}>
-                        <a href={url} aria-label={url === "https://x.com/SethLolar" ? "Ceniv News · X" : undefined} style={{ "--channel-color": channelColors[name] ?? "#fff" } as CSSProperties} tabIndex={duplicate ? -1 : undefined} className="group inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium text-white/75 hover:text-[var(--channel-color)] focus-visible:text-[var(--channel-color)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2">
-                          {icon && <img src={icon} alt="" width={22} height={22} className={`h-[22px] object-contain grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0 ${name === "Ceniv Pulse" ? "w-7" : "w-8"}`} />}
+                        <a href={url} aria-label={url === "https://x.com/SethLolar" ? "Ceniv News · X" : undefined} style={{ "--channel-color": channelColors[name] ?? "#fff" } as CSSProperties} tabIndex={duplicate ? -1 : undefined} className="group inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium text-white/75 hover:text-[var(--channel-color)] focus-visible:text-[var(--channel-color)] active:text-[var(--channel-color)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2">
+                          {icon && <img src={icon} alt="" width={22} height={22} className={`h-[22px] object-contain grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0 group-active:grayscale-0 ${name === "Ceniv Pulse" ? "w-7" : "w-8"}`} />}
                           {url === "https://x.com/SethLolar" && (
                             <span className="grid h-7 w-7 place-items-center rounded-md bg-white/40 group-hover:bg-white group-focus-visible:bg-white">
                               <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="black">
@@ -102,13 +102,18 @@ export default function Section12() {
           to { transform: translateX(-50%); }
         }
 
-        @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        @media (prefers-reduced-motion: no-preference) {
           .ceniv-platforms:not(:focus-within) { overflow-x: clip; }
           .ceniv-platform-copy { display: flex; }
-          .ceniv-platform-track { animation: ceniv-platform-scroll 38s linear infinite; }
-          .ceniv-platforms:hover .ceniv-platform-track { animation-play-state: paused; }
+          .ceniv-platform-track { animation: ceniv-platform-scroll 68s linear infinite; }
+          .ceniv-platforms:active .ceniv-platform-track { animation-play-state: paused; }
           .ceniv-platforms:focus-within .ceniv-platform-track { animation: none; }
           .ceniv-platforms:focus-within .ceniv-platform-copy { display: none; }
+        }
+
+        @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+          .ceniv-platform-track { animation-duration: 38s; }
+          .ceniv-platforms:hover .ceniv-platform-track { animation-play-state: paused; }
         }
       `}</style>
     </section>
