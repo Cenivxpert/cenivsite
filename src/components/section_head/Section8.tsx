@@ -247,8 +247,10 @@ export default function Section8() {
         /* Mobile (moins de 768px) */
         @media (max-width: 767px) { 
           .embla-section8 { padding-left: 0; padding-right: 0; }
-          .embla-section8 .item-content { width: 100%; }
-          .embla-section8 .item-img { width: 100%; }
+          .embla-section8 .slide-content { min-width: 0; padding-inline: 0.75rem; }
+          .embla-section8 .item-wrapper { min-width: 0; }
+          .embla-section8 .item-content { width: 100%; min-width: 0; overflow-wrap: anywhere; }
+          .embla-section8 .item-img { width: 100%; min-width: 0; max-width: 100%; }
           .embla-section8 .activity-thumbnail { height: 300px; }
         }
       `}</style>
