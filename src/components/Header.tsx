@@ -24,11 +24,18 @@ import Section17 from "./section_head/Section17";
 import Section18 from "./section_head/Section18";
 import { useSiteLanguage } from "../hooks/useSiteLanguage";
 
-const universeNames = [
-  "Ceniv Blog", "Ceniv News", "Ceniv Édition", "CENIV TV", "Ceniv Albeta Design", "Ceniv Pulse",
+const universeActions = [
+  ["Ceniv Blog", "", ""],
+  ["Ceniv News", "Lire les actualités", "Read the news"],
+  ["Ceniv Édition", "Explorer les guides", "Browse the guides"],
+  ["CENIV TV", "Voir les vidéos", "Watch the videos"],
+  ["Ceniv Albeta Design", "Voir les créations", "View the designs"],
+  ["Ceniv Pulse", "Ouvrir Pulse", "Open Pulse"],
 ];
 
-const universeSlides = universeNames.flatMap((name) => activities.filter((activity) => activity.name === name));
+const universeSlides = universeActions.flatMap(([name, actionFr, actionEn]) =>
+  activities.filter((activity) => activity.name === name).map((activity) => ({ ...activity, actionFr, actionEn })),
+);
 
 export default function Header() {
   const { locale, localizedPath } = useSiteLanguage();
@@ -36,22 +43,17 @@ export default function Header() {
   const reducedMotion = useReducedMotion();
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [playing, setPlaying] = useState<boolean | null>(null);
   const [resumeAt, setResumeAt] = useState(0);
-  const autoPlay = playing ?? !reducedMotion;
+  const [focusWithin, setFocusWithin] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
   useEffect(() => {
-    if (!emblaApi || !autoPlay) return;
-    const timer = window.setTimeout(() => emblaApi.scrollNext(), Math.max(5000, resumeAt - Date.now()));
+    if (!emblaApi || reducedMotion || focusWithin || hovered) return;
+    const timer = window.setTimeout(() => emblaApi.scrollNext(), Math.max(10000, resumeAt - Date.now()));
     return () => window.clearTimeout(timer);
-  }, [emblaApi, autoPlay, currentIndex, resumeAt]);
+  }, [emblaApi, reducedMotion, focusWithin, hovered, currentIndex, resumeAt]);
 
   const delayAutoplay = () => setResumeAt(Date.now() + 15000);
-  const changeSlide = (direction: "previous" | "next") => {
-    delayAutoplay();
-    if (direction === "previous") emblaApi?.scrollPrev(Boolean(reducedMotion));
-    else emblaApi?.scrollNext(Boolean(reducedMotion));
-  };
 
   const [bgPos, setBgPos] = useState(0);
   const headerRef = useRef<HTMLElement>(null);
@@ -148,7 +150,14 @@ export default function Header() {
           {english ? "Welcome to CENIV" : "Bienvenue chez CENIV"}
         </motion.h1>
 
-        <section aria-labelledby="universe-heading" className="mx-auto mb-8 w-full max-w-2xl px-4 sm:mb-12 xl:mb-16">
+        <section
+          aria-labelledby="universe-heading"
+          onFocus={() => setFocusWithin(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setFocusWithin(false);
+          }}
+          onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
+          onPointerLeave={() => setHovered(false)} className="mx-auto mb-8 w-full max-w-2xl px-4 sm:mb-12 xl:mb-16">
           <h2 id="universe-heading" className="mb-3 text-center text-lg font-semibold text-white">
             {english ? "Our worlds" : "Nos univers"}
           </h2>
@@ -161,8 +170,9 @@ export default function Header() {
                     <h3 className="font-semibold text-white sm:text-lg">{slide.name}</h3>
                     <p className="mt-1 text-sm text-white/90 sm:text-base">{english ? slide.en : slide.fr}</p>
                     {slide.url ? (
-                      <a tabIndex={index === currentIndex ? 0 : -1} onFocus={delayAutoplay} href={slide.url} className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-3 text-sm font-semibold text-[#102831] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                        {english ? "Visit site" : "Visiter le site"} <span aria-hidden="true">↗</span>
+                      <a tabIndex={index === currentIndex ? 0 : -1} href={slide.url} className="mt-2 inline-flex min-h-11 items-center max-w-full gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#15172e] shadow-md hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                        <span aria-hidden="true" className="inline-grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#9DE7B1] text-base leading-none text-[#16452A]">↗</span>
+                        {english ? slide.actionEn : slide.actionFr}
                       </a>
                     ) : (
                       <span className="mt-2 inline-block rounded-full bg-[#FF8000] px-3 py-1 text-sm font-semibold text-[#24140A]">
@@ -174,14 +184,26 @@ export default function Header() {
               ))}
             </div>
           </div>
-          <div className="mt-3 flex items-center justify-center gap-3 text-sm text-white">
-            <button type="button" aria-label={english ? "Previous activity" : "Activité précédente"} onClick={() => changeSlide("previous")} className="h-11 w-11 rounded-full border border-white/40 bg-[#102831] hover:bg-[#204350]">←</button>
-            <span className="tabular-nums">{currentIndex + 1} / {universeSlides.length}</span>
-            <button type="button" aria-label={english ? "Next activity" : "Activité suivante"} onClick={() => changeSlide("next")} className="h-11 w-11 rounded-full border border-white/40 bg-[#102831] hover:bg-[#204350]">→</button>
-            <button type="button" onClick={() => setPlaying(!autoPlay)} className="min-h-11 rounded-full border border-white/40 bg-[#102831] px-3 hover:bg-[#204350]">
-              {autoPlay ? "Pause" : english ? "Play" : "Reprendre"}
-            </button>
-          </div>
+          <fieldset className="mt-2 flex justify-center">
+            <legend className="sr-only">{english ? "Select an activity" : "Choisir une activité"}</legend>
+            {universeSlides.map((slide, index) => (
+              <label key={slide.name} className="grid h-11 w-10 cursor-pointer place-items-center">
+                <input
+                  type="radio"
+                  name="home-activity"
+                  aria-label={slide.name}
+                  checked={index === currentIndex}
+                  onClick={delayAutoplay}
+                  onChange={() => {
+                    delayAutoplay();
+                    emblaApi?.scrollTo(index, Boolean(reducedMotion));
+                  }}
+                  className="peer sr-only"
+                />
+                <span aria-hidden="true" className="h-3 w-3 rounded-full border border-white bg-[#102831] peer-checked:border-[#9DE7B1] peer-checked:bg-[#9DE7B1] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-white" />
+              </label>
+            ))}
+          </fieldset>
         </section>
 
         {/* Texte d'accroche et bouton après le carousel */}
