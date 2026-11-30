@@ -37,15 +37,6 @@ const universeSlides = universeActions.flatMap(([name, actionFr, actionEn, backg
   activities.filter((activity) => activity.name === name).map((activity) => ({ ...activity, actionFr, actionEn, background, accent })),
 );
 
-const officialChannels = [
-  { name: "X / Twitter", url: "https://twitter.com/ceniv", icon: "/assets/ico/icone_réseaux/ico/twitter_logo.ico" },
-  { name: "LinkedIn", url: "https://www.linkedin.com/company/ceniv-design-digital-communication", icon: "/assets/ico/icone_réseaux/ico/linkedin_logo.ico" },
-  { name: "YouTube", url: "https://www.youtube.com/@CENIV-Diaspora", icon: "/assets/ico/icone_réseaux/ico/youtube_logo.ico" },
-  { name: "Facebook · News", url: "https://www.facebook.com/cenivnews", icon: "/assets/ico/icone_réseaux/ico/facebook_logo.ico" },
-  { name: "Facebook · Albeta Design", url: "https://www.facebook.com/CenivAlbetaDesign/", icon: "/assets/ico/icone_réseaux/ico/facebook_logo.ico" },
-  { name: "Instagram", url: "https://www.instagram.com/ceniv_official/", icon: "/assets/ico/icone_réseaux/ico/instagram_logo_icon_186894.ico" },
-];
-
 export default function Header() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
@@ -236,27 +227,6 @@ export default function Header() {
           {english ? "Explore our activities" : "Découvrir les activités"}
         </motion.a>
       </div>
-
-      <nav aria-label={english ? "Official CENIV platforms" : "Plateformes officielles de CENIV"} className="relative border-y border-white/15 bg-[#082630]">
-        <div className="mx-auto flex max-w-6xl items-center overflow-x-auto px-4 py-2 sm:px-6">
-          <motion.ul
-            className="mx-auto flex w-max shrink-0 items-center gap-3 sm:gap-5"
-            initial={reducedMotion ? false : { opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: reducedMotion ? 0 : 0.45 }}
-          >
-            {officialChannels.map(({ name, url, icon }) => (
-              <li key={url} className="shrink-0">
-                <a href={url} className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white">
-                  <img src={icon} alt="" width={20} height={20} loading="lazy" className="h-5 w-5 object-contain" />
-                  {name}
-                </a>
-              </li>
-            ))}
-          </motion.ul>
-        </div>
-      </nav>
 
       <Section2 />
       <Section3 />
