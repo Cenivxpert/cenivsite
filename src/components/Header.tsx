@@ -12,7 +12,6 @@ import Section4 from "./section_head/Section4";
 import Section5 from "./section_head/Section5";
 import Section6 from "./section_head/Section6";
 import Section7 from "./section_head/Section7";
-import Section8 from "./section_head/Section8";
 import Section9 from "./section_head/Section9";
 import Section10 from "./section_head/Section10";
 import Section11 from "./section_head/Section11";
@@ -234,7 +233,6 @@ export default function Header() {
       <Section5 />
       <Section6 />
       <Section7 />
-      <Section8 />
       <Section9 />
       <Section10 />
       <Section11 />
