@@ -34,6 +34,7 @@ export default function Section12() {
     <section className="relative isolate w-full overflow-hidden bg-[#001822] py-10 sm:py-12 lg:py-16">
       <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
       <div aria-hidden="true" className="ceniv-stage-light pointer-events-none absolute inset-0 -z-10" />
+      <div aria-hidden="true" className="ceniv-stage-light ceniv-stage-light-extra pointer-events-none absolute inset-0 -z-10" />
 
       <div className="relative z-20 w-full container mx-auto px-4">
         {/* GRID - desktop: 2 cols, mobile 1 col */}
@@ -127,6 +128,20 @@ export default function Section12() {
         @media (prefers-reduced-motion: no-preference) {
           .ceniv-stage-light::before { animation: ceniv-amber-sweep 7s ease-in-out infinite alternate; }
           .ceniv-stage-light::after { animation: ceniv-teal-sweep 9s ease-in-out -3s infinite alternate; }
+        }
+        .ceniv-stage-light-extra::before {
+          left: -12%;
+          background: conic-gradient(from 150deg at 50% 0%, transparent, #9d83e44a 24deg, #ae91f24a 35deg, transparent 61deg);
+          transform: rotate(-12deg);
+        }
+        .ceniv-stage-light-extra::after {
+          right: -14%;
+          background: conic-gradient(from 150deg at 50% 0%, transparent, #ed81764a 23deg, #f59a8340 36deg, transparent 62deg);
+          transform: rotate(16deg);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .ceniv-stage-light-extra::before { animation: ceniv-teal-sweep 11s ease-in-out -5s infinite alternate-reverse; }
+          .ceniv-stage-light-extra::after { animation: ceniv-amber-sweep 13s ease-in-out -8s infinite alternate-reverse; }
         }
         @keyframes ceniv-amber-sweep {
           from { transform: rotate(28deg); }
