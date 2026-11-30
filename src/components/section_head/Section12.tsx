@@ -119,19 +119,19 @@ export default function Section12() {
           content: "";
           position: absolute;
           top: -15%;
-          width: clamp(260px, 56vw, 850px);
-          height: 135%;
+          width: clamp(300px, 62vw, 950px);
+          height: 148%;
           transform-origin: 50% 0;
-          mask-image: linear-gradient(black 10%, transparent 95%);
+          mask-image: linear-gradient(black 16%, transparent 99%);
         }
         .ceniv-stage-light::before {
           left: 9%;
-          background: conic-gradient(from 151deg at 50% 0%, transparent, #e8a45c70 23deg, #f2bc7860 33deg, transparent 58deg);
+          background: conic-gradient(from 146deg at 50% 0%, transparent, #e8a45c70 27deg, #f2bc7860 39deg, transparent 68deg);
           transform: rotate(12deg);
         }
         .ceniv-stage-light::after {
           right: 0;
-          background: conic-gradient(from 149deg at 50% 0%, transparent, #29c8be60 24deg, #24aaa650 35deg, transparent 62deg);
+          background: conic-gradient(from 144deg at 50% 0%, transparent, #29c8be60 28deg, #24aaa650 41deg, transparent 72deg);
           transform: rotate(-17deg);
         }
         @media (prefers-reduced-motion: no-preference) {
@@ -144,12 +144,12 @@ export default function Section12() {
         }
         .ceniv-stage-light-extra::before {
           left: -12%;
-          background: conic-gradient(from 150deg at 50% 0%, transparent, #9d83e44a 24deg, #ae91f24a 35deg, transparent 61deg);
+          background: conic-gradient(from 145deg at 50% 0%, transparent, #9d83e44a 28deg, #ae91f24a 41deg, transparent 71deg);
           transform: rotate(-12deg);
         }
         .ceniv-stage-light-extra::after {
           right: -14%;
-          background: conic-gradient(from 150deg at 50% 0%, transparent, #ed81764a 23deg, #f59a8340 36deg, transparent 62deg);
+          background: conic-gradient(from 145deg at 50% 0%, transparent, #ed81764a 27deg, #f59a8340 42deg, transparent 72deg);
           transform: rotate(16deg);
         }
         @media (prefers-reduced-motion: no-preference) {
