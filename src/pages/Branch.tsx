@@ -149,11 +149,19 @@ const branches = [
 
 // Styles supprimés - remplacés par Tailwind CSS
 
+const activityThemes = [
+  { name: "Ceniv Blog", background: "#13142e", accent: "#7c4fe0", frame: "#201b42" },
+  { name: "Ceniv News", background: "#271e11", accent: "#c48a27", frame: "#352616" },
+  { name: "Ceniv Édition", background: "#142821", accent: "#609176", frame: "#1b352a" },
+  { name: "CENIV TV", background: "#2a161e", accent: "#d34768", frame: "#351824" },
+  { name: "Ceniv Albeta Design", background: "#102433", accent: "#379ccc", frame: "#163245" },
+  { name: "Ceniv Pulse", background: "#1a1936", accent: "#6366e9", frame: "#24224a" },
+];
+
 export default function Branch() {
   const { locale } = useSiteLanguage();
   const english = locale === "en";
   const reduceMotion = useReducedMotion();
-  const blog = activities.find((activity) => activity.name === "Ceniv Blog");
   const [hoveredCard, setHoveredCard] = React.useState<number | null>(null);
   const [selectedBranch, setSelectedBranch] = React.useState<number | null>(null);
 
@@ -179,52 +187,56 @@ export default function Branch() {
             </p>
           </div>
 
-          {blog && (
-            <motion.article
-              aria-labelledby="ceniv-blog-title"
-              initial={reduceMotion ? false : { y: 20 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-              className="relative isolate mx-auto mb-6 grid max-w-7xl overflow-hidden rounded-[2rem] border border-violet-200/20 bg-[#13142e] shadow-2xl shadow-black/30 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
-            >
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_0%,rgba(124,79,224,0.45),transparent_65%)]" />
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(216,199,255,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(216,199,255,0.07)_1px,transparent_1px)] bg-[size:48px_48px]" />
-              <div className="flex min-w-0 flex-col items-start justify-center px-5 py-7 sm:p-10 lg:p-14">
-                <h2 id="ceniv-blog-title" className="text-2xl font-bold text-white md:text-4xl">{blog.name}</h2>
-                <p className="mt-3 text-base leading-relaxed text-violet-100 sm:text-lg">
-                  {english
-                    ? "Resources for the African diaspora on studying, working and starting a business."
-                    : "Des ressources pour la diaspora africaine sur les études, l’emploi et la création d’activité."}
-                </p>
-                <span className="mt-5 inline-flex rounded-full border border-violet-200/25 bg-violet-200/10 px-3 py-1.5 text-sm text-violet-50">
-                  {english ? "In development" : "En préparation"}
-                </span>
-              </div>
-              <figure className="relative mx-4 mb-4 min-w-0 overflow-hidden rounded-2xl border border-violet-200/25 bg-[#201b42] sm:mx-6 sm:mb-6 md:ml-0 md:mt-6">
-                <img
-                  src={blog.image}
-                  alt=""
-                  className="aspect-[4/3] w-full object-cover object-top md:aspect-[16/10]"
-                />
-                <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#201b42] to-transparent" />
-              </figure>
-            </motion.article>
-          )}
+          <div className="mx-auto mb-10 grid max-w-7xl gap-6 lg:mb-16">
+            {activityThemes.map(({ name, background, accent, frame }) => {
+              const activity = activities.find((entry) => entry.name === name);
+              if (!activity) return null;
 
-          <ul className="mx-auto mb-10 lg:mb-16 grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {activities.filter((activity) => activity !== blog).map(activity => (
-              <li className="rounded-3xl border border-white/10 bg-white/5 p-4 sm:p-6" key={activity.name}>
-                <h2 className="text-xl font-bold text-[#D4A373]">{activity.name}</h2>
-                <p className="my-3 text-gray-300">{english ? activity.en : activity.fr}</p>
-                {activity.url ? (
-                  <a className="inline-block py-2 text-[#D4A373] underline" href={activity.url}>{english ? "Explore" : "Découvrir"} {activity.name}</a>
-                ) : (
-                  <span className="text-gray-300">{english ? "In development" : "En préparation"}</span>
-                )}
-              </li>
-            ))}
-          </ul>
+              const titleId = `activity-${name.toLowerCase().replaceAll(" ", "-")}`;
+              return (
+                <motion.article
+                  key={name}
+                  aria-labelledby={titleId}
+                  initial={reduceMotion ? false : { y: 20 }}
+                  whileInView={{ y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.4, ease: "easeOut" }}
+                  className="relative isolate grid overflow-hidden rounded-[2rem] border border-white/20 shadow-2xl shadow-black/30 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+                  style={{ backgroundColor: background }}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -z-10"
+                    style={{ backgroundImage: `radial-gradient(ellipse at 80% 0%, ${accent}73, transparent 65%)` }}
+                  />
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(216,199,255,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(216,199,255,0.07)_1px,transparent_1px)] bg-[size:48px_48px]" />
+                  <div className="flex min-w-0 flex-col items-start justify-center px-5 py-7 sm:p-10 lg:p-14">
+                    <h2 id={titleId} className="text-2xl font-bold text-white md:text-4xl">{activity.name}</h2>
+                    <p className="mt-3 text-base leading-relaxed text-white/90 sm:text-lg">
+                      {activity.name === "Ceniv Blog"
+                        ? english
+                          ? "Resources for the African diaspora on studying, working and starting a business."
+                          : "Des ressources pour la diaspora africaine sur les études, l’emploi et la création d’activité."
+                        : english ? activity.en : activity.fr}
+                    </p>
+                    {activity.url ? (
+                      <a className="mt-5 inline-flex min-h-11 items-center rounded-full border border-white/40 bg-white/10 px-4 py-2 text-sm text-white hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href={activity.url}>
+                        {english ? "Explore" : "Découvrir"} {activity.name}
+                      </a>
+                    ) : (
+                      <span className="mt-5 inline-flex rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-sm text-white">
+                        {english ? "In development" : "En préparation"}
+                      </span>
+                    )}
+                  </div>
+                  <figure className="relative mx-4 mb-4 min-w-0 overflow-hidden rounded-2xl border border-white/25 sm:mx-6 sm:mb-6 md:ml-0 md:mt-6" style={{ backgroundColor: frame }}>
+                    <img src={activity.image} alt="" className="aspect-[4/3] w-full object-cover object-top md:aspect-[16/10]" loading={name === "Ceniv Blog" ? "eager" : "lazy"} />
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3" style={{ backgroundImage: `linear-gradient(to top, ${frame}, transparent)` }} />
+                  </figure>
+                </motion.article>
+              );
+            })}
+          </div>
 
           {/* Grid des branches */}
           <div lang="fr" className="grid md:grid-cols-2 gap-8 max-w-7xl mx-auto">
