@@ -1,61 +1,110 @@
-// src/components/Footer.tsx
-
-import { useState, useEffect } from "react";
-import { FaChevronUp } from "react-icons/fa";
-
+import { useEffect, useId, useRef, useState } from "react";
 import { useSiteLanguage } from "../hooks/useSiteLanguage";
 
+const chameleon = "/assets/ico/ceniv-pulse-chameleon.webp";
+const linkStyle = "inline-block py-1 text-white/90 hover:text-[#f3c495] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4";
+
 export default function Footer() {
-  const { locale, localizedPath } = useSiteLanguage();
+  const { locale, localizedPath, languageUrl, changeLanguage } = useSiteLanguage();
   const english = locale === "en";
-  const [show, setShow] = useState(false);
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const close = useRef<HTMLButtonElement>(null);
 
-  // Affiche le bouton si on scrolle
   useEffect(() => {
-    const handleScroll = () => {
-      setShow(window.scrollY > 200);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    if (open) close.current?.focus();
+  }, [open]);
 
-  // Scroll vers le haut
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const closePanel = () => {
+    setOpen(false);
+    trigger.current?.focus();
   };
 
+  const groups = [
+    {
+      title: "Navigation",
+      links: [
+        [english ? "About" : "À propos", localizedPath("/about")],
+        [english ? "Activities" : "Activités", localizedPath("/branch")],
+        [english ? "Press" : "Presse", localizedPath("/press")],
+        ["Contact", localizedPath("/contact")],
+      ],
+    },
+    {
+      title: english ? "Social media" : "Réseaux",
+      links: [
+        ["YouTube", "https://www.youtube.com/@CENIV-Diaspora"],
+        ["LinkedIn", "https://www.linkedin.com/company/ceniv-design-digital-communication"],
+        ["Instagram", "https://www.instagram.com/ceniv_official/"],
+        ["X · Ceniv News", "https://x.com/SethLolar"],
+      ],
+    },
+    {
+      title: english ? "Legal" : "Informations légales",
+      links: [
+        [english ? "Legal notice" : "Mentions légales", localizedPath("/mentions-legales")],
+        [english ? "Editorial policy" : "Politique éditoriale", localizedPath("/politique-editoriale")],
+      ],
+    },
+  ];
+
+  const subject = english ? "Call request for CENIV" : "Demande d’appel avec CENIV";
+  const emailBody = english
+    ? "Hello CENIV,\n\nI'd like to arrange a call. Here is what I'd like to discuss and when I'm available:\n\n"
+    : "Bonjour CENIV,\n\nJe souhaite convenir d’un appel. Voici le sujet de mon projet et mes disponibilités :\n\n";
+  const callLink = `mailto:cenivxpert.mk96@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+
   return (
-    <footer className="relative w-full pb-2 pt-4 border-t border-white/10 bg-black/10">
-      <div
-        className="relative flex flex-col md:flex-row items-center md:items-center justify-between px-6 text-white text-xs md:text-sm"
-        style={{ minHeight: "40px" }}
-      >
-        {/* Copyright à gauche */}
-        <div className="w-full md:w-auto text-center md:text-left mb-3 md:mb-0">
-          © {new Date().getFullYear()} CENIV — {english ? "All rights reserved" : "Tous droits réservés"}
+    <footer className="relative isolate border-t border-white/15 bg-[#001822] text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,#0b6263_0%,transparent_62%),radial-gradient(ellipse_at_bottom_right,#9b603c_0%,transparent_55%)]" />
+      <div className="mx-auto max-w-7xl px-5 pt-9 sm:px-8 sm:pt-12">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-3">
+          {groups.map(({ title, links }) => (
+            <nav key={title} aria-label={title}>
+              <h2 className="mb-2 text-sm font-semibold text-[#f3c495]">{title}</h2>
+              <ul className="space-y-1">
+                {links.map(([label, href]) => <li key={href}><a className={linkStyle} href={href}>{label}</a></li>)}
+              </ul>
+            </nav>
+          ))}
         </div>
-        {/* Liens à droite */}
-        <nav aria-label={english ? "Footer navigation" : "Navigation de pied de page"} className="flex flex-wrap justify-center md:justify-end items-center gap-x-4 gap-y-2 pb-2 text-white/70">
-          <a href={localizedPath('/')} className="hover:text-[#D4A373] transition">
-            {english ? "Home" : "Accueil"}
+        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/20 pt-3 text-sm">
+          <span>© {new Date().getFullYear()} CENIV</span>
+          <span>{english ? "Marrakech, Morocco" : "Marrakech, Maroc"}</span>
+          <div className="flex items-center gap-2" aria-label={english ? "Language" : "Langue"}>
+            {(["fr", "en"] as const).map((lang) => (
+              <a key={lang} href={languageUrl(lang)} lang={lang} aria-current={locale === lang ? "true" : undefined} onClick={() => changeLanguage(lang)} className={`rounded-full px-3 py-1 focus-visible:outline ${locale === lang ? "bg-white text-[#001822]" : "hover:bg-white/15"}`}>{lang.toUpperCase()}</a>
+            ))}
+          </div>
+          <button type="button" className={`${linkStyle} md:ml-auto`} onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>
+            {english ? "Back to top ↑" : "Retour en haut ↑"}
+          </button>
+        </div>
+        <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden pb-7 pt-4 font-serif text-[clamp(3rem,14vw,11rem)] font-bold leading-none tracking-[0.05em] text-white/25">
+          CENIV
+        </div>
+      </div>
+
+      <div
+        className="fixed z-40 flex flex-col items-end gap-3"
+        style={{ right: "max(1rem, env(safe-area-inset-right))", bottom: "max(1rem, env(safe-area-inset-bottom))" }}
+        onKeyDown={(event) => {
+          if (open && event.key === "Escape") closePanel();
+        }}
+      >
+        <div id={panelId} hidden={!open} className="max-h-[calc(100dvh-6rem)] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-[#d4a373]/45 bg-[#092c37] p-5 shadow-2xl">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h2 className="font-serif text-xl font-bold">{english ? "CENIV Agent" : "Agent CENIV"}</h2>
+            <button type="button" ref={close} onClick={closePanel} aria-label={english ? "Close" : "Fermer"} className="grid h-11 w-11 place-items-center rounded-full text-2xl hover:bg-white/10 focus-visible:outline">×</button>
+          </div>
+          <p className="text-sm leading-relaxed text-white/90">{english ? "Tell us about your project and share your availability by email." : "Parlez-nous de votre projet et indiquez vos disponibilités par e-mail."}</p>
+          <a href={callLink} className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#f3c495] px-4 py-2 text-center font-semibold text-[#001822] hover:bg-[#ffdab5] focus-visible:outline focus-visible:outline-offset-4">
+            {english ? "Request a call" : "Demander un appel"}
           </a>
-          <span aria-hidden="true">/</span>
-          <a href={localizedPath('/contact')} className="hover:text-[#D4A373] transition">
-            Contact
-          </a>
-          <span aria-hidden="true">/</span>
-          <a href={localizedPath('/mentions-legales')} className="hover:text-[#D4A373] transition">
-            {english ? "Legal notice" : "Mentions Légales"}
-          </a>
-        </nav>
-        {/* Bouton scroll-to-top à droite */}
-        <button
-          onClick={scrollToTop}
-          title={english ? "Back to top" : "Remonter en haut"}
-          className="absolute right-4 md:right-8 bottom-8 flex items-center justify-center p-2 rounded bg-[#23272e] text-white hover:bg-[#D4A373] hover:text-[#001822] transition z-10 shadow-lg"
-          style={{ display: show ? "flex" : "none" }}
-        >
-          <FaChevronUp size={18} />
+        </div>
+        <button type="button" ref={trigger} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={panelId} aria-label={english ? "CENIV Agent — call request" : "Agent CENIV — demande d’appel"} className="grid h-14 w-14 place-items-center rounded-full border border-[#d4a373] bg-[#123946] shadow-lg hover:bg-[#21505c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-16 sm:w-16">
+          <img src={chameleon} alt="" width={50} height={50} className="h-12 w-12 object-contain" />
         </button>
       </div>
     </footer>
