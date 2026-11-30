@@ -23,9 +23,6 @@ const jsonLd = {
 export default function About() {
   const { locale } = useSiteLanguage();
   const english = locale === "en";
-  return () => clearInterval(interval);
-  }, []); // Le tableau vide signifie que cet effet ne s'exécute qu'une fois au montage
-
   return (
     <>
       <Helmet>
