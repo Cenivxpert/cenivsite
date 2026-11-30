@@ -48,7 +48,14 @@ export default function Section15() {
   const translate = (value: string) => english ? translations[value] ?? value : value;
 
   return (
-    <section className="relative w-full py-8 md:py-16 flex items-center justify-center overflow-hidden">
+    <section className="relative isolate flex w-full items-center justify-center overflow-hidden bg-[#001822] py-8 md:py-16">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          backgroundImage: "radial-gradient(ellipse at 30% 0%, rgba(242, 172, 92, .24), transparent 62%), radial-gradient(ellipse at 90% 55%, rgba(27, 157, 150, .17), transparent 60%)",
+        }}
+      />
       <div className="relative z-20 w-full container mx-auto px-4">
         <div className="row items-wrapper flex flex-col lg:flex-row gap-4 lg:gap-6 mx-[-32px] justify-center">
           {/* Titre à gauche */}
