@@ -1,5 +1,6 @@
 import './index.css'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { useLayoutEffect, useRef } from 'react'
+import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import { Helmet, HelmetProvider } from 'react-helmet-async'
 import { useSiteLanguage } from './hooks/useSiteLanguage'
 import Home from './pages/Home'
@@ -38,7 +39,40 @@ import SocialLinksLarge from './components/SocialLinksLarge'
 
 const indexedPaths = new Set(["/","/about","/branch","/press","/contact","/photos-gallery","/mentions-legales","/politique-editoriale"])
 
+function usePageScroll() {
+  const { key, pathname, hash } = useLocation()
+  const navigation = useNavigationType()
+  const positions = useRef(new Map<string, number>())
+  const previous = useRef<{ pathname: string; hash: string } | null>(null)
+
+  useLayoutEffect(() => {
+    const browserRestoration = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+    return () => { window.history.scrollRestoration = browserRestoration }
+  }, [])
+
+  useLayoutEffect(() => {
+    const last = previous.current
+    previous.current = { pathname, hash }
+    const saved = positions.current.get(key)
+
+    if (navigation === 'POP' && saved !== undefined) {
+      window.scrollTo({ top: saved, behavior: 'instant' })
+    } else if (!last || last.pathname !== pathname || last.hash !== hash) {
+      const target = hash && document.getElementById(hash.slice(1))
+      if (target) target.scrollIntoView({ behavior: 'instant' })
+      else if (last) window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+
+    const remember = () => positions.current.set(key, window.scrollY)
+    remember()
+    window.addEventListener('scroll', remember, { passive: true })
+    return () => window.removeEventListener('scroll', remember)
+  }, [key, pathname, hash, navigation])
+}
+
 export default function App() {
+  usePageScroll()
   const { pathname } = useLocation()
   const { locale } = useSiteLanguage()
   const path = pathname.replace(/\/$/, '') || '/'
