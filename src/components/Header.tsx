@@ -52,7 +52,7 @@ export default function Header() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
   const slides: CarouselSlide[] = [
-    { ...staticSlides[0], text: english ? "News, personal stories and entertainment." : staticSlides[0].text },
+    { ...staticSlides[0], text: english ? "News, stories and entertainment." : staticSlides[0].text },
     { ...staticSlides[1], title: "Ceniv Albeta Design", text: english ? "Design for your projects." : staticSlides[1].text, link: localizedPath("/branch") },
     {
       img: "/press/photos-video-hd/Ceniv-&-Centrafric-Community.jpg",

@@ -87,9 +87,8 @@ export default function App() {
           <Route path="section17" element={<Section17 />} />
           <Route path="section18" element={<Section18 />} />
 
-          {/* 404 dans le scope du layout */}
-          <Route path="*" element={<NotFound />} />
         </Route>
+        <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
     </HelmetProvider>

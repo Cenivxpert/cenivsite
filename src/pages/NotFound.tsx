@@ -7,10 +7,10 @@ export default function NotFound() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === 'en';
   return (
-    <div lang={locale} className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-gray-100">
+    <div lang={locale} className="flex flex-col items-center justify-center min-h-screen px-4 py-8 bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-gray-100">
       {/* Animation du "bonhomme" */}
       <motion.div
-        className="relative w-48 h-48 mb-8"
+        className="relative w-48 h-48 mb-4"
         initial={{ y: -50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: "spring", stiffness: 80, delay: 0.3 }}

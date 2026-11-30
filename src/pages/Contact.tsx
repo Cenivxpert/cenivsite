@@ -27,7 +27,7 @@ interface ValidationErrors {
 
 const englishCopy: Record<string, string> = {
   "Contactez-Nous": "Contact us",
-  "Envoyez-nous un message": "Send us a message",
+  "Écrivez-nous": "Send a message",
   "Nom complet *": "Full name *",
   "Email *": "Email *",
   "Sujet *": "Subject *",
@@ -58,7 +58,7 @@ const englishCopy: Record<string, string> = {
   "Samedi": "Saturday",
   "Dimanche": "Sunday",
   "Fermé": "Closed",
-  "💡 Réponse garantie sous 24h les jours ouvrables": "💡 We reply within 24 hours on business days",
+  "💡 Réponse sous 24 h en semaine": "💡 Reply within 24 hours on weekdays",
   "9h00 - 18h00": "09:00–18:00",
   "10h00 - 16h00": "10:00–16:00",
   "Le nom est requis": "Enter your name.",
@@ -260,7 +260,7 @@ export default function Contact() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <h2 className="text-3xl font-bold text-[#D4A373] mb-8">{translate("Envoyez-nous un message")}</h2>
+              <h2 className="text-3xl font-bold text-[#D4A373] mb-8">{translate("Écrivez-nous")}</h2>
               
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
@@ -503,7 +503,7 @@ export default function Contact() {
                   </div>
                   <div className="mt-4 p-3 bg-[#D4A373]/10 rounded-xl">
                     <p className="text-sm text-[#D4A373]">
-                      {translate("💡 Réponse garantie sous 24h les jours ouvrables")}
+                      {translate("💡 Réponse sous 24 h en semaine")}
                     </p>
                   </div>
                 </div>

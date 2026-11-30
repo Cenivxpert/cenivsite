@@ -1,6 +1,6 @@
 export const activities = [
-  { name: "CENIV TV", image: "/assets/activities/tv.webp", fr: "L’actualité, la motivation et le divertissement en vidéo.", en: "Current affairs, motivation and entertainment in video.", url: "https://www.youtube.com/@CENIV-Diaspora" },
-  { name: "Ceniv Albeta Design", image: "/assets/activities/albeta.webp", fr: "Identité visuelle, affiches et supports pour les réseaux sociaux.", en: "Visual identities, posters and social media design.", url: "https://www.facebook.com/CenivAlbetaDesign/" },
+  { name: "CENIV TV", image: "/assets/activities/tv.webp", fr: "L’actualité, la motivation et le divertissement en vidéo.", en: "Videos on news, motivation and entertainment.", url: "https://www.youtube.com/@CENIV-Diaspora" },
+  { name: "Ceniv Albeta Design", image: "/assets/activities/albeta.webp", fr: "Identité visuelle, affiches et supports pour les réseaux sociaux.", en: "Brand identities, posters and social graphics.", url: "https://www.facebook.com/CenivAlbetaDesign/" },
   { name: "Ceniv News", image: "/assets/activities/news.webp", fr: "L’actualité des diasporas africaines et de leurs pays d’origine.", en: "News from African diaspora communities and their countries of origin.", url: "https://www.facebook.com/cenivnews" },
   { name: "Ceniv Blog", image: "/assets/image/ceniv-actu-blog.png", fr: "Études, emploi et entrepreneuriat.", en: "Education, employment and entrepreneurship." },
   { name: "Ceniv Pulse", image: "/assets/activities/pulse.webp", fr: "Un assistant pour auditer et gérer sa présence sur les réseaux sociaux.", en: "An assistant for auditing and managing your social media presence.", url: "https://ceniv-pulse.cenivxpert.com/" },

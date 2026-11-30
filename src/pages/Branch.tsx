@@ -42,7 +42,7 @@ const branches = [
       },
     ],
     live: true,
-    audience: "Diaspora, étudiants, stagiaires et professionnels",
+    audience: "Diaspora, étudiants et professionnels",
     features: [
       "YouTube Short, vidéo format YouTube",
     ],
@@ -178,7 +178,7 @@ export default function Branch() {
 
           <ul className="mx-auto mb-10 lg:mb-16 grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {activities.map(activity => (
-              <li className="rounded-3xl border border-white/10 bg-white/5 p-6" key={activity.name}>
+              <li className="rounded-3xl border border-white/10 bg-white/5 p-4 sm:p-6" key={activity.name}>
                 <h2 className="text-xl font-bold text-[#D4A373]">{activity.name}</h2>
                 <p className="my-3 text-gray-300">{english ? activity.en : activity.fr}</p>
                 {activity.url ? (

@@ -15,7 +15,7 @@ const pressResources = [
     items: [
       {
         title: "Dossier de presse CENIV",
-        description: "Présentation actuelle de CENIV et de ses six activités",
+        description: "CENIV et ses six activités",
         url: "/press/ceniv-press-fr.pdf",
         type: "PDF",
         action: "download",
@@ -99,7 +99,7 @@ const pressResources = [
     items: [
       {
         title: "Photos & Vidéos HD",
-        description: "Collection complète : équipe, behind-the-scenes, événements",
+        description: "Équipe, coulisses et événements",
         url: "/photos-gallery",
         type: "Gallery",
         action: "navigate",
@@ -131,27 +131,27 @@ const contactInfo = {
 
 const englishCopy: Record<string, string> = {
   "Dossier de presse CENIV": "CENIV press kit",
-  "Présentation actuelle de CENIV et de ses six activités": "An overview of CENIV and its six activities",
+  "CENIV et ses six activités": "CENIV and its six activities",
   "Documents officiels": "Official documents",
   "Assets visuels": "Visual assets",
   "Galerie média": "Media gallery",
   "Communiqué de lancement (archive)": "Launch press release (archive)",
-  "Document historique relatif au lancement de CENIV": "Historical document from the launch of CENIV",
+  "Document historique relatif au lancement de CENIV": "Archive from CENIV’s launch",
   "Texte standard (Boilerplate)": "Company boilerplate",
-  "Description standard de CENIV pour vos articles": "Standard CENIV description for articles",
+  "Description standard de CENIV pour vos articles": "CENIV boilerplate",
   "Biographies du lancement (archives)": "Launch biographies (archive)",
-  "Profils historiques du dossier de lancement": "Profiles from the original press kit",
+  "Profils historiques du dossier de lancement": "Original team profiles",
   "Logo CENIV (Noir)": "CENIV logo (black)",
-  "Version haute résolution pour fond clair": "High-resolution version for light backgrounds",
+  "Version haute résolution pour fond clair": "HD logo for light backgrounds",
   "Logo CENIV (Blanc)": "CENIV logo (white)",
-  "Version haute résolution pour fond sombre": "High-resolution version for dark backgrounds",
+  "Version haute résolution pour fond sombre": "HD logo for dark backgrounds",
   "Logo vectoriel (Blanc)": "Vector logo (white)",
   "Logo vectoriel (Noir)": "Vector logo (black)",
   "Format vectoriel pour impression": "Vector file for print",
   "Image de promotion": "Promotional image",
-  "Visuel officiel pour communication": "Official image for communications",
+  "Visuel officiel pour communication": "Official media image",
   "Photos & Vidéos HD": "HD photos and videos",
-  "Collection complète : équipe, behind-the-scenes, événements": "Team, behind-the-scenes and event media",
+  "Équipe, coulisses et événements": "Team, backstage and event media",
   "Espace Presse": "Press room",
   "Dossier de Presse": "Press kit",
   "Ressources disponibles": "Available resources",
@@ -163,7 +163,7 @@ const englishCopy: Record<string, string> = {
 };
 
 export default function PressKit() {
-  const { locale } = useSiteLanguage();
+  const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
   const translate = (value: string) => english ? englishCopy[value] ?? value : value;
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
@@ -190,7 +190,7 @@ export default function PressKit() {
               {translate("Dossier de Presse")}
             </h1>
             <p className="text-base sm:text-lg lg:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
-              {english ? "Find press materials for CENIV, a media and creative platform for the African diaspora." : "Retrouvez les ressources presse de CENIV, une plateforme média et créative pour la diaspora africaine."} 
+              {english ? "Press resources for CENIV, a creative media platform for the African diaspora." : "Les ressources presse de CENIV, plateforme créative et média pour la diaspora africaine."}
             </p>
             <p className="mt-2 text-sm sm:text-base lg:text-xl text-[#D4A373]">
               {english ? "Founded on 10 March 2025 in Marrakech" : "Fondé le 10 mars 2025 à Marrakech"}
@@ -236,7 +236,7 @@ export default function PressKit() {
                         style={{ animationDelay: `${categoryIdx * 0.2 + itemIdx * 0.1}s` }}
                       >
                         <a
-                          href={english ? englishResourcePaths[item.url] ?? item.url : item.url}
+                          href={item.action === "navigate" ? localizedPath(item.url) : english ? englishResourcePaths[item.url] ?? item.url : item.url}
                           {...(item.action === 'download' ? { download: true } : {})}
                           target={item.action === 'navigate' ? '_self' : '_blank'}
                           rel="noopener noreferrer"
@@ -291,7 +291,7 @@ export default function PressKit() {
                   <span className="text-[#D4A373] font-semibold text-xl">{translate("Contact Presse")}</span>
                 </div>
                 <p className="text-gray-300">
-                  {english ? "Press information and interview requests." : "Informations presse et demandes d’interview."}
+                  {english ? "Media and interview enquiries." : "Presse et demandes d’interview."}
                 </p>
               </div>
 

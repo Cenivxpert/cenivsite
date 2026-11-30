@@ -1,3 +1,4 @@
+import { useSiteLanguage } from '../hooks/useSiteLanguage';
 // src/pages/PhotosGallery.tsx
 
 import { useState } from 'react';
@@ -14,6 +15,8 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
 export default function PhotosGallery() {
+  const { locale } = useSiteLanguage();
+  const english = locale === 'en';
   // Liste des fichiers (basée sur votre dir photos-video-hd)
   const media = [
     { name: 'Ceniv-&-Centrafric-Community.jpg', type: 'image', src: '/press/photos-video-hd/Ceniv-&-Centrafric-Community.jpg' },
@@ -91,8 +94,8 @@ export default function PhotosGallery() {
   return (
     <>
       <Helmet>
-        <title>Photos et Vidéos HD - CENIV</title>
-        <meta name="description" content="Téléchargez des photos et vidéos HD de l'équipe CENIV, des coulisses, et plus encore." />
+        <title>{english ? "HD photos and videos - CENIV" : "Photos et Vidéos HD - CENIV"}</title>
+        <meta name="description" content={english ? "Download HD photos and videos of the CENIV team and its work." : "Téléchargez des photos et vidéos HD de l'équipe CENIV, des coulisses, et plus encore."} />
         <meta name="keywords" content="CENIV, photos HD, vidéos HD, équipe, coulisses, média, design, communication" />
       </Helmet>
       <Navbar />
@@ -104,22 +107,21 @@ export default function PhotosGallery() {
           <div className="text-center mb-10 lg:mb-16 animate-fade-in-up">
             <div className="inline-flex items-center gap-3 mb-6 px-6 py-3 bg-white/5 backdrop-blur-lg rounded-full border border-white/10">
               <span className="text-2xl">📸</span>
-              <span className="text-[#D4A373] font-semibold">Galerie Média</span>
+              <span className="text-[#D4A373] font-semibold">{english ? "Media gallery" : "Galerie Média"}</span>
             </div>
             <h1 className="text-5xl md:text-7xl font-bold py-2 lg:py-4 mb-4 lg:mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
-              Photos & Vidéos HD
+              {english ? "HD photos and videos" : "Photos & Vidéos HD"}
             </h1>
             <p className="text-base sm:text-lg lg:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
-              Explorez l'univers <span className="text-[#D4A373] font-semibold">CENIV</span> à travers notre collection exclusive 
-              de photos et vidéos haute définition
+              {english ? "Explore CENIV in HD photos and videos." : "Découvrez CENIV en photos et vidéos HD."}
             </p>
           </div>
 
           {/* Featured Carousel */}
           <div className="mb-10 lg:mb-16 max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-8 text-[#D4A373]">À la Une</h2>
+            <h2 className="text-3xl font-bold text-center mb-8 text-[#D4A373]">{english ? "Featured" : "À la Une"}</h2>
             <div className="relative bg-white/5 backdrop-blur-lg rounded-3xl p-4 border border-white/10">
-              <div role="region" aria-label="Galerie d'images à la une">
+              <div role="region" aria-label={english ? "Featured images" : "Galerie d'images à la une"}>
                 <Carousel
                   showThumbs={false}
                   infiniteLoop
@@ -150,7 +152,7 @@ export default function PhotosGallery() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       <div className="absolute bottom-0 left-0 right-0 p-6 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
                         <h3 className="text-xl font-bold mb-2">{item.name.replace(/\.(jpg|jpeg|png)$/i, '')}</h3>
-                        <p className="text-gray-300">Cliquez pour agrandir</p>
+                        <p className="text-gray-300">{english ? "Tap to enlarge" : "Cliquez pour agrandir"}</p>
                       </div>
                     </div>
                   </motion.div>
@@ -162,7 +164,7 @@ export default function PhotosGallery() {
 
           {/* Photos Gallery */}
           <div className="mb-10 lg:mb-16">
-            <h2 className="text-3xl font-bold text-center mb-12 text-[#D4A373]">Collection Photos</h2>
+            <h2 className="text-3xl font-bold text-center mb-12 text-[#D4A373]">{english ? "Photo collection" : "Collection Photos"}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {media.filter(item => item.type === 'image' && !imagesOnly.slice(0, 5).includes(item)).map((item, index) => {
                 const imgIndex = imagesOnly.indexOf(item);
@@ -195,7 +197,7 @@ export default function PhotosGallery() {
                       <h3 className="text-white font-semibold truncate group-hover:text-[#D4A373] transition-colors">
                         {item.name.replace(/\.(jpg|jpeg|png)$/i, '')}
                       </h3>
-                      <p className="text-gray-400 text-sm mt-1">Photo HD</p>
+                      <p className="text-gray-400 text-sm mt-1">{english ? "HD photo" : "Photo HD"}</p>
                     </div>
                   </motion.div>
                 );
@@ -205,7 +207,7 @@ export default function PhotosGallery() {
 
           {/* Videos Gallery */}
           <div className="mb-10 lg:mb-16">
-            <h2 className="text-3xl font-bold text-center mb-12 text-[#D4A373]">Collection Vidéos</h2>
+            <h2 className="text-3xl font-bold text-center mb-12 text-[#D4A373]">{english ? "Video collection" : "Collection Vidéos"}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {videosOnly.map((item, index) => {
                 const vidIndex = videosOnly.indexOf(item);
@@ -260,7 +262,7 @@ export default function PhotosGallery() {
                       <h3 className="text-white font-semibold truncate group-hover:text-[#D4A373] transition-colors">
                         {item.name.replace(/\.(mp4|mov|MP4|MOV)$/i, '')}
                       </h3>
-                      <p className="text-gray-400 text-sm mt-1">Vidéo HD</p>
+                      <p className="text-gray-400 text-sm mt-1">{english ? "HD video" : "Vidéo HD"}</p>
                     </div>
                   </motion.div>
                 );

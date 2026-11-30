@@ -27,7 +27,7 @@ const tabs = [
     name: "Christian Serge Azane",
     role: "Product Identity Designer",
     img: "/press/photos-video-hd/about-us/product_designer2.jpg",
-    text: "Chris crée des systèmes visuels audacieux et mémorables — des logos aux modèles sociaux — qui aident les marques personnelles à se démarquer avec style et cohérence sur toutes les plateformes. Création et maintenance sites web. Assure une qualité constante."
+    text: "Christian crée des identités visuelles, des modèles pour les réseaux sociaux et des sites web."
   },
   {
     label: "Brand Strategist",
@@ -107,7 +107,7 @@ export default function About() {
                   </div>
                   <div className="mt-2">
                     <p 
-                      className="font-serif text-white text-2xl md:text-3xl lg:text-4xl leading-relaxed mb-0"
+                      className="font-serif text-white text-base sm:text-lg lg:text-3xl leading-relaxed mb-0"
                     >{english ? profilesEnglish[activeTab].text : tabs[activeTab].text}</p>
                   </div>
                 </div>
@@ -120,7 +120,7 @@ export default function About() {
                       className="rounded-2xl object-cover aspect-square w-[220px] max-w-full lg:w-[300px] shadow"
                     />
                   </div>
-                  <h4 className="font-serif text-white text-3xl md:text-4xl font-bold mb-2 text-left leading-relaxed">
+                  <h4 className="font-serif text-white text-xl sm:text-2xl lg:text-4xl font-bold mb-2 text-left leading-snug">
                     {tabs[activeTab].name}
                   </h4>
                   <p className="item-role text-white text-base sm:text-lg lg:text-xl font-medium text-left leading-relaxed">
