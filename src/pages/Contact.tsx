@@ -251,10 +251,10 @@ export default function Contact() {
             ))}
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-12 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-12 max-w-7xl mx-auto">
             {/* Formulaire de contact */}
             <motion.div
-              className="bg-white/5 backdrop-blur-lg rounded-3xl p-8 border border-white/10"
+              className="bg-white/5 backdrop-blur-lg rounded-3xl p-4 sm:p-8 border border-white/10"
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
@@ -417,20 +417,20 @@ export default function Contact() {
 
             {/* Informations de contact */}
             <motion.div
-              className="space-y-8"
+              className="min-w-0 space-y-8"
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               {/* Coordonnées */}
-              <div className="bg-white/5 backdrop-blur-lg rounded-3xl p-8 border border-white/10">
+              <div className="bg-white/5 backdrop-blur-lg rounded-3xl p-4 sm:p-8 border border-white/10">
                 <h3 className="text-2xl font-bold text-[#D4A373] mb-6">{translate("Nos Coordonnées")}</h3>
                 <div className="space-y-4">
                   <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
                     <div className="text-2xl">✉️</div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-[#D4A373] font-semibold">Email</p>
-                      <a href={`mailto:${contactInfo.email}`} className="text-white hover:text-[#D4A373] transition-colors">
+                      <a href={`mailto:${contactInfo.email}`} className="text-white [overflow-wrap:anywhere] hover:text-[#D4A373] transition-colors">
                         {contactInfo.email}
                       </a>
                     </div>
@@ -438,9 +438,9 @@ export default function Contact() {
 
                   <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
                     <div className="text-2xl">📱</div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-[#D4A373] font-semibold">{translate("Téléphone")}</p>
-                      <a href={`tel:${contactInfo.phone}`} className="text-white hover:text-[#D4A373] transition-colors">
+                      <a href={`tel:${contactInfo.phone}`} className="text-white [overflow-wrap:anywhere] hover:text-[#D4A373] transition-colors">
                         {contactInfo.phone}
                       </a>
                     </div>
@@ -448,7 +448,7 @@ export default function Contact() {
 
                   <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
                     <div className="text-2xl">📍</div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-[#D4A373] font-semibold">{translate("Localisation")}</p>
                       <p className="text-white">{contactInfo.address}</p>
                     </div>
@@ -456,10 +456,10 @@ export default function Contact() {
 
                   <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
                     <div className="text-2xl">🌐</div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-[#D4A373] font-semibold">{translate("Site web")}</p>
                       <a href={contactInfo.website} target="_blank" rel="noopener noreferrer" 
-                         className="text-white hover:text-[#D4A373] transition-colors">
+                         className="text-white [overflow-wrap:anywhere] hover:text-[#D4A373] transition-colors">
                         {contactInfo.website}
                       </a>
                     </div>
@@ -468,7 +468,7 @@ export default function Contact() {
               </div>
 
               {/* Réseaux sociaux */}
-              <div className="bg-white/5 backdrop-blur-lg rounded-3xl p-8 border border-white/10">
+              <div className="bg-white/5 backdrop-blur-lg rounded-3xl p-4 sm:p-8 border border-white/10">
                 <h3 className="text-2xl font-bold text-[#D4A373] mb-6">{translate("Suivez-nous")}</h3>
                 <div className="grid grid-cols-1 gap-3">
                   {contactInfo.socials.map((social) => (
@@ -487,7 +487,7 @@ export default function Contact() {
               </div>
 
               {/* Horaires */}
-              <div className="bg-white/5 backdrop-blur-lg rounded-3xl p-8 border border-white/10">
+              <div className="bg-white/5 backdrop-blur-lg rounded-3xl p-4 sm:p-8 border border-white/10">
                 <h3 className="text-2xl font-bold text-[#D4A373] mb-6">{translate("Disponibilités")}</h3>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">

@@ -42,7 +42,7 @@ export default function Section2() {
       {/* Contenu principal */}
       <div className="relative z-20 w-full flex flex-col items-center justify-center px-4 text-center">
         <motion.h1
-          className="font-serif text-white text-8xl md:text-8xl font-bold mb-2 leading-none"
+          className="font-serif text-white text-[clamp(2.75rem,12vw,5rem)] xl:text-8xl font-bold mb-2 leading-none"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
@@ -51,7 +51,7 @@ export default function Section2() {
         </motion.h1>
 
         <motion.p
-          className="font-serif text-white text-2xl md:text-2xl mb-8 max-w-3xl"
+          className="font-serif text-white text-base sm:text-xl xl:text-2xl mb-8 max-w-3xl"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
@@ -60,7 +60,7 @@ export default function Section2() {
         </motion.p>
 
         <motion.p
-          className="font-serif text-white text-3xl md:text-4xl font-normal leading-relaxed md:leading-loose max-w-3xl mb-0 mx-auto"
+          className="font-serif text-white text-lg sm:text-xl xl:text-4xl font-normal leading-relaxed xl:leading-loose max-w-3xl mb-0 mx-auto"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}

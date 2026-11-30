@@ -202,11 +202,11 @@ export default function PressKit() {
               {translate("Ressources disponibles")}
             </h2>
             
-            <div className="grid lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {pressResources.map((category, categoryIdx) => (
                 <div
                   key={category.category}
-                  className={`group bg-white/5 backdrop-blur-lg rounded-3xl p-8 border border-white/10 
+                  className={`group bg-white/5 backdrop-blur-lg rounded-3xl p-4 sm:p-8 border border-white/10
                     hover:bg-white/10 hover:border-[#D4A373]/50 transition-all duration-500
                     hover:scale-105 hover:shadow-2xl hover:shadow-[#D4A373]/20
                     animate-fade-in-up cursor-pointer`}
@@ -283,7 +283,7 @@ export default function PressKit() {
 
           {/* Contact Section */}
           <div className="max-w-4xl mx-auto">
-            <div className="bg-white/5 backdrop-blur-lg rounded-3xl p-8 border border-white/10 animate-fade-in-up">
+            <div className="bg-white/5 backdrop-blur-lg rounded-3xl p-4 sm:p-8 border border-white/10 animate-fade-in-up">
               <div className="text-center mb-8">
                 <div className="inline-flex items-center gap-3 mb-4 px-6 py-3 bg-[#D4A373]/10 rounded-full">
                   <span className="text-2xl">📞</span>
@@ -342,7 +342,7 @@ export default function PressKit() {
                   <h4 className="text-xl font-bold text-[#D4A373] mb-6 text-center">
                     {translate("Suivez-nous")}
                   </h4>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {contactInfo.socials.map((social, idx) => (
                       <a
                         key={social.name}

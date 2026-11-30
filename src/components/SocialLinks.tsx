@@ -11,14 +11,14 @@ export default function SocialLinks() {
   ];
 
   return (
-    <div className="flex justify-center space-x-6 mt-4">
+    <div className="flex flex-wrap justify-center gap-2 sm:gap-6 mt-4">
       {links.map((link) => (
         <a
           key={link.url}
           href={link.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:opacity-75 transition-opacity"
+          className="flex min-h-11 min-w-11 items-center justify-center hover:opacity-75 transition-opacity lg:min-h-0 lg:min-w-0"
           title={link.name}
         >
           <img 

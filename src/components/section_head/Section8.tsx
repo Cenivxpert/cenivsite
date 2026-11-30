@@ -178,25 +178,26 @@ export default function Section8() {
                   ))}
                 </div>
               </div>
-              {/* Embla arrows */}
-              <button
-                className="embla__button embla__button--prev absolute -left-28 top-1/2 -translate-y-1/2 w-12 h-12 bg-[#1D2200] text-white rounded-full flex justify-center items-center shadow-lg hover:scale-105 transition"
-                onClick={scrollPrev}
-                aria-label={english ? "Previous" : "Précédent"}
-              >
-                <span className="mobi-mbri mobi-mbri-left mbr-iconfont text-2xl">
-                  &#8592;
-                </span>
-              </button>
-              <button
-                className="embla__button embla__button--next absolute -right-28 top-1/2 -translate-y-1/2 w-12 h-12 bg-[#1D2200] text-white rounded-full flex justify-center items-center shadow-lg hover:scale-105 transition"
-                onClick={scrollNext}
-                aria-label={english ? "Next" : "Suivant"}
-              >
-                <span className="mobi-mbri mobi-mbri-right mbr-iconfont text-2xl">
-                  &#8594;
-                </span>
-              </button>
+              <div className="mt-4 flex justify-center gap-4 xl:contents">
+                <button
+                  className="embla__button embla__button--prev xl:absolute xl:-left-28 xl:top-1/2 xl:-translate-y-1/2 w-12 h-12 bg-[#1D2200] text-white rounded-full flex justify-center items-center shadow-lg hover:scale-105 transition"
+                  onClick={scrollPrev}
+                  aria-label={english ? "Previous" : "Précédent"}
+                >
+                  <span className="mobi-mbri mobi-mbri-left mbr-iconfont text-2xl">
+                    &#8592;
+                  </span>
+                </button>
+                <button
+                  className="embla__button embla__button--next xl:absolute xl:-right-28 xl:top-1/2 xl:-translate-y-1/2 w-12 h-12 bg-[#1D2200] text-white rounded-full flex justify-center items-center shadow-lg hover:scale-105 transition"
+                  onClick={scrollNext}
+                  aria-label={english ? "Next" : "Suivant"}
+                >
+                  <span className="mobi-mbri mobi-mbri-right mbr-iconfont text-2xl">
+                    &#8594;
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
           {/* Exemple : Indicateurs de slides */}

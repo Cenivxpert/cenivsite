@@ -85,9 +85,9 @@ export default function About() {
             </p>
             {/* Section Tabs Mobirise style */}
             <section className="w-full bg-[#001822] rounded-xl py-10 px-8 md:px-16 lg:px-24 xl:px-32 shadow-lg mt-8 mx-auto">
-              <div className="flex flex-col md:flex-row gap-16 items-start justify-between">
+              <div className="flex flex-col lg:flex-row gap-8 xl:gap-16 items-start justify-between">
                 {/* Colonne gauche : Tabs + texte */}
-                <div className="w-full md:w-3/5 flex flex-col">
+                <div className="w-full lg:w-3/5 flex flex-col">
                   <div className="flex flex-wrap gap-4 mb-8">
                     {tabs.map((tab, idx) => (
                       <button
@@ -112,12 +112,12 @@ export default function About() {
                   </div>
                 </div>
                 {/* Colonne droite : image + nom + rôle */}
-                <div className="w-full md:w-2/5 flex flex-col items-start justify-center">
+                <div className="w-full lg:w-2/5 flex flex-col items-start justify-center">
                   <div className="image-wrap mb-4">
                     <img
                       src={tabs[activeTab].img}
                       alt={tabs[activeTab].name}
-                      className="rounded-2xl object-cover h-[220px] w-[220px] md:h-[300px] md:w-[300px] shadow"
+                      className="rounded-2xl object-cover aspect-square w-[220px] max-w-full lg:w-[300px] shadow"
                     />
                   </div>
                   <h4 className="font-serif text-white text-3xl md:text-4xl font-bold mb-2 text-left leading-relaxed">

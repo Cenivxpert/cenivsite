@@ -165,7 +165,7 @@ export default function Header() {
         />
         {/* Titre */}
         <motion.h1
-          className="text-white font-serif font-bold text-2xl md:text-5xl mb-20 text-center"
+          className="text-white font-serif font-bold text-[clamp(1.5rem,5vw,2.5rem)] xl:text-5xl mb-10 xl:mb-20 px-4 text-center"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
@@ -181,24 +181,24 @@ export default function Header() {
                 {slides.map((slide, idx) => (
                   <div
                     key={`slide-${slide.title}-${idx}`}
-                    className="min-w-full flex items-center px-5 py-4 bg-[#23270094] rounded-2xl border-2 border-[#586102] hover:border-[#e1760a] transition-colors duration-300 cursor-pointer"
+                    className="min-w-full flex items-center px-3 sm:px-5 py-4 bg-[#23270094] rounded-2xl border-2 border-[#586102] hover:border-[#e1760a] transition-colors duration-300 cursor-pointer"
                     style={{ boxSizing: "border-box" }}
                   >
                     {/* Image à gauche */}
                     <img
                       src={slide.img}
                       alt={slide.title}
-                      className="w-[160px] h-[112px] rounded-2xl object-cover mr-4"
+                      className="w-16 h-16 sm:w-28 sm:h-20 xl:w-[160px] xl:h-[112px] shrink-0 rounded-2xl object-cover mr-3 xl:mr-4"
                     />
                     {/* Texte à droite */}
-                    <div className="flex-1">
+                    <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-1">
                         <h4 className="font-serif text-white text-base font-semibold">{slide.title}</h4>
                       </div>
-                      <p className="font-serif text-white text-base">{slide.text}</p>
+                      <p className="font-serif text-white text-sm sm:text-base">{slide.text}</p>
                     </div>
                     {/* Flèche avec transition douce - toujours présente pour éviter les rerenders */}
-                    <div className={`flex flex-col justify-end items-end h-full ml-6 transition-opacity duration-300 ${idx === currentIndex ? 'opacity-100' : 'opacity-0'}`}>
+                    <div className={`flex flex-col justify-end items-end h-full ml-2 xl:ml-6 transition-opacity duration-300 ${idx === currentIndex ? 'opacity-100' : 'opacity-0'}`}>
                       <button
                         onClick={() => {
                           try {
@@ -214,7 +214,7 @@ export default function Header() {
                         <img
                           src="/assets/ico/fleche-courbe.png"
                           alt="Flèche"
-                          className="w-8 h-8"
+                          className="w-6 h-6 xl:w-8 xl:h-8"
                           draggable={false}
                         />
                       </button>
@@ -228,7 +228,7 @@ export default function Header() {
 
         {/* Texte d'accroche et bouton après le carousel */}
         <motion.p
-          className="font-serif text-white text-2xl md:text-4xl font-medium mb-12 text-center max-w-2xl px-2"
+          className="font-serif text-white text-base sm:text-xl xl:text-4xl font-medium mb-12 text-center max-w-2xl px-4 xl:px-2"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}

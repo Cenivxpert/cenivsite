@@ -134,13 +134,13 @@ export default function Section7() {
     <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
 
       {/* Content */}
-      <div className="relative z-20 w-full container mx-auto px-12 py-20">
+      <div className="relative z-20 w-full container mx-auto px-4 sm:px-8 xl:px-12 py-20">
         <div className="content-wrapper flex flex-col items-center">
           {/* Title & Description */}
           <div className="title-wrapper mb-14 md:mb-12 flex flex-col items-center">
             <div className="desc-wrapper w-full flex justify-center mb-4">
               <motion.p
-                className="font-serif text-white text-xl md:text-2xl text-center w-full md:w-1/2 mb-4"
+                className="font-serif text-white text-xl md:text-2xl text-center w-full max-w-2xl xl:w-1/2 mb-4"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7 }}
@@ -158,7 +158,7 @@ export default function Section7() {
             </motion.h2>
             <div className="text-wrapper w-full flex justify-center">
               <motion.p
-                className="font-serif text-white text-lg md:text-xl text-center w-full md:w-1/2 mb-0"
+                className="font-serif text-white text-lg md:text-xl text-center w-full max-w-2xl xl:w-1/2 mb-0"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}
@@ -206,21 +206,22 @@ export default function Section7() {
                 ))}
               </div>
               
-              {/* Navigation Buttons */}
-              <button
-                className="absolute -left-48 -bottom-32 w-14 h-14 bg-[#1D2200] text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition-all hover:scale-110 hover:bg-[#2a3300] z-10"
-                onClick={scrollPrev}
-                aria-label={english ? "Previous" : "Précédent"}
-              >
-                ‹
-              </button>
-              <button
-                className="absolute -right-48 -bottom-32 w-14 h-14 bg-[#1D2200] text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition-all hover:scale-110 hover:bg-[#2a3300] z-10"
-                onClick={scrollNext}
-                aria-label={english ? "Next" : "Suivant"}
-              >
-                ›
-              </button>
+              <div className="mt-4 flex justify-center gap-4 xl:contents">
+                <button
+                  className="xl:absolute xl:-left-48 xl:-bottom-32 w-14 h-14 bg-[#1D2200] text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition-all hover:scale-110 hover:bg-[#2a3300] z-10"
+                  onClick={scrollPrev}
+                  aria-label={english ? "Previous" : "Précédent"}
+                >
+                  ‹
+                </button>
+                <button
+                  className="xl:absolute xl:-right-48 xl:-bottom-32 w-14 h-14 bg-[#1D2200] text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition-all hover:scale-110 hover:bg-[#2a3300] z-10"
+                  onClick={scrollNext}
+                  aria-label={english ? "Next" : "Suivant"}
+                >
+                  ›
+                </button>
+              </div>
             </div>
             
             {/* Dots indicator */}
