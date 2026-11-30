@@ -40,8 +40,9 @@ import SocialLinksLarge from './components/SocialLinksLarge'
 const indexedPaths = new Set(["/","/about","/branch","/press","/contact","/photos-gallery","/mentions-legales","/politique-editoriale"])
 
 function usePageScroll() {
-  const { key, pathname, hash } = useLocation()
+  const { key, pathname, hash, state } = useLocation()
   const navigation = useNavigationType()
+  const homePosition = useRef<number | undefined>(undefined)
   const positions = useRef(new Map<string, number>())
   const previous = useRef<{ pathname: string; hash: string } | null>(null)
 
@@ -58,17 +59,22 @@ function usePageScroll() {
 
     if (navigation === 'POP' && saved !== undefined) {
       window.scrollTo({ top: saved, behavior: 'instant' })
+    } else if (pathname === '/' && state?.restoreHomeScroll && homePosition.current !== undefined) {
+      window.scrollTo({ top: homePosition.current, behavior: 'instant' })
     } else if (!last || last.pathname !== pathname || last.hash !== hash) {
       const target = hash && document.getElementById(hash.slice(1))
       if (target) target.scrollIntoView({ behavior: 'instant' })
       else if (last) window.scrollTo({ top: 0, behavior: 'instant' })
     }
 
-    const remember = () => positions.current.set(key, window.scrollY)
+    const remember = () => {
+      positions.current.set(key, window.scrollY)
+      if (pathname === '/') homePosition.current = window.scrollY
+    }
     remember()
     window.addEventListener('scroll', remember, { passive: true })
     return () => window.removeEventListener('scroll', remember)
-  }, [key, pathname, hash, navigation])
+  }, [key, pathname, hash, navigation, state])
 }
 
 export default function App() {
