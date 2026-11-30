@@ -67,7 +67,7 @@ export default function Section12() {
                     {officialChannels.map(({ name, url, icon }) => (
                       <li key={url}>
                         <a href={url} aria-label={name === "X" ? "X · CENIV" : undefined} style={{ "--channel-color": channelColors[name] ?? "#fff" } as CSSProperties} tabIndex={duplicate ? -1 : undefined} className="group inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium text-white/75 hover:text-[var(--channel-color)] focus-visible:text-[var(--channel-color)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2">
-                          {icon && <img src={icon} alt="" width={22} height={22} className={`h-[22px] object-contain ${name === "Ceniv Pulse" ? "w-7" : "w-8 grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0"}`} />}
+                          {icon && <img src={icon} alt="" width={22} height={22} className={`h-[22px] object-contain grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0 ${name === "Ceniv Pulse" ? "w-7" : "w-8"}`} />}
                           {name === "X" ? (
                             <span className="grid h-7 w-7 place-items-center rounded-md bg-white/80 group-hover:bg-white group-focus-visible:bg-white">
                               <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="black">
