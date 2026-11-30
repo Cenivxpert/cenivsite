@@ -46,7 +46,7 @@ export default function NotFound() {
       </motion.h1>
 
       <motion.p
-        className="text-xl md:text-2xl text-center mb-8 max-w-lg"
+        className="text-base sm:text-lg lg:text-2xl text-center mb-8 max-w-lg"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3 }}

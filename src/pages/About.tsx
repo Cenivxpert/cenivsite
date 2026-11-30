@@ -78,7 +78,7 @@ export default function About() {
           <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
           <h1 className="text-4xl md:text-5xl font-bold mb-8 text-white text-center">{english ? "Who we are" : "Qui sommes-nous ?"}</h1>
           <div className="w-full space-y-8">
-            <p className="text-lg md:text-xl text-white leading-relaxed text-center">
+            <p className="text-base sm:text-lg lg:text-xl text-white leading-relaxed text-center">
               {english
                 ? "CENIV helps the African diaspora find information and opportunities, wherever they live. We highlight African talent and initiatives through our media, publications, creative services and digital tools."
                 : "CENIV facilite l’accès à l’information et aux opportunités pour la diaspora africaine, où qu’elle vive. Nos médias, publications, services créatifs et outils numériques donnent de la visibilité aux talents et aux initiatives africaines."}
@@ -123,7 +123,7 @@ export default function About() {
                   <h4 className="font-serif text-white text-3xl md:text-4xl font-bold mb-2 text-left leading-relaxed">
                     {tabs[activeTab].name}
                   </h4>
-                  <p className="item-role text-white text-lg md:text-xl font-medium text-left leading-relaxed">
+                  <p className="item-role text-white text-base sm:text-lg lg:text-xl font-medium text-left leading-relaxed">
                     {english ? profilesEnglish[activeTab].role : tabs[activeTab].role}
                   </p>
                 </div>

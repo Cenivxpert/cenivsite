@@ -109,7 +109,7 @@ export default function PhotosGallery() {
             <h1 className="text-5xl md:text-7xl font-bold py-2 lg:py-4 mb-4 lg:mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
               Photos & Vidéos HD
             </h1>
-            <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg lg:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
               Explorez l'univers <span className="text-[#D4A373] font-semibold">CENIV</span> à travers notre collection exclusive 
               de photos et vidéos haute définition
             </p>

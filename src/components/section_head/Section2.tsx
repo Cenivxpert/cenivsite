@@ -42,7 +42,7 @@ export default function Section2() {
       {/* Contenu principal */}
       <div className="relative z-20 w-full flex flex-col items-center justify-center px-4 text-center">
         <motion.h1
-          className="font-serif text-white text-[clamp(2.75rem,12vw,5rem)] xl:text-8xl font-bold mb-2 leading-none"
+          className="font-serif text-white text-[clamp(1.875rem,7vw,4rem)] xl:text-8xl font-bold mb-2 leading-none"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
@@ -56,11 +56,11 @@ export default function Section2() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
         >
-          {english ? "The mission, vision and values behind CENIV." : "Mission, Vision, Valeurs : Le cœur battant de CENIV."}
+          {english ? "Our mission, vision and values." : "Notre mission, notre vision et nos valeurs."}
         </motion.p>
 
         <motion.p
-          className="font-serif text-white text-lg sm:text-xl xl:text-4xl font-normal leading-relaxed xl:leading-loose max-w-3xl mb-0 mx-auto"
+          className="font-serif text-white text-base sm:text-xl xl:text-4xl font-normal leading-relaxed xl:leading-loose max-w-3xl mb-0 mx-auto"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
@@ -68,7 +68,7 @@ export default function Section2() {
           {english ? "We make information and opportunities easier to find for the African diaspora." : "Nous facilitons l’accès à l’information et aux opportunités pour la diaspora africaine."}
         </motion.p>
 
-        <div className="mbr-section-btn text-center mt-12 mb-16">
+        <div className="mbr-section-btn text-center mt-7 mb-8 lg:mt-12 lg:mb-16">
           <a
             className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition"
             href={localizedPath('/about')}

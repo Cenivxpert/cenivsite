@@ -171,7 +171,7 @@ export default function Branch() {
             <h1 className="text-5xl md:text-7xl font-bold py-2 lg:py-4 mb-4 lg:mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
               {english ? "Our Activities" : "Nos activités"}
             </h1>
-            <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg lg:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
               {english ? "Explore the six activities of CENIV." : "Découvrez les six activités de CENIV."}
             </p>
           </div>

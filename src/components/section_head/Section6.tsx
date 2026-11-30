@@ -25,7 +25,7 @@ export default function Section6() {
             </motion.h2>
             <div className="text-wrapper w-full">
               <motion.p
-                className="font-serif text-white text-xl md:text-xl text-center w-full mx-auto"
+                className="font-serif text-white text-base sm:text-lg lg:text-xl text-center w-full mx-auto"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}

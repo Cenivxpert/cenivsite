@@ -38,7 +38,7 @@ export default function Section12() {
             {/* Texte d'intro, sous le titre/tabs */}
             <div className="mt-5 lg:mt-24">
               <motion.p
-                className="item-text font-serif text-white text-lg md:text-xl mb-0 text-center lg:text-left"
+                className="item-text font-serif text-white text-base sm:text-lg lg:text-xl mb-0 text-center lg:text-left"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}

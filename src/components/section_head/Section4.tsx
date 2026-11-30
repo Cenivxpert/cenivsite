@@ -105,7 +105,7 @@ export default function Section4() {
             {english ? "Our media and creative work" : "Nos Piliers Créatifs"}
           </motion.h2>
           <motion.p
-            className="font-serif text-white text-xl md:text-xl text-center w-full md:w-1/2"
+            className="font-serif text-white text-base sm:text-lg lg:text-xl text-center w-full md:w-1/2"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
@@ -131,7 +131,7 @@ export default function Section4() {
                   {card.title}
                 </h4>
               </div>
-              <p className="item-text font-serif text-white text-lg md:text-xl text-center mb-0">
+              <p className="item-text font-serif text-white text-base sm:text-lg lg:text-xl text-center mb-0">
                 {english ? card.enText : card.text}
               </p>
             </motion.div>

@@ -52,8 +52,8 @@ export default function Header() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
   const slides: CarouselSlide[] = [
-    { ...staticSlides[0], text: english ? "Videos about current affairs, personal journeys and entertainment." : staticSlides[0].text },
-    { ...staticSlides[1], title: "Ceniv Albeta Design", text: english ? "Visual design for your projects." : staticSlides[1].text, link: localizedPath("/branch") },
+    { ...staticSlides[0], text: english ? "News, personal stories and entertainment." : staticSlides[0].text },
+    { ...staticSlides[1], title: "Ceniv Albeta Design", text: english ? "Design for your projects." : staticSlides[1].text, link: localizedPath("/branch") },
     {
       img: "/press/photos-video-hd/Ceniv-&-Centrafric-Community.jpg",
       title: "Ceniv News",
@@ -174,7 +174,7 @@ export default function Header() {
         </motion.h1>
 
         {/* Carousel */}
-        <div className="w-full flex flex-col items-center mb-16 px-4">
+        <div className="w-full flex flex-col items-center mb-8 sm:mb-12 xl:mb-16 px-4">
           <div className="relative w-full max-w-xl mx-auto">
             <div ref={emblaRef} className="overflow-hidden rounded-2xl">
               <div className="flex">
@@ -228,14 +228,14 @@ export default function Header() {
 
         {/* Texte d'accroche et bouton après le carousel */}
         <motion.p
-          className="font-serif text-white text-base sm:text-xl xl:text-4xl font-medium mb-12 text-center max-w-2xl px-4 xl:px-2"
+          className="font-serif text-white text-base sm:text-xl xl:text-4xl font-medium mb-7 xl:mb-12 text-center max-w-2xl px-4 xl:px-2"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
         >
           {english
-            ? "CENIV connects the African diaspora with information and opportunities, wherever you live."
-            : "CENIV rapproche la diaspora africaine de l’information et des opportunités, où qu’elle vive."}
+            ? "CENIV shares news and opportunities with the African diaspora worldwide."
+            : "CENIV partage l’actualité et les opportunités avec la diaspora africaine dans le monde."}
         </motion.p>
         <motion.a
           href={localizedPath("/branch")}

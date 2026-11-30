@@ -140,7 +140,7 @@ export default function Section7() {
           <div className="title-wrapper mb-14 md:mb-12 flex flex-col items-center">
             <div className="desc-wrapper w-full flex justify-center mb-4">
               <motion.p
-                className="font-serif text-white text-xl md:text-2xl text-center w-full max-w-2xl xl:w-1/2 mb-4"
+                className="font-serif text-white text-base sm:text-lg lg:text-2xl text-center w-full max-w-2xl xl:w-1/2 mb-4"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7 }}
@@ -158,7 +158,7 @@ export default function Section7() {
             </motion.h2>
             <div className="text-wrapper w-full flex justify-center">
               <motion.p
-                className="font-serif text-white text-lg md:text-xl text-center w-full max-w-2xl xl:w-1/2 mb-0"
+                className="font-serif text-white text-base sm:text-lg lg:text-xl text-center w-full max-w-2xl xl:w-1/2 mb-0"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}

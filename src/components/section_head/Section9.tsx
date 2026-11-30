@@ -48,7 +48,7 @@ export default function Section9() {
             {english ? "News and press" : "Au Cœur de l'Action"}
           </motion.h2>
           <motion.p
-            className="font-serif text-white text-xl md:text-xl text-center w-full md:w-1/2 mbr-text"
+            className="font-serif text-white text-base sm:text-lg lg:text-xl text-center w-full md:w-1/2 mbr-text"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
