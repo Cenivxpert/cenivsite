@@ -64,6 +64,7 @@ export default function NotFound() {
       >
         <Link
           to={localizedPath("/")}
+              state={{ restoreHomeScroll: true }}
           className="px-6 py-3 rounded-full bg-[#1834ebb5] hover:bg-[#ba4b0bce] transition text-white font-semibold shadow-lg"
         >
           {english ? "Back to home" : "Retour à l’accueil"}
