@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 
 const officialChannels = [
-  { name: "X", url: "https://x.com/ceniv", icon: null },
+  { name: "Ceniv News", url: "https://x.com/SethLolar", icon: null },
   { name: "CENIV | Design, Digital & Communication", url: "https://www.linkedin.com/company/ceniv-design-digital-communication", icon: "/assets/ico/icone_réseaux/ico/linkedin_logo.ico" },
   { name: "CENIV TV", url: "https://www.youtube.com/@CENIV-Diaspora", icon: "/assets/ico/icone_réseaux/ico/youtube_logo.ico" },
   { name: "Ceniv News", url: "https://www.facebook.com/cenivnews", icon: "/assets/ico/icone_réseaux/ico/facebook_logo.ico" },
@@ -66,15 +66,16 @@ export default function Section12() {
                   <ul key={String(duplicate)} aria-hidden={duplicate || undefined} className={`w-max shrink-0 items-center gap-4 px-2 py-2 ${duplicate ? "ceniv-platform-copy hidden" : "flex"}`}>
                     {officialChannels.map(({ name, url, icon }) => (
                       <li key={url}>
-                        <a href={url} aria-label={name === "X" ? "X · CENIV" : undefined} style={{ "--channel-color": channelColors[name] ?? "#fff" } as CSSProperties} tabIndex={duplicate ? -1 : undefined} className="group inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium text-white/75 hover:text-[var(--channel-color)] focus-visible:text-[var(--channel-color)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2">
+                        <a href={url} aria-label={url === "https://x.com/SethLolar" ? "Ceniv News · X" : undefined} style={{ "--channel-color": channelColors[name] ?? "#fff" } as CSSProperties} tabIndex={duplicate ? -1 : undefined} className="group inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium text-white/75 hover:text-[var(--channel-color)] focus-visible:text-[var(--channel-color)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2">
                           {icon && <img src={icon} alt="" width={22} height={22} className={`h-[22px] object-contain grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0 ${name === "Ceniv Pulse" ? "w-7" : "w-8"}`} />}
-                          {name === "X" ? (
-                            <span className="grid h-7 w-7 place-items-center rounded-md bg-white/80 group-hover:bg-white group-focus-visible:bg-white">
+                          {url === "https://x.com/SethLolar" && (
+                            <span className="grid h-7 w-7 place-items-center rounded-md bg-white/40 group-hover:bg-white group-focus-visible:bg-white">
                               <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="black">
                                 <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.488 3.24H4.3z" />
                               </svg>
                             </span>
-                          ) : name}
+                          )}
+                          {name}
                         </a>
                       </li>
                     ))}
