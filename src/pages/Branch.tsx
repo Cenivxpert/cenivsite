@@ -17,35 +17,35 @@ const branches = [
         playlists: [
           {
             title: "Motivation (Shorts)",
-            objective: "Inspirer et motiver l’audience avec de courtes vidéos percutantes.",
+            objective: { fr: "Inspirer et motiver l’audience avec de courtes vidéos percutantes.", en: "Short videos to inspire and motivate viewers." },
           },
           {
-            title: "Podcasts (Audio & Vidéos)",
+            title: { fr: "Podcasts (Audio & Vidéos)", en: "Podcasts (Audio & Video)" },
             objective:
-              "Partager des échanges approfondis sur des sujets variés liés à l’entrepreneuriat, la créativité et la société.",
+              { fr: "Partager des échanges approfondis sur des sujets variés liés à l’entrepreneuriat, la créativité et la société.", en: "In-depth conversations about entrepreneurship, creativity and society." },
           },
           {
-            title: "News in 1 Min – Afrique de l’Ouest & Centrale (Shorts)",
+            title: { fr: "News in 1 Min – Afrique de l’Ouest & Centrale (Shorts)", en: "West & Central African News in 1 Minute (Shorts)" },
             objective:
-              "Informer rapidement sur l’actualité régionale en un format express.",
+              { fr: "Informer rapidement sur l’actualité régionale en un format express.", en: "Quick updates on regional news." },
           },
           {
-            title: "Vibes (Vidéos)",
+            title: { fr: "Vibes (Vidéos)", en: "Vibes (Videos)" },
             objective:
-              "Créer un espace positif et divertissant, pour partager l’ambiance et l’énergie de CENIV et de ses projets.",
+              { fr: "Créer un espace positif et divertissant, pour partager l’ambiance et l’énergie de CENIV et de ses projets.", en: "Upbeat videos that share the spirit of CENIV and its projects." },
           },
           {
             title: "CENIV Tips (Shorts)",
             objective:
-              "Offrir de la valeur avec des astuces et des conseils pratiques.",
+              { fr: "Offrir de la valeur avec des astuces et des conseils pratiques.", en: "Practical tips and advice." },
           },
         ],
       },
     ],
     live: true,
-    audience: "Diaspora, étudiants et professionnels",
+    audience: { fr: "Diaspora, étudiants et professionnels", en: "Diaspora communities, students and professionals" },
     features: [
-      "YouTube Short, vidéo format YouTube",
+      { fr: "YouTube Short, vidéo format YouTube", en: "YouTube Shorts and full-length videos" },
     ],
     links: [
       {
@@ -63,19 +63,19 @@ const branches = [
         playlists: [
           {
             title: "Ceniv Albeta Design : Λγσ$",
-            objective: "Présentation de nos créations, tutoriels courts (Réels), processus de création, culture & inspiration, interaction avec le public.",
+            objective: { fr: "Présentation de nos créations, tutoriels courts (Réels), processus de création, culture & inspiration, interaction avec le public.", en: "Our work, short tutorials, a look at our creative process, cultural inspiration and conversations with our audience." },
           },
         ],
       },
     ],
     services: [
-      "Graphisme",
+      { fr: "Graphisme", en: "Graphic design" },
       "Branding",
       "Web design",
-      "Gestion de pages réseaux sociaux",
+      { fr: "Gestion de pages réseaux sociaux", en: "Social media page management" },
     ],
     audience:
-      "Tout profil ou toute personne désirant créer sa marque, lancer son business.",
+      { fr: "Tout profil ou toute personne désirant créer sa marque, lancer son business.", en: "Anyone looking to create a brand or start a business." },
     links: [
       {
         name: "Facebook",
@@ -91,14 +91,14 @@ const branches = [
         name: "Facebook",
         playlists: [
           {
-            title: "Actualités Afrique de l’Ouest & Afrique centrale",
+            title: { fr: "Actualités Afrique de l’Ouest & Afrique centrale", en: "West and Central African news" },
             objective:
-              "Actus locales, internationales, communautaires. Photos, extraits vidéos, résumés clairs, liens pour approfondir.",
+              { fr: "Actus locales, internationales, communautaires. Photos, extraits vidéos, résumés clairs, liens pour approfondir.", en: "Local, international and community news with photos, video clips, clear summaries and links to learn more." },
           },
         ],
       },
     ],
-    audience: "Tout profil confondu et concerné.",
+    audience: { fr: "Tout profil confondu et concerné.", en: "Anyone interested in news from the region and its diaspora." },
     links: [
       {
         name: "Facebook",
@@ -116,7 +116,7 @@ const branches = [
           {
             title: "CENIV | Design, Digital & Communication",
             objective:
-              "Présentation de l’entreprise, promotion des produits & services, partage de contenus & actualités, organisation et développement des relations professionnelles.",
+              { fr: "Présentation de l’entreprise, promotion des produits & services, partage de contenus & actualités, organisation et développement des relations professionnelles.", en: "Company updates, products and services, and opportunities to connect with CENIV professionally." },
           },
         ],
       },
@@ -126,12 +126,12 @@ const branches = [
           {
             title: "CENIV Official",
             objective:
-              "Contenu visuel, behind-the-scenes, culture d'entreprise, showcase des projets et inspiration créative pour la communauté CENIV.",
+              { fr: "Contenu visuel, behind-the-scenes, culture d'entreprise, showcase des projets et inspiration créative pour la communauté CENIV.", en: "Visual stories, behind-the-scenes content, company culture, selected projects and creative inspiration." },
           },
         ],
       },
     ],
-    audience: "Professionnels, clients, partenaires, communauté créative",
+    audience: { fr: "Professionnels, clients, partenaires, communauté créative", en: "Professionals, clients, partners and the creative community" },
     links: [
       {
         name: "LinkedIn",
@@ -183,6 +183,8 @@ function ScrollActivityCard({ titleId, background, children }: React.PropsWithCh
 export default function Branch() {
   const { locale } = useSiteLanguage();
   const english = locale === "en";
+  const translate = (value: string | { fr: string; en: string }) =>
+    typeof value === "string" ? value : english ? value.en : value.fr;
 
   return (
     <>
@@ -284,7 +286,7 @@ export default function Branch() {
                           ))}
                         </div>
                       )}
-                      <div lang="fr">
+                      <div lang={english ? "en" : "fr"}>
                     {branch.platforms.map((platform) => (
                       <div key={platform.name} className="mb-6">
                         <h3 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
@@ -294,15 +296,15 @@ export default function Branch() {
                         <div className="space-y-3">
                           {platform.playlists.map((playlist) => (
                             <div
-                              key={playlist.title}
+                              key={translate(playlist.title)}
                               className="rounded-r-xl border-l-4 border-[#D4A373] bg-[#D4A373]/10 p-4"
                             >
                               <h4 className="font-bold text-white mb-2 flex items-center gap-2">
                                 <span className="text-[#D4A373]">▶</span>
-                                {playlist.title}
+                                {translate(playlist.title)}
                               </h4>
                               <p className="text-gray-300 text-sm leading-relaxed">
-                                🎯 {playlist.objective}
+                                🎯 {translate(playlist.objective)}
                               </p>
                             </div>
                           ))}
@@ -315,21 +317,21 @@ export default function Branch() {
                       {branch.live && (
                         <div className="flex items-center gap-2 text-red-400 font-semibold">
                           <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
-                          Live disponible
+                          {english ? "Live streaming available" : "Live disponible"}
                         </div>
                       )}
 
                       {branch.services && (
                         <div className="bg-blue-500/10 rounded-xl p-4">
-                          <h4 className="font-bold text-blue-300 mb-2">Services :</h4>
+                          <h4 className="font-bold text-blue-300 mb-2">Services</h4>
                           <div className="flex flex-wrap gap-2">
                             {branch.services.map((service) => (
                               <span
-                                key={service}
+                                key={translate(service)}
                                 className="px-3 py-1 bg-blue-500/20 text-blue-200 rounded-full text-sm
                                   hover:bg-blue-500/30 transition-colors duration-200"
                               >
-                                {service}
+                                {translate(service)}
                               </span>
                             ))}
                           </div>
@@ -338,12 +340,12 @@ export default function Branch() {
 
                       {branch.features && (
                         <div className="bg-green-500/10 rounded-xl p-4">
-                          <h4 className="font-bold text-green-300 mb-2">Fonctionnalités :</h4>
+                          <h4 className="font-bold text-green-300 mb-2">{english ? "Formats" : "Fonctionnalités"}</h4>
                           <ul className="space-y-1">
                             {branch.features.map((feature) => (
-                              <li key={feature} className="text-green-200 text-sm flex items-center gap-2">
+                              <li key={translate(feature)} className="text-green-200 text-sm flex items-center gap-2">
                                 <span className="text-green-400">✓</span>
-                                {feature}
+                                {translate(feature)}
                               </li>
                             ))}
                           </ul>
@@ -352,8 +354,8 @@ export default function Branch() {
 
                       {branch.audience && (
                         <div className="bg-purple-500/10 rounded-xl p-4">
-                          <h4 className="font-bold text-purple-300 mb-2">Public cible :</h4>
-                          <p className="text-purple-200 text-sm italic">{branch.audience}</p>
+                          <h4 className="font-bold text-purple-300 mb-2">{english ? "Audience" : "Public cible"}</h4>
+                          <p className="text-purple-200 text-sm italic">{translate(branch.audience)}</p>
                         </div>
                       )}
                     </div>
