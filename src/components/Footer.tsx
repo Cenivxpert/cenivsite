@@ -35,7 +35,10 @@ export default function Footer() {
     {
       title: english ? "Social media" : "Réseaux",
       links: [
-        ["X · Ceniv News", "https://x.com/SethLolar"],
+        ["YouTube", "https://www.youtube.com/@CENIV-Diaspora"],
+        ["LinkedIn", "https://www.linkedin.com/company/ceniv-design-digital-communication"],
+        ["Instagram", "https://www.instagram.com/ceniv_official/"],
+        ["X", "https://x.com/SethLolar"],
       ],
     },
     {
