@@ -1,5 +1,6 @@
 // src/components/section_head/Section12.tsx
 
+import type { CSSProperties } from "react";
 import { motion } from "framer-motion";
 
 import { useSiteLanguage } from "../../hooks/useSiteLanguage";
@@ -15,12 +16,14 @@ const officialChannels = [
   { name: "Ceniv Pulse", url: "https://ceniv-pulse.cenivxpert.com/", icon: null },
 ];
 
-const activityColors: Record<string, { background: string; accent: string }> = {
-  "Ceniv News": { background: "#271e11", accent: "#c48a27" },
-  "Ceniv Édition": { background: "#142821", accent: "#609176" },
-  "CENIV TV": { background: "#2a161e", accent: "#d34768" },
-  "Ceniv Albeta Design": { background: "#102433", accent: "#379ccc" },
-  "Ceniv Pulse": { background: "#1a1936", accent: "#6366e9" },
+const channelColors: Record<string, string> = {
+  "CENIV | Design, Digital & Communication": "#70B9FF",
+  "CENIV Official": "#FF8EBD",
+  "Ceniv News": "#c48a27",
+  "Ceniv Édition": "#609176",
+  "CENIV TV": "#d34768",
+  "Ceniv Albeta Design": "#379ccc",
+  "Ceniv Pulse": "#6366e9",
 };
 
 export default function Section12() {
@@ -63,7 +66,7 @@ export default function Section12() {
                   <ul key={String(duplicate)} aria-hidden={duplicate || undefined} className={`w-max shrink-0 items-center gap-4 px-2 py-2 ${duplicate ? "ceniv-platform-copy hidden" : "flex"}`}>
                     {officialChannels.map(({ name, url, icon }) => (
                       <li key={url}>
-                        <a href={url} aria-label={name === "X" ? "X · CENIV" : undefined} style={activityColors[name] ? { backgroundColor: activityColors[name].background, boxShadow: `inset 0 0 0 1px ${activityColors[name].accent}80` } : undefined} tabIndex={duplicate ? -1 : undefined} className="group inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium text-white/75 hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2">
+                        <a href={url} aria-label={name === "X" ? "X · CENIV" : undefined} style={{ "--channel-color": channelColors[name] ?? "#fff" } as CSSProperties} tabIndex={duplicate ? -1 : undefined} className="group inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium text-white/75 hover:text-[var(--channel-color)] focus-visible:text-[var(--channel-color)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2">
                           {icon && <img src={icon} alt="" width={22} height={22} className="h-[22px] w-[22px] object-contain grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0" />}
                           {name === "X" ? (
                             <span className="grid h-7 w-7 place-items-center rounded-md bg-white/80 group-hover:bg-white group-focus-visible:bg-white">
