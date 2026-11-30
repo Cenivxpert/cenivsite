@@ -32,7 +32,7 @@ export default function Section11() {
   }, []);
 
   return (
-    <section className="relative w-full lg:min-h-screen flex items-center justify-center overflow-hidden py-10 sm:py-14 lg:py-20">
+    <section className="relative w-full flex items-center justify-center overflow-hidden py-8 sm:py-12 lg:py-14">
       <div className="container-fluid gallery-wrapper relative z-20 overflow-hidden">
         <div className="row justify-center">
           <div className="col-12 content-head mx-auto max-w-[800px]">
