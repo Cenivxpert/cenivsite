@@ -104,15 +104,37 @@ export default function Section12() {
           background-image: repeating-linear-gradient(52deg, transparent 0 82px, #87ceca18 83px, transparent 84px), repeating-linear-gradient(-52deg, transparent 0 82px, #87ceca18 83px, transparent 84px);
           mask-image: radial-gradient(ellipse at 45% 35%, black, transparent 78%);
         }
-        .ceniv-stage-light {
-          background: radial-gradient(ellipse at 23% 0%, #dfa35d46, transparent 53%), radial-gradient(ellipse at 76% 12%, #1eafaa36, transparent 54%);
+        .ceniv-stage-light::before,
+        .ceniv-stage-light::after {
+          content: "";
+          position: absolute;
+          top: -15%;
+          width: clamp(260px, 56vw, 850px);
+          height: 135%;
+          transform-origin: 50% 0;
+          mask-image: linear-gradient(black 10%, transparent 95%);
+        }
+        .ceniv-stage-light::before {
+          left: 9%;
+          background: conic-gradient(from 151deg at 50% 0%, transparent, #e8a45c70 23deg, #f2bc7860 33deg, transparent 58deg);
+          transform: rotate(12deg);
+        }
+        .ceniv-stage-light::after {
+          right: 0;
+          background: conic-gradient(from 149deg at 50% 0%, transparent, #29c8be60 24deg, #24aaa650 35deg, transparent 62deg);
+          transform: rotate(-17deg);
         }
         @media (prefers-reduced-motion: no-preference) {
-          .ceniv-stage-light { animation: ceniv-stage-sweep 14s ease-in-out infinite alternate; }
+          .ceniv-stage-light::before { animation: ceniv-amber-sweep 7s ease-in-out infinite alternate; }
+          .ceniv-stage-light::after { animation: ceniv-teal-sweep 9s ease-in-out -3s infinite alternate; }
         }
-        @keyframes ceniv-stage-sweep {
-          from { transform: translateX(-5%) scale(1.1); opacity: .66; }
-          to { transform: translateX(5%) scale(1.16); opacity: 1; }
+        @keyframes ceniv-amber-sweep {
+          from { transform: rotate(28deg); }
+          to { transform: rotate(-29deg); }
+        }
+        @keyframes ceniv-teal-sweep {
+          from { transform: rotate(-32deg); }
+          to { transform: rotate(23deg); }
         }
 
         .ceniv-platforms { scrollbar-width: none; }
