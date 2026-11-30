@@ -183,8 +183,6 @@ function ScrollActivityCard({ titleId, background, children }: React.PropsWithCh
 export default function Branch() {
   const { locale } = useSiteLanguage();
   const english = locale === "en";
-  const [hoveredCard, setHoveredCard] = React.useState<number | null>(null);
-  const [selectedBranch, setSelectedBranch] = React.useState<number | null>(null);
 
   return (
     <>
@@ -251,74 +249,40 @@ export default function Branch() {
             })}
           </div>
 
-          {/* Grid des branches */}
-          <div lang="fr" className="grid md:grid-cols-2 gap-8 max-w-7xl mx-auto">
-            {branches.map((branch, idx) => (
-              <div
-                key={branch.name}
-                className={`group relative bg-white/5 backdrop-blur-lg rounded-3xl p-8 border border-white/10 
-                  hover:bg-white/10 hover:border-[#D4A373]/50 transition-all duration-500 cursor-pointer
-                  hover:scale-105 hover:shadow-2xl hover:shadow-[#D4A373]/20
-                  animate-fade-in-up`}
-                style={{ animationDelay: `${idx * 0.2}s` }}
-                onMouseEnter={() => setHoveredCard(idx)}
-                onMouseLeave={() => setHoveredCard(null)}
-                onClick={() => setSelectedBranch(selectedBranch === idx ? null : idx)}
-              >
-                {/* Header de la carte */}
-                <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-2xl md:text-3xl font-bold text-[#D4A373] group-hover:text-white transition-colors duration-300">
+          <section aria-labelledby="activity-details" className="mx-auto max-w-7xl">
+            <h2 id="activity-details" className="mb-5 text-2xl font-bold text-[#D4A373] md:text-3xl">
+              {english ? "Formats and channels" : "Formats et canaux"}
+            </h2>
+            <div className="divide-y divide-white/15 rounded-2xl border border-white/15 bg-white/5">
+              {branches.map((branch) => (
+                <details key={branch.name} className="group px-4 sm:px-6">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold text-white hover:text-[#D4A373] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4A373] [&::-webkit-details-marker]:hidden">
                     {branch.name}
-                  </h2>
-                  <div className={`w-6 h-6 rounded-full bg-[#D4A373] transform transition-all duration-300
-                    ${hoveredCard === idx ? 'scale-125 bg-white' : ''}`} />
-                </div>
-
-                {/* Liens sociaux avec animations */}
-                {branch.links && (
-                  <div className="flex flex-wrap gap-3 mb-6">
-                    {branch.links.map((link, linkIdx) => (
-                      <a
-                        key={link.url}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`group/link flex items-center gap-2 px-4 py-2 bg-[#D4A373]/20 
-                          hover:bg-[#D4A373] rounded-full text-white hover:text-[#001822] 
-                          transition-all duration-300 transform hover:scale-110
-                          animate-slide-in-right`}
-                        style={{ animationDelay: `${(idx * 0.2) + (linkIdx * 0.1)}s` }}
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <span className="text-lg group-hover/link:animate-bounce">
-                          {link.icon}
-                        </span>
-                        <span className="font-medium">{link.name}</span>
-                      </a>
-                    ))}
-                  </div>
-                )}
-
-                {/* Contenu expandable */}
-                <div className={`overflow-hidden transition-all duration-500 ${
-                  selectedBranch === idx ? 'max-h-[2000px] opacity-100' : 'max-h-32 opacity-75'
-                }`}>
-                  {branch.platforms.map((platform, platformIdx) => (
+                    <span aria-hidden="true" className="shrink-0 text-[#D4A373] motion-safe:transition-transform group-open:rotate-180">↓</span>
+                  </summary>
+                  <div className="pb-5">
+                    {branch.links && (
+                      <div className="mb-5 flex flex-wrap gap-2">
+                        {branch.links.map((link) => (
+                          <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-sm hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+                            <span aria-hidden="true">{link.icon}</span>
+                            {link.name}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                    <div lang="fr">
+                  {branch.platforms.map((platform) => (
                     <div key={platform.name} className="mb-6">
                       <h3 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
                         <div className="w-2 h-2 rounded-full bg-[#D4A373]" />
                         {platform.name}
                       </h3>
                       <div className="space-y-3">
-                        {platform.playlists.map((playlist, playlistIdx) => (
+                        {platform.playlists.map((playlist) => (
                           <div
                             key={playlist.title}
-                            className={`bg-[#D4A373]/10 border-l-4 border-[#D4A373] rounded-r-xl p-4
-                              hover:bg-[#D4A373]/20 transition-all duration-300 transform hover:translate-x-2
-                              animate-fade-in-left`}
-                            style={{ 
-                              animationDelay: `${(idx * 0.2) + (platformIdx * 0.1) + (playlistIdx * 0.05)}s` 
-                            }}
+                            className="rounded-r-xl border-l-4 border-[#D4A373] bg-[#D4A373]/10 p-4"
                           >
                             <h4 className="font-bold text-white mb-2 flex items-center gap-2">
                               <span className="text-[#D4A373]">▶</span>
@@ -380,19 +344,12 @@ export default function Branch() {
                       </div>
                     )}
                   </div>
-                </div>
-
-                {/* Indicateur d'expansion */}
-                <div className="flex justify-center mt-4">
-                  <div className={`w-8 h-8 rounded-full bg-[#D4A373]/20 flex items-center justify-center
-                    cursor-pointer hover:bg-[#D4A373]/40 transition-all duration-300
-                    ${selectedBranch === idx ? 'rotate-180' : ''}`}>
-                    <span className="text-[#D4A373] font-bold">↓</span>
+                    </div>
                   </div>
-                </div>
-              </div>
-            ))}
-          </div>
+                </details>
+              ))}
+            </div>
+          </section>
         </div>
       </div>
 
@@ -409,42 +366,11 @@ export default function Branch() {
           }
         }
         
-        @keyframes fade-in-left {
-          from {
-            opacity: 0;
-            transform: translateX(-20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-        
-        @keyframes slide-in-right {
-          from {
-            opacity: 0;
-            transform: translateX(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-        
         .animate-fade-in-up {
           animation: fade-in-up 0.8s ease-out forwards;
           opacity: 0;
         }
         
-        .animate-fade-in-left {
-          animation: fade-in-left 0.6s ease-out forwards;
-          opacity: 0;
-        }
-        
-        .animate-slide-in-right {
-          animation: slide-in-right 0.5s ease-out forwards;
-          opacity: 0;
-        }
       `}</style>
 
       <Footer />
