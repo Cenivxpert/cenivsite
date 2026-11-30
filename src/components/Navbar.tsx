@@ -10,6 +10,11 @@ export default function Navbar() {
 
   const { locale, changeLanguage, languageUrl, localizedPath } = useSiteLanguage();
   const english = locale === 'en';
+  const mediaLinks = [
+    { path: "/press", label: english ? "Press kit" : "Dossier de presse" },
+    { path: "/photos-gallery", label: english ? "Photo gallery" : "Galerie photo" },
+  ];
+  const mediaLabel = english ? "Press & media" : "Presse et médias";
   const languagePicker = (
     <div className="flex items-center gap-1 rounded-full border border-white/35 px-2 py-1 text-xs text-white" aria-label={english ? 'Language' : 'Langue'}>
       {(['fr', 'en'] as const).map(language => (
@@ -42,7 +47,7 @@ export default function Navbar() {
           </Link>
         </motion.div>
         {/* Menu items desktop */}
-        <ul className="hidden md:flex gap-1 lg:gap-6 items-center">
+        <ul className="hidden lg:flex gap-1 lg:gap-6 items-center">
           <motion.li
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -75,14 +80,26 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
-            <Link to={localizedPath('/press')} className="text-white px-3 lg:px-4 py-2 rounded hover:bg-[#ba4b0bce] hover:underline decoration-black decoration-2 underline-offset-[6px] hover:scale-105 transition-all">
-              {english ? 'Press' : 'Presse'}
-            </Link>
+            <details className="group relative">
+              <summary className="flex cursor-pointer list-none items-center gap-2 whitespace-nowrap rounded px-3 py-2 text-white hover:bg-white/10 focus-visible:outline [&::-webkit-details-marker]:hidden">
+                {mediaLabel} <span aria-hidden="true" className="group-open:rotate-180">⌄</span>
+              </summary>
+              <ul className="absolute right-0 top-full mt-2 min-w-48 rounded-xl border border-white/20 bg-[#082630] p-2 shadow-xl">
+                {mediaLinks.map(({ path, label }) => (
+                  <li key={path}>
+                    <Link to={localizedPath(path)} onClick={(event) => {
+                      const details = event.currentTarget.closest("details");
+                      if (details) details.open = false;
+                    }} className="block rounded-lg px-3 py-2 text-white hover:bg-white/10 focus-visible:outline">{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
           </motion.li>
         </ul>
         {/* Bouton principal desktop */}
         <motion.div
-          className="hidden md:flex items-center gap-2"
+          className="hidden lg:flex items-center gap-2"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.5 }}
@@ -93,7 +110,7 @@ export default function Navbar() {
           {languagePicker}
         </motion.div>
         {/* Bouton Hamburger mobile */}
-        <div className="md:hidden flex items-center gap-3">
+        <div className="lg:hidden flex items-center gap-3">
           {languagePicker}
           <button
             className="w-10 h-10 flex flex-col items-center justify-center rounded-full bg-[#1a202c] text-white space-y-1 hover:scale-105 transition-all"
@@ -115,7 +132,7 @@ export default function Navbar() {
           animate={{ x: 0, opacity: 1 }}
           exit={{ x: '100%', opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed top-16 right-0 w-64 max-w-full h-[calc(100dvh-4rem)] overflow-y-auto backdrop-blur-xl bg-black/80 shadow-lg flex flex-col py-6 px-8 md:hidden z-50"
+          className="fixed top-16 right-0 w-64 max-w-full h-[calc(100dvh-4rem)] overflow-y-auto backdrop-blur-xl bg-black/80 shadow-lg flex flex-col py-6 px-8 lg:hidden z-50"
         >
           <button
             className="self-end mb-8 text-white text-2xl"
@@ -145,13 +162,12 @@ export default function Navbar() {
           >
             {english ? 'Activities' : 'Activités'}
           </Link>
-          <Link 
-            to={localizedPath('/press')} 
-            className="text-white px-3 lg:px-4 py-2 rounded hover:bg-[#ba4b0bce] hover:underline decoration-black decoration-2 underline-offset-[6px] hover:scale-105 transition-all" 
-            onClick={() => setIsOpen(false)}
-          >
-            {english ? 'Press' : 'Presse'}
-          </Link>
+          <div className="my-2 border-y border-white/15 py-2">
+            <p className="px-3 py-1 text-sm font-semibold text-[#f3c495]">{mediaLabel}</p>
+            {mediaLinks.map(({ path, label }) => (
+              <Link key={path} to={localizedPath(path)} onClick={() => setIsOpen(false)} className="flex min-h-11 items-center rounded px-3 text-white hover:bg-white/10 focus-visible:outline">{label}</Link>
+            ))}
+          </div>
           <Link 
             to={localizedPath('/contact')} 
             className="mt-6 btn btn-primary bg-[#e48a1f] text-gray-900 px-5 py-2 rounded-full hover:bg-[#ba4b0bce] hover:scale-105 transition-all" 
