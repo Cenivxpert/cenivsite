@@ -338,24 +338,23 @@ export default function PressKit() {
                 </div>
 
                 {/* Social Networks */}
-                <div className="-ml-4 md:ml-0 mx-auto md:mx-0 max-w-md md:max-w-none">
+                <div className="w-full min-w-0 max-w-md mx-auto lg:max-w-none">
                   <h4 className="text-xl font-bold text-[#D4A373] mb-6 text-center">
                     {translate("Suivez-nous")}
                   </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {contactInfo.socials.map((social, idx) => (
+                  <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
+                    {contactInfo.socials.map((social) => (
                       <a
                         key={social.name}
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`group flex items-center gap-3 p-4 bg-[#D4A373]/10 rounded-xl 
+                        className={`group flex min-h-11 min-w-0 items-center gap-3 p-4 bg-[#D4A373]/10 rounded-xl 
                           hover:bg-[#D4A373] hover:text-[#001822] transition-all duration-300 
-                          transform hover:scale-105 animate-slide-in-right`}
-                        style={{ animationDelay: `${idx * 0.1}s` }}
+                          lg:hover:scale-105`}
                       >
-                        <span className="text-xl group-hover:animate-bounce">{social.icon}</span>
-                        <span className="font-medium">{social.name}</span>
+                        <span className="shrink-0 text-xl group-hover:animate-bounce">{social.icon}</span>
+                        <span className="min-w-0 font-medium">{social.name}</span>
                       </a>
                     ))}
                   </div>
