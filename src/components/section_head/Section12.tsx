@@ -1,9 +1,19 @@
 // src/components/section_head/Section12.tsx
 
 import { motion } from "framer-motion";
-import SocialLinksLarge from "../SocialLinksLarge";
 
 import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+
+const officialChannels = [
+  { name: "X / Twitter", url: "https://twitter.com/ceniv", icon: "/assets/ico/icone_réseaux/ico/twitter_logo.ico" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/company/ceniv-design-digital-communication", icon: "/assets/ico/icone_réseaux/ico/linkedin_logo.ico" },
+  { name: "YouTube", url: "https://www.youtube.com/@CENIV-Diaspora", icon: "/assets/ico/icone_réseaux/ico/youtube_logo.ico" },
+  { name: "Ceniv News", url: "https://www.facebook.com/cenivnews", icon: "/assets/ico/icone_réseaux/ico/facebook_logo.ico" },
+  { name: "Ceniv Albeta Design", url: "https://www.facebook.com/CenivAlbetaDesign/", icon: "/assets/ico/icone_réseaux/ico/facebook_logo.ico" },
+  { name: "Instagram", url: "https://www.instagram.com/ceniv_official/", icon: "/assets/ico/icone_réseaux/ico/instagram_logo_icon_186894.ico" },
+  { name: "Ceniv Édition", url: "https://ceniv-editions.cenivxpert.com/", icon: null },
+  { name: "Ceniv Pulse", url: "https://ceniv-pulse.cenivxpert.com/", icon: null },
+];
 
 export default function Section12() {
   const { locale } = useSiteLanguage();
@@ -16,9 +26,9 @@ export default function Section12() {
         {/* GRID - desktop: 2 cols, mobile 1 col */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           {/* G A U C H E : Titre + Tabs + Texte */}
-          <div className="flex flex-col h-full justify-start">
+          <div className="flex min-w-0 flex-col justify-start">
             {/* Ligne horizontal : titre + onglets */}
-            <div className="flex flex-col items-center gap-3 lg:flex-row lg:items-start lg:gap-8">
+
               <motion.h2
                 className="mbr-section-title font-serif text-white text-2xl md:text-3xl font-bold mb-0 mt-8 text-center lg:min-w-[260px] lg:text-left whitespace-pre-line"
                 initial={{ opacity: 0, y: 40 }}
@@ -27,16 +37,8 @@ export default function Section12() {
               >
                 {english ? "Follow CENIV" : "Retrouvez CENIV sur les réseaux"}
               </motion.h2>
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.2 }}
-              >
-                <SocialLinksLarge />
-              </motion.div>
-            </div>
             {/* Texte d'intro, sous le titre/tabs */}
-            <div className="mt-5 lg:mt-24">
+            <div className="mt-5">
               <motion.p
                 className="item-text font-serif text-white text-base sm:text-lg lg:text-xl mb-0 text-center lg:text-left"
                 initial={{ opacity: 0, y: 20 }}
@@ -44,9 +46,25 @@ export default function Section12() {
                 transition={{ duration: 0.7, delay: 0.1 }}
                 style={{ maxWidth: "620px" }}
               >
-                {english ? "Follow CENIV on YouTube, LinkedIn and Facebook." : "Rejoignez notre univers digital et découvrez nos contenus exclusifs sur toutes nos plateformes. De YouTube à LinkedIn, en passant par Facebook, nous vous offrons une expérience unique adaptée à chaque réseau social."}
+                {english ? "Find CENIV’s official sites and social channels." : "Accédez aux sites et aux réseaux officiels de CENIV."}
               </motion.p>
             </div>
+            <nav aria-label={english ? "Official CENIV platforms" : "Plateformes officielles de CENIV"} className="ceniv-platforms mt-6 overflow-x-auto border-y border-white/15 bg-[#082630]">
+              <div className="ceniv-platform-track flex w-max">
+                {[false, true].map((duplicate) => (
+                  <ul key={String(duplicate)} aria-hidden={duplicate || undefined} className={`w-max shrink-0 items-center gap-4 px-2 py-2 ${duplicate ? "ceniv-platform-copy hidden" : "flex"}`}>
+                    {officialChannels.map(({ name, url, icon }) => (
+                      <li key={url}>
+                        <a href={url} tabIndex={duplicate ? -1 : undefined} className="group inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium text-white/75 hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2">
+                          {icon && <img src={icon} alt="" width={22} height={22} className="h-[22px] w-[22px] object-contain grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0" />}
+                          {name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </nav>
           </div>
           {/* D R O I T E : IMAGE */}
           <div className="image-wrapper w-full flex items-start justify-center lg:justify-end">
@@ -61,6 +79,20 @@ export default function Section12() {
           </div>
         </div>
       </div>
+      <style>{`
+        @keyframes ceniv-platform-scroll {
+          to { transform: translateX(-50%); }
+        }
+
+        @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+          .ceniv-platforms:not(:focus-within) { overflow-x: clip; }
+          .ceniv-platform-copy { display: flex; }
+          .ceniv-platform-track { animation: ceniv-platform-scroll 38s linear infinite; }
+          .ceniv-platforms:hover .ceniv-platform-track { animation-play-state: paused; }
+          .ceniv-platforms:focus-within .ceniv-platform-track { animation: none; }
+          .ceniv-platforms:focus-within .ceniv-platform-copy { display: none; }
+        }
+      `}</style>
     </section>
   );
 }
