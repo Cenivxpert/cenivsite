@@ -169,7 +169,7 @@ function ScrollActivityCard({ titleId, background, children }: React.PropsWithCh
     <div ref={anchor} className="min-w-0">
       <motion.article
         aria-labelledby={titleId}
-        className="group relative isolate grid overflow-hidden rounded-[2rem] border border-white/20 shadow-2xl shadow-black/30 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+        className="group/activity relative isolate grid overflow-hidden rounded-[2rem] border border-white/20 shadow-2xl shadow-black/30 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
         style={reduceMotion ? { backgroundColor: background } : { backgroundColor: background, scale, y }}
       >
         {children}
@@ -231,11 +231,11 @@ export default function Branch() {
                     </p>
                     {activity.url ? (
                       <a className="mt-5 inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#15172e] shadow-md hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href={activity.url}>
-                        <span aria-hidden="true" className="inline-grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#9DE7B1]/[0.35] text-base leading-none text-[#16452A] transition-colors group-hover:bg-[#9DE7B1] group-focus-within:bg-[#9DE7B1] motion-reduce:transition-none">↗</span>
+                        <span aria-hidden="true" className="inline-grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#9DE7B1]/[0.35] text-base leading-none text-[#16452A] transition-colors duration-200 group-hover/activity:bg-[#9DE7B1] group-focus-within/activity:bg-[#9DE7B1] group-active/activity:bg-[#9DE7B1] motion-reduce:transition-none">↗</span>
                         {english ? actionEn : actionFr}
                       </a>
                     ) : (
-                      <span className="mt-5 inline-flex rounded-full border border-[#FFAB66]/25 bg-[#FFAB66]/10 px-3 py-1.5 text-sm text-white transition-colors group-hover:border-[#FFAB66]/75 group-hover:bg-[#FFAB66]/[0.35] motion-reduce:transition-none">
+                      <span className="mt-5 inline-flex rounded-full border border-[#FFAB66]/25 bg-[#FFAB66]/10 px-3 py-1.5 text-sm text-white transition-colors duration-200 group-hover/activity:border-[#FFAB66] group-hover/activity:bg-[#FFAB66] group-hover/activity:text-[#24140A] group-active/activity:border-[#FFAB66] group-active/activity:bg-[#FFAB66] group-active/activity:text-[#24140A] motion-reduce:transition-none">
                         {english ? "In development" : "En préparation"}
                       </span>
                     )}
