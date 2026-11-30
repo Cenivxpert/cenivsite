@@ -5,15 +5,23 @@ import { motion } from "framer-motion";
 import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 
 const officialChannels = [
-  { name: "X / Twitter", url: "https://twitter.com/ceniv", icon: "/assets/ico/icone_réseaux/ico/twitter_logo.ico" },
-  { name: "LinkedIn", url: "https://www.linkedin.com/company/ceniv-design-digital-communication", icon: "/assets/ico/icone_réseaux/ico/linkedin_logo.ico" },
-  { name: "YouTube", url: "https://www.youtube.com/@CENIV-Diaspora", icon: "/assets/ico/icone_réseaux/ico/youtube_logo.ico" },
+  { name: "X", url: "https://x.com/ceniv", icon: null },
+  { name: "CENIV | Design, Digital & Communication", url: "https://www.linkedin.com/company/ceniv-design-digital-communication", icon: "/assets/ico/icone_réseaux/ico/linkedin_logo.ico" },
+  { name: "CENIV TV", url: "https://www.youtube.com/@CENIV-Diaspora", icon: "/assets/ico/icone_réseaux/ico/youtube_logo.ico" },
   { name: "Ceniv News", url: "https://www.facebook.com/cenivnews", icon: "/assets/ico/icone_réseaux/ico/facebook_logo.ico" },
   { name: "Ceniv Albeta Design", url: "https://www.facebook.com/CenivAlbetaDesign/", icon: "/assets/ico/icone_réseaux/ico/facebook_logo.ico" },
-  { name: "Instagram", url: "https://www.instagram.com/ceniv_official/", icon: "/assets/ico/icone_réseaux/ico/instagram_logo_icon_186894.ico" },
+  { name: "CENIV Official", url: "https://www.instagram.com/ceniv_official/", icon: "/assets/ico/icone_réseaux/ico/instagram_logo_icon_186894.ico" },
   { name: "Ceniv Édition", url: "https://ceniv-editions.cenivxpert.com/", icon: null },
   { name: "Ceniv Pulse", url: "https://ceniv-pulse.cenivxpert.com/", icon: null },
 ];
+
+const activityColors: Record<string, { background: string; accent: string }> = {
+  "Ceniv News": { background: "#271e11", accent: "#c48a27" },
+  "Ceniv Édition": { background: "#142821", accent: "#609176" },
+  "CENIV TV": { background: "#2a161e", accent: "#d34768" },
+  "Ceniv Albeta Design": { background: "#102433", accent: "#379ccc" },
+  "Ceniv Pulse": { background: "#1a1936", accent: "#6366e9" },
+};
 
 export default function Section12() {
   const { locale } = useSiteLanguage();
@@ -55,9 +63,15 @@ export default function Section12() {
                   <ul key={String(duplicate)} aria-hidden={duplicate || undefined} className={`w-max shrink-0 items-center gap-4 px-2 py-2 ${duplicate ? "ceniv-platform-copy hidden" : "flex"}`}>
                     {officialChannels.map(({ name, url, icon }) => (
                       <li key={url}>
-                        <a href={url} tabIndex={duplicate ? -1 : undefined} className="group inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium text-white/75 hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2">
+                        <a href={url} aria-label={name === "X" ? "X · CENIV" : undefined} style={activityColors[name] ? { backgroundColor: activityColors[name].background, boxShadow: `inset 0 0 0 1px ${activityColors[name].accent}80` } : undefined} tabIndex={duplicate ? -1 : undefined} className="group inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium text-white/75 hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2">
                           {icon && <img src={icon} alt="" width={22} height={22} className="h-[22px] w-[22px] object-contain grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0" />}
-                          {name}
+                          {name === "X" ? (
+                            <span className="grid h-7 w-7 place-items-center rounded-md bg-white/80 group-hover:bg-white group-focus-visible:bg-white">
+                              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="black">
+                                <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.488 3.24H4.3z" />
+                              </svg>
+                            </span>
+                          ) : name}
                         </a>
                       </li>
                     ))}
