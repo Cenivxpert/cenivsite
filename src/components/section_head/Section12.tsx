@@ -31,7 +31,9 @@ export default function Section12() {
   const english = locale === "en";
 
   return (
-    <section className="relative w-full overflow-hidden py-10 sm:py-12 lg:py-16">
+    <section className="relative isolate w-full overflow-hidden bg-[#001822] py-10 sm:py-12 lg:py-16">
+      <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
+      <div aria-hidden="true" className="ceniv-stage-light pointer-events-none absolute inset-0 -z-10" />
 
       <div className="relative z-20 w-full container mx-auto px-4">
         {/* GRID - desktop: 2 cols, mobile 1 col */}
@@ -98,6 +100,21 @@ export default function Section12() {
         </div>
       </div>
       <style>{`
+        .ceniv-stage-grid {
+          background-image: repeating-linear-gradient(52deg, transparent 0 82px, #87ceca18 83px, transparent 84px), repeating-linear-gradient(-52deg, transparent 0 82px, #87ceca18 83px, transparent 84px);
+          mask-image: radial-gradient(ellipse at 45% 35%, black, transparent 78%);
+        }
+        .ceniv-stage-light {
+          background: radial-gradient(ellipse at 23% 0%, #dfa35d46, transparent 53%), radial-gradient(ellipse at 76% 12%, #1eafaa36, transparent 54%);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .ceniv-stage-light { animation: ceniv-stage-sweep 14s ease-in-out infinite alternate; }
+        }
+        @keyframes ceniv-stage-sweep {
+          from { transform: translateX(-5%) scale(1.1); opacity: .66; }
+          to { transform: translateX(5%) scale(1.16); opacity: 1; }
+        }
+
         .ceniv-platforms { scrollbar-width: none; }
         .ceniv-platforms::-webkit-scrollbar { display: none; }
 
