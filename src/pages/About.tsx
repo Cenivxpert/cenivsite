@@ -48,13 +48,13 @@ export default function About() {
               <div className="space-y-5 text-base leading-relaxed text-gray-100 sm:text-lg">
                 <p>
                   {english
-                    ? "Christian Serge Azane launched CENIV in Marrakech on 10 March 2025. As an international student in Morocco, he struggled to find clear information about internships, jobs and starting a business. Scholarships and opportunities in students’ home countries were also hard to discover."
-                    : "Christian Serge Azane a lancé CENIV à Marrakech le 10 mars 2025. Étudiant étranger au Maroc, il peinait à trouver des informations claires sur les stages, l’emploi et la création d’activité. Les bourses et les opportunités dans les pays d’origine étaient elles aussi difficiles à repérer."}
+                    ? "CENIV was launched in Marrakech on 10 March 2025 to make practical information easier to find for African diaspora communities. Information about scholarships, internships, jobs and starting a business can be hard to find, both abroad and in people’s home countries."
+                    : "CENIV a vu le jour à Marrakech le 10 mars 2025, avec la volonté de mieux informer les diasporas africaines. Le point de départ était un constat : les informations sur les bourses, les stages, l’emploi et la création d’activité sont souvent dispersées, à l’étranger comme dans les pays d’origine."}
                 </p>
                 <p>
                   {english
-                    ? "That experience shaped CENIV’s mission: make useful information and opportunities easier to find, and give African talent and initiatives more visibility. CENIV pursues this through its media, publications, creative services and digital tools."
-                    : "De cette expérience est née la mission de CENIV : faciliter l’accès à l’information et aux opportunités, et donner plus de visibilité aux talents et aux initiatives africaines. CENIV développe ses médias, ses publications, ses services créatifs et ses outils numériques dans ce but."}
+                    ? "That need shaped CENIV’s mission: make useful information and opportunities easier to find, and give African talent and initiatives more visibility. CENIV pursues this through its media, publications, creative services and digital tools."
+                    : "De ce constat est née la mission de CENIV : faciliter l’accès à l’information et aux opportunités, et donner plus de visibilité aux talents et aux initiatives africaines. CENIV développe ses médias, ses publications, ses services créatifs et ses outils numériques dans ce but."}
                 </p>
                 <p>
                   {english
