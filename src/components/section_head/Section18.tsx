@@ -1,5 +1,6 @@
 // src/components/section_head/Section18.tsx
 
+import EmailAddress from "../EmailAddress";
 import SocialLinks from "../SocialLinks";
 
 const contacts = [
@@ -32,7 +33,7 @@ export default function Section18() {
                     tabIndex={0}
                     key={idx}
                   >
-                    {line}
+                    {line.includes("@") ? <EmailAddress address={line} /> : line}
                   </li>
                 ))}
               </ul>

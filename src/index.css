@@ -41,3 +41,21 @@ body {
     line-height: 1.2;
   }
 }
+
+/* Keep the mailbox and domain intact unless a single part exceeds the available width. */
+.email-address-part {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+@media (max-width: 1024px) {
+  p, li, dd, blockquote {
+    text-wrap: pretty;
+  }
+
+  .text-center p, p.text-center {
+    text-wrap: balance;
+  }
+}

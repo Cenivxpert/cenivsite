@@ -53,7 +53,7 @@ export default function Section3() {
             </h2>
             <div className="text-wrapper">
               <p className="font-serif text-white text-xl md:text-2xl mb-6">
-                {english ? "Have a project in mind or want to collaborate? Let’s see what we can build together." : "Que vous ayez une idée folle, un projet ambitieux ou simplement l'envie de collaborer, notre équipe est là pour donner vie à vos ambitions."}
+                {english ? "Have a project in mind or want to collaborate? Let’s see what we can build together." : "Une idée, un projet ou une envie de collaborer ? Donnons-lui vie ensemble."}
               </p>
             </div>
             <div className="mbr-section-btn mt-2">

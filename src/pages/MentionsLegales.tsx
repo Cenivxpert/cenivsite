@@ -38,7 +38,7 @@ export default function MentionsLegales() {
         <main className="container mx-auto px-4 pb-20">
           <div className="max-w-4xl mx-auto">
             <motion.div
-              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-8 md:p-12"
+              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8 md:p-12"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}

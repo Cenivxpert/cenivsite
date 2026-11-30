@@ -57,7 +57,7 @@ export default function Header() {
     {
       img: "/press/photos-video-hd/Ceniv-&-Centrafric-Community.jpg",
       title: "Ceniv News",
-      text: english ? "Follow Ceniv News on Facebook." : "Suivez Ceniv News sur Facebook.",
+      text: english ? "Follow us on Facebook." : "Suivez-nous sur Facebook.",
       link: "https://www.facebook.com/cenivnews"
     }
   ];
@@ -193,7 +193,7 @@ export default function Header() {
                     {/* Texte à droite */}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <h4 className="font-serif text-white text-base font-semibold">{slide.title}</h4>
+                        <h4 className="font-serif text-white text-sm font-semibold sm:text-base">{slide.title}</h4>
                       </div>
                       <p className="font-serif text-white text-sm sm:text-base">{slide.text}</p>
                     </div>

@@ -1,3 +1,4 @@
+import EmailAddress from "../components/EmailAddress";
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
@@ -230,7 +231,7 @@ export default function Contact() {
               {translate("Contactez-Nous")}
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
-              {english ? "Talk to CENIV about your design, digital communications or media project." : "Parlons de ton projet de design, de communication digitale ou de création de contenu."}
+              {english ? "Tell us about your design, digital communications or media project." : "Parlons de votre projet de design, de communication digitale ou de création de contenu."}
             </p>
           </div>
 
@@ -365,7 +366,7 @@ export default function Contact() {
                 {submitStatus === 'unavailable' && (
                   <p role="status" className="text-sm text-white">
                     {english ? "The form is temporarily unavailable. Email us at " : "Le formulaire est temporairement indisponible. Écris-nous à "}
-                    <a className="underline break-all" href="mailto:cenivxpert.mk96@outlook.com">cenivxpert.mk96@outlook.com</a>.
+                    <a className="underline" href="mailto:cenivxpert.mk96@outlook.com"><EmailAddress address="cenivxpert.mk96@outlook.com" /></a>.
                   </p>
                 )}
                 {submitStatus === 'error' && (
@@ -431,7 +432,7 @@ export default function Contact() {
                     <div className="min-w-0">
                       <p className="text-[#D4A373] font-semibold">Email</p>
                       <a href={`mailto:${contactInfo.email}`} className="text-white [overflow-wrap:anywhere] hover:text-[#D4A373] transition-colors">
-                        {contactInfo.email}
+                        <EmailAddress address={contactInfo.email} />
                       </a>
                     </div>
                   </div>
@@ -460,7 +461,7 @@ export default function Contact() {
                       <p className="text-[#D4A373] font-semibold">{translate("Site web")}</p>
                       <a href={contactInfo.website} target="_blank" rel="noopener noreferrer" 
                          className="text-white [overflow-wrap:anywhere] hover:text-[#D4A373] transition-colors">
-                        {contactInfo.website}
+                        {new URL(contactInfo.website).hostname}
                       </a>
                     </div>
                   </div>

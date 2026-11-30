@@ -73,7 +73,7 @@ export default function ContactPro() {
               {contacts.map((contact, idx) => (
                 <motion.div
                   key={idx}
-                  className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-8 hover:border-[#D4A373] transition-colors duration-300"
+                  className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8 hover:border-[#D4A373] transition-colors duration-300"
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.1 * idx }}
@@ -96,7 +96,7 @@ export default function ContactPro() {
 
             {/* Informations générales */}
             <motion.div
-              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-8"
+              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.5 }}

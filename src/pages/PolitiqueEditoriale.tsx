@@ -1,3 +1,4 @@
+import EmailAddress from "../components/EmailAddress";
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -49,12 +50,12 @@ export default function PolitiqueEditoriale() {
 
             {/* Mission */}
             <motion.section
-              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-8"
+              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
-              <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-2 sm:gap-4 mb-6">
                 <FaEdit className="text-3xl text-[#D4A373]" />
                 <h2 className="text-3xl font-bold text-white">Notre Mission</h2>
               </div>
@@ -72,14 +73,14 @@ export default function PolitiqueEditoriale() {
 
             {/* Principes éditoriaux */}
             <motion.section
-              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-8"
+              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
             >
-              <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-2 sm:gap-4 mb-6">
                 <FaBalanceScale className="text-3xl text-[#D4A373]" />
-                <h2 className="text-3xl font-bold text-white">Nos Principes Éditoriaux</h2>
+                <h2 className="text-3xl font-bold text-white">Principes éditoriaux</h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
@@ -111,12 +112,12 @@ export default function PolitiqueEditoriale() {
 
             {/* Standards de contenu */}
             <motion.section
-              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-8"
+              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
             >
-              <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-2 sm:gap-4 mb-6">
                 <FaShieldAlt className="text-3xl text-[#D4A373]" />
                 <h2 className="text-3xl font-bold text-white">Standards de Contenu</h2>
               </div>
@@ -145,18 +146,18 @@ export default function PolitiqueEditoriale() {
 
             {/* Équipe et gouvernance */}
             <motion.section
-              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-8"
+              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.3 }}
             >
-              <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-2 sm:gap-4 mb-6">
                 <FaUsers className="text-3xl text-[#D4A373]" />
-                <h2 className="text-3xl font-bold text-white">Équipe et Gouvernance</h2>
+                <h2 className="text-3xl font-bold text-white">Équipe et gouvernance</h2>
               </div>
               <div className="space-y-6 text-gray-300">
                 <div>
-                  <h3 className="text-xl font-semibold text-[#D4A373] mb-3">Responsabilités Éditoriales</h3>
+                  <h3 className="text-xl font-semibold text-[#D4A373] mb-3">Responsabilités éditoriales</h3>
                   <p>
                     Notre équipe éditoriale est composée de professionnels expérimentés dans les domaines du design, 
                     de l'audiovisuel et de la communication. Chaque membre contribue à maintenir la cohérence et 
@@ -177,7 +178,7 @@ export default function PolitiqueEditoriale() {
 
             {/* Contact éditorial */}
             <motion.section
-              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-8"
+              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.4 }}
@@ -188,7 +189,7 @@ export default function PolitiqueEditoriale() {
                   Pour toute question concernant notre politique éditoriale ou pour signaler un contenu :
                 </p>
                 <p>
-                  <strong>Email :</strong> <a href="mailto:editorial@ceniv.com" className="text-[#D4A373] hover:text-white transition-colors">editorial@ceniv.com</a>
+                  <strong>Email :</strong> <a href="mailto:editorial@ceniv.com" className="text-[#D4A373] hover:text-white transition-colors"><EmailAddress address="editorial@ceniv.com" /></a>
                 </p>
                 <p className="text-sm text-gray-400 mt-6">
                   Cette politique éditoriale est susceptible d'évoluer. Dernière mise à jour : {new Date().toLocaleDateString('fr-FR')}

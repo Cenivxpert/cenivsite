@@ -1,5 +1,6 @@
 // src/pages/PressKit.tsx
 
+import EmailAddress from "../components/EmailAddress";
 import { useState } from 'react';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { Helmet } from 'react-helmet-async';
@@ -214,9 +215,9 @@ export default function PressKit() {
                   onClick={() => setSelectedCategory(selectedCategory === categoryIdx ? null : categoryIdx)}
                 >
                   {/* Category Header */}
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className="text-4xl">{category.icon}</div>
-                    <h3 className="text-2xl font-bold text-[#D4A373] group-hover:text-white transition-colors duration-300">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="shrink-0 text-3xl sm:text-4xl">{category.icon}</div>
+                    <h3 className="min-w-0 text-xl sm:text-2xl font-bold text-[#D4A373] group-hover:text-white transition-colors duration-300">
                       {translate(category.category)}
                     </h3>
                   </div>
@@ -228,7 +229,7 @@ export default function PressKit() {
                     {category.items.map((item, itemIdx) => (
                       <div
                         key={item.title}
-                        className={`group/item bg-[#D4A373]/10 border border-[#D4A373]/30 rounded-xl p-4
+                        className={`group/item bg-[#D4A373]/10 border border-[#D4A373]/30 rounded-xl p-3 sm:p-4
                           hover:bg-[#D4A373]/20 hover:border-[#D4A373] transition-all duration-300 
                           transform hover:translate-x-2 hover:scale-102
                           animate-slide-in-right`}
@@ -241,12 +242,12 @@ export default function PressKit() {
                           rel="noopener noreferrer"
                           className="block"
                         >
-                          <div className="flex items-start gap-4">
+                          <div className="flex items-start gap-2 sm:gap-4">
                             <div className="text-2xl flex-shrink-0 group-hover/item:animate-bounce">
                               {item.icon}
                             </div>
-                            <div className="flex-grow">
-                              <div className="flex items-center gap-3 mb-2">
+                            <div className="min-w-0 flex-grow">
+                              <div className="flex flex-wrap items-center gap-2 mb-2 xl:flex-nowrap xl:gap-3">
                                 <h4 className="font-bold text-white group-hover/item:text-[#D4A373] transition-colors">
                                   {translate(item.title)}
                                   {english && ["/press/CENIV_PressKit.pdf", "/press/founders_bios.pdf"].includes(item.url) && " (French)"}
@@ -255,11 +256,11 @@ export default function PressKit() {
                                   {item.type}
                                 </span>
                               </div>
-                              <p className="text-gray-300 text-sm leading-relaxed">
+                              <p className="text-gray-300 text-sm leading-relaxed [text-wrap:balance]">
                                 {translate(item.description)}
                               </p>
                             </div>
-                            <div className="text-[#D4A373] opacity-0 group-hover/item:opacity-100 transition-opacity duration-300">
+                            <div className="hidden xl:block text-[#D4A373] opacity-0 group-hover/item:opacity-100 transition-opacity duration-300">
                               {item.action === 'download' ? '⬇️' : '→'}
                             </div>
                           </div>
@@ -299,10 +300,10 @@ export default function PressKit() {
                 <div className="space-y-6 -ml-4 md:ml-0 mx-auto md:mx-0 max-w-md md:max-w-none">
                   <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors duration-300">
                     <div className="text-2xl">✉️</div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-[#D4A373] font-semibold">Email</p>
                       <a href={`mailto:${contactInfo.email}`} className="text-white hover:text-[#D4A373] transition-colors">
-                        {contactInfo.email}
+                        <EmailAddress address={contactInfo.email} />
                       </a>
                     </div>
                   </div>
@@ -331,7 +332,7 @@ export default function PressKit() {
                       <p className="text-[#D4A373] font-semibold">{translate("Site web")}</p>
                       <a href={contactInfo.website} target="_blank" rel="noopener noreferrer" 
                          className="text-white hover:text-[#D4A373] transition-colors">
-                        {contactInfo.website}
+                        {new URL(contactInfo.website).hostname}
                       </a>
                     </div>
                   </div>
