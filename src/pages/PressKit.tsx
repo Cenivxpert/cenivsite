@@ -193,7 +193,7 @@ export default function PressKit() {
               {english ? "Find press materials for CENIV, a media and creative platform for the African diaspora." : "Retrouvez les ressources presse de CENIV, une plateforme média et créative pour la diaspora africaine."} 
             </p>
             <p className="mt-2 text-sm sm:text-base lg:text-xl text-[#D4A373]">
-              {english ? "Founded on 10 March 2025 in\u00a0Marrakech" : "Fondé le 10 mars 2025 à\u00a0Marrakech"}
+              {english ? "Founded on 10 March 2025 in Marrakech" : "Fondé le 10 mars 2025 à Marrakech"}
             </p>
           </div>
 
@@ -256,7 +256,7 @@ export default function PressKit() {
                                   {item.type}
                                 </span>
                               </div>
-                              <p className="text-gray-300 text-sm leading-relaxed [text-wrap:balance]">
+                              <p className="text-gray-300 text-sm leading-relaxed">
                                 {translate(item.description)}
                               </p>
                             </div>
@@ -291,21 +291,19 @@ export default function PressKit() {
                   <span className="text-[#D4A373] font-semibold text-xl">{translate("Contact Presse")}</span>
                 </div>
                 <p className="text-gray-300">
-                  {english ? "Press information and interview\u00a0requests." : "Informations presse et demandes\u00a0d’interview."}
+                  {english ? "Press information and interview requests." : "Informations presse et demandes d’interview."}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
                 {/* Contact Info */}
                 <div className="w-full min-w-0 space-y-3 lg:space-y-6">
-                  <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors duration-300">
-                    <div className="text-2xl">✉️</div>
-                    <div className="min-w-0">
-                      <p className="text-[#D4A373] font-semibold">Email</p>
-                      <a href={`mailto:${contactInfo.email}`} className="text-white hover:text-[#D4A373] transition-colors">
-                        <EmailAddress address={contactInfo.email} />
-                      </a>
-                    </div>
+                  <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 p-3 sm:p-4 lg:gap-x-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors duration-300">
+                    <div className="text-2xl lg:row-span-2">✉️</div>
+                    <p className="text-[#D4A373] font-semibold">Email</p>
+                    <a href={`mailto:${contactInfo.email}`} className="col-span-2 min-w-0 lg:col-span-1 text-[clamp(0.8125rem,3.8vw,1rem)] text-white hover:text-[#D4A373] transition-colors">
+                      <EmailAddress address={contactInfo.email} />
+                    </a>
                   </div>
 
                   <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors duration-300">

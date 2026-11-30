@@ -230,7 +230,7 @@ export default function Contact() {
             <h1 className="text-5xl md:text-7xl font-bold py-2 lg:py-4 mb-4 lg:mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
               {translate("Contactez-Nous")}
             </h1>
-            <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg lg:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
               {english ? "Tell us about your design, digital communications or media project." : "Parlons de votre projet de design, de communication digitale ou de création de contenu."}
             </p>
           </div>
@@ -427,14 +427,12 @@ export default function Contact() {
               <div className="bg-white/5 backdrop-blur-lg rounded-3xl p-4 sm:p-8 border border-white/10">
                 <h3 className="text-2xl font-bold text-[#D4A373] mb-6">{translate("Nos Coordonnées")}</h3>
                 <div className="space-y-4">
-                  <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
-                    <div className="text-2xl">✉️</div>
-                    <div className="min-w-0">
-                      <p className="text-[#D4A373] font-semibold">Email</p>
-                      <a href={`mailto:${contactInfo.email}`} className="text-white [overflow-wrap:anywhere] hover:text-[#D4A373] transition-colors">
-                        <EmailAddress address={contactInfo.email} />
-                      </a>
-                    </div>
+                  <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 p-3 sm:p-4 lg:gap-x-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
+                    <div className="text-2xl lg:row-span-2">✉️</div>
+                    <p className="text-[#D4A373] font-semibold">Email</p>
+                    <a href={`mailto:${contactInfo.email}`} className="col-span-2 min-w-0 lg:col-span-1 text-[clamp(0.8125rem,3.8vw,1rem)] text-white [overflow-wrap:anywhere] hover:text-[#D4A373] transition-colors">
+                      <EmailAddress address={contactInfo.email} />
+                    </a>
                   </div>
 
                   <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
