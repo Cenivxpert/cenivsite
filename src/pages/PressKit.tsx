@@ -154,7 +154,6 @@ const englishCopy: Record<string, string> = {
   "Collection complète : équipe, behind-the-scenes, événements": "Team, behind-the-scenes and event media",
   "Espace Presse": "Press room",
   "Dossier de Presse": "Press kit",
-  "Fondé le 10 mars 2025 à Marrakech": "Founded on 10 March 2025 in Marrakech",
   "Ressources disponibles": "Available resources",
   "Contact Presse": "Press enquiries",
   "Téléphone": "Phone",
@@ -179,31 +178,32 @@ export default function PressKit() {
       <Navbar />
 
       <div className="min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
-        <div className="container mx-auto px-4 py-20">
+        <div className="container mx-auto px-4 py-10 sm:py-14 lg:py-20">
           
           {/* Header Hero Section */}
-          <div className="text-center mb-16 animate-fade-in-up">
+          <div className="text-center mb-10 lg:mb-16 animate-fade-in-up">
             <div className="inline-flex items-center gap-3 mb-6 px-6 py-3 bg-white/5 backdrop-blur-lg rounded-full border border-white/10">
               <span className="text-2xl">📰</span>
               <span className="text-[#D4A373] font-semibold">{translate("Espace Presse")}</span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold py-4 mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
+            <h1 className="text-5xl md:text-7xl font-bold py-2 lg:py-4 mb-4 lg:mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
               {translate("Dossier de Presse")}
             </h1>
-            <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg lg:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
               {english ? "Find press materials for CENIV, a media and creative platform for the African diaspora." : "Retrouvez les ressources presse de CENIV, une plateforme média et créative pour la diaspora africaine."} 
-              <br />
-              <span className="text-[#D4A373]">{translate("Fondé le 10 mars 2025 à Marrakech")}</span>
+            </p>
+            <p className="mt-2 text-sm sm:text-base lg:text-xl text-[#D4A373]">
+              {english ? "Founded on 10 March 2025 in\u00a0Marrakech" : "Fondé le 10 mars 2025 à\u00a0Marrakech"}
             </p>
           </div>
 
           {/* Resources Grid */}
-          <div className="max-w-7xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold text-center mb-12 text-[#D4A373]">
+          <div className="max-w-7xl mx-auto mb-10 lg:mb-16">
+            <h2 className="text-3xl font-bold text-center mb-6 lg:mb-12 text-[#D4A373]">
               {translate("Ressources disponibles")}
             </h2>
             
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
               {pressResources.map((category, categoryIdx) => (
                 <div
                   key={category.category}
@@ -291,13 +291,13 @@ export default function PressKit() {
                   <span className="text-[#D4A373] font-semibold text-xl">{translate("Contact Presse")}</span>
                 </div>
                 <p className="text-gray-300">
-                  {english ? "For press information or interview requests." : "Pour toute demande d’information ou d’interview."}
+                  {english ? "Press information and interview\u00a0requests." : "Informations presse et demandes\u00a0d’interview."}
                 </p>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-8 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
                 {/* Contact Info */}
-                <div className="space-y-6 -ml-4 md:ml-0 mx-auto md:mx-0 max-w-md md:max-w-none">
+                <div className="w-full min-w-0 space-y-3 lg:space-y-6">
                   <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors duration-300">
                     <div className="text-2xl">✉️</div>
                     <div className="min-w-0">
@@ -322,7 +322,7 @@ export default function PressKit() {
                     <div className="text-2xl">📍</div>
                     <div>
                       <p className="text-[#D4A373] font-semibold">{translate("Adresse")}</p>
-                      <p className="text-white">{contactInfo.address}</p>
+                      <p className="text-white">{english ? "Marrakech, Morocco" : contactInfo.address}</p>
                     </div>
                   </div>
 
@@ -339,8 +339,8 @@ export default function PressKit() {
                 </div>
 
                 {/* Social Networks */}
-                <div className="w-full min-w-0 max-w-md mx-auto lg:max-w-none">
-                  <h4 className="text-xl font-bold text-[#D4A373] mb-6 text-center">
+                <div className="w-full min-w-0">
+                  <h4 className="text-xl font-bold text-[#D4A373] mb-3 lg:mb-6 text-center">
                     {translate("Suivez-nous")}
                   </h4>
                   <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">

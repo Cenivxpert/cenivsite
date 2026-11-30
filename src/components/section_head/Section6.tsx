@@ -8,10 +8,10 @@ export default function Section6() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative w-full lg:min-h-screen flex items-center justify-center overflow-hidden">
 
       {/* Content */}
-      <div className="relative z-20 w-full container mx-auto px-4 py-20">
+      <div className="relative z-20 w-full container mx-auto px-4 py-10 sm:py-14 lg:py-20">
         <div className="flex flex-col items-center content-wrapper px-0 md:px-[12%]">
           {/* Title & Description */}
           <div className="title-wrapper mb-16 md:mb-12 flex flex-col items-center">

@@ -10,7 +10,7 @@ export default function Section12() {
   const english = locale === "en";
 
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden py-20">
+    <section className="relative w-full lg:min-h-screen flex items-center justify-center overflow-hidden py-10 sm:py-14 lg:py-20">
 
       <div className="relative z-20 w-full container mx-auto px-4">
         {/* GRID - desktop: 2 cols, mobile 1 col */}

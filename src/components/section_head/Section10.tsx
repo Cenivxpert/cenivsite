@@ -35,10 +35,10 @@ export default function Section10() {
   const translate = (value: string) => english ? translations[value] ?? value : value;
 
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative w-full lg:min-h-screen flex items-center justify-center overflow-hidden">
 
       {/* Content */}
-      <div className="relative z-20 w-full container mx-auto px-4 py-20">
+      <div className="relative z-20 w-full container mx-auto px-4 py-10 sm:py-14 lg:py-20">
         <div className="row items-wrapper flex flex-col md:flex-row gap-8 mx-[-32px] justify-center">
           {cards.map((card, idx) => (
             <motion.div

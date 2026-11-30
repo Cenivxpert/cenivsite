@@ -219,15 +219,15 @@ export default function Contact() {
       <Navbar />
 
       <div className="min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
-        <div className="container mx-auto px-4 py-20">
+        <div className="container mx-auto px-4 py-10 sm:py-14 lg:py-20">
           
           {/* Header Hero Section */}
-          <div className="text-center mb-16 animate-fade-in-up">
+          <div className="text-center mb-10 lg:mb-16 animate-fade-in-up">
             <div className="inline-flex items-center gap-3 mb-6 px-6 py-3 bg-white/5 backdrop-blur-lg rounded-full border border-white/10">
               <span className="text-2xl">✉️</span>
               <span className="text-[#D4A373] font-semibold">Contact</span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold py-4 mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
+            <h1 className="text-5xl md:text-7xl font-bold py-2 lg:py-4 mb-4 lg:mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
               {translate("Contactez-Nous")}
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
@@ -236,7 +236,7 @@ export default function Contact() {
           </div>
 
           {/* Services rapides */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10 lg:mb-16">
             {services.map((service, index) => (
               <motion.div
                 key={service.name}

@@ -37,7 +37,7 @@ export default function Section13() {
   const translate = (value: string) => english ? translations[value] ?? value : value;
 
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden py-20">
+    <section className="relative w-full lg:min-h-screen flex items-center justify-center overflow-hidden py-10 sm:py-14 lg:py-20">
 
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4">

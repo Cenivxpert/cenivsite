@@ -165,10 +165,10 @@ export default function Branch() {
 
       {/* Hero Section */}
       <div className="min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
-        <div className="container mx-auto px-4 py-16">
+        <div className="container mx-auto px-4 py-10 sm:py-12 lg:py-16">
           {/* Header avec animation */}
-          <div className="text-center mb-16 animate-fade-in-up">
-            <h1 className="text-5xl md:text-7xl font-bold py-4 mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
+          <div className="text-center mb-10 lg:mb-16 animate-fade-in-up">
+            <h1 className="text-5xl md:text-7xl font-bold py-2 lg:py-4 mb-4 lg:mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
               {english ? "Our Activities" : "Nos activités"}
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
@@ -176,7 +176,7 @@ export default function Branch() {
             </p>
           </div>
 
-          <ul className="mx-auto mb-16 grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mx-auto mb-10 lg:mb-16 grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {activities.map(activity => (
               <li className="rounded-3xl border border-white/10 bg-white/5 p-6" key={activity.name}>
                 <h2 className="text-xl font-bold text-[#D4A373]">{activity.name}</h2>
