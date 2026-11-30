@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { useSiteLanguage } from "../hooks/useSiteLanguage";
 
 const chameleon = "/assets/ico/ceniv-pulse-chameleon.webp";
@@ -34,9 +35,6 @@ export default function Footer() {
     {
       title: english ? "Social media" : "Réseaux",
       links: [
-        ["YouTube", "https://www.youtube.com/@CENIV-Diaspora"],
-        ["LinkedIn", "https://www.linkedin.com/company/ceniv-design-digital-communication"],
-        ["Instagram", "https://www.instagram.com/ceniv_official/"],
         ["X · Ceniv News", "https://x.com/SethLolar"],
       ],
     },
@@ -64,7 +62,7 @@ export default function Footer() {
             <nav key={title} aria-label={title}>
               <h2 className="mb-2 text-sm font-semibold text-[#f3c495]">{title}</h2>
               <ul className="space-y-1">
-                {links.map(([label, href]) => <li key={href}><a className={linkStyle} href={href}>{label}</a></li>)}
+                {links.map(([label, href]) => <li key={href}>{href.startsWith("/") ? <Link className={linkStyle} to={href}>{label}</Link> : <a className={linkStyle} href={href}>{label}</a>}</li>)}
               </ul>
             </nav>
           ))}
@@ -74,7 +72,7 @@ export default function Footer() {
           <span>{english ? "Marrakech, Morocco" : "Marrakech, Maroc"}</span>
           <div className="flex items-center gap-2" aria-label={english ? "Language" : "Langue"}>
             {(["fr", "en"] as const).map((lang) => (
-              <a key={lang} href={languageUrl(lang)} lang={lang} aria-current={locale === lang ? "true" : undefined} onClick={() => changeLanguage(lang)} className={`rounded-full px-3 py-1 focus-visible:outline ${locale === lang ? "bg-white text-[#001822]" : "hover:bg-white/15"}`}>{lang.toUpperCase()}</a>
+              <Link key={lang} to={languageUrl(lang)} lang={lang} aria-current={locale === lang ? "true" : undefined} onClick={() => changeLanguage(lang)} className={`rounded-full px-3 py-1 focus-visible:outline ${locale === lang ? "bg-white text-[#001822]" : "hover:bg-white/15"}`}>{lang.toUpperCase()}</Link>
             ))}
           </div>
           <button type="button" className={`${linkStyle} md:ml-auto`} onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>
