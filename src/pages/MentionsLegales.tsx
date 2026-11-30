@@ -20,6 +20,7 @@ export default function MentionsLegales() {
           <div className="container mx-auto px-4">
             <Link 
               to={localizedPath("/")}
+              state={{ restoreHomeScroll: true }}
               className="inline-flex items-center gap-2 text-[#D4A373] hover:text-white transition-colors mb-8"
             >
               <FaArrowLeft />
