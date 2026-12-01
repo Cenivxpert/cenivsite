@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 
@@ -57,12 +58,12 @@ export default function Section3() {
               </p>
             </div>
             <div className="mbr-section-btn mt-2">
-              <a
+              <Link
                 className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition"
-                href={localizedPath('/contact')}
+                to={localizedPath('/contact')}
               >
                 {english ? "Contact us" : "Contactez-nous"}
-              </a>
+              </Link>
             </div>
           </motion.div>
         </div>
