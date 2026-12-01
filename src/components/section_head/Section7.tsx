@@ -197,7 +197,7 @@ export default function Section7() {
                 ))}
               </div>
               
-              <div className="mt-4 flex justify-center gap-4 xl:contents">
+              <div className="mt-4 hidden justify-center gap-4 md:flex xl:contents">
                 <button
                   className="xl:absolute xl:-left-48 xl:-bottom-32 w-14 h-14 bg-[#1D2200] text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition-all hover:scale-110 hover:bg-[#2a3300] z-10"
                   onClick={scrollPrev}
