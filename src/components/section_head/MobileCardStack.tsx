@@ -9,11 +9,12 @@ export default function MobileCardStack({ count, className, heading, children }:
   count: number;
   className: string;
   heading?: ReactNode;
-  children: (active: number) => ReactNode;
+  children: (active: number, stacked: boolean) => ReactNode;
 }) {
   const stage = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [entered, setEntered] = useState(false);
+  const [stacked, setStacked] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia(mobileStackQuery);
@@ -32,14 +33,18 @@ export default function MobileCardStack({ count, className, heading, children }:
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
+        setStacked(media.matches);
         if (!media.matches) {
+          delete element.dataset.exchanged;
           setEntered(false);
           setActive(0);
           return;
         }
         const distance = getDistance();
         setEntered(distance >= 0);
-        setActive(getIndex(distance));
+        const index = getIndex(distance);
+        if (index > 0) element.dataset.exchanged = "true";
+        setActive(index);
       });
     };
 
@@ -110,7 +115,7 @@ export default function MobileCardStack({ count, className, heading, children }:
     <div className="mobile-card-scroll">
       <div ref={stage} className="mobile-card-stage" data-entered={entered}>
         {heading}
-        <div className={className}>{children(active)}</div>
+        <div className={className}>{children(active, stacked)}</div>
       </div>
       <div className="mobile-card-scroll-space" aria-hidden="true" style={{ height: count * scrollStep }} />
     </div>

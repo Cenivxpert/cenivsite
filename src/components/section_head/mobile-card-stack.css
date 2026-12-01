@@ -48,22 +48,47 @@
   }
 
   .mobile-depth-stack {
+    --deck-back: translate3d(-1.6rem, -0.35rem, -80px) rotate(-5deg) scale(0.94);
+    --deck-front: translate3d(0, 0, 0);
+    --deck-duration: 640ms;
     perspective: 850px;
+    isolation: isolate;
   }
 
-  .mobile-card-stage[data-entered="true"] .mobile-depth-stack > .mobile-card[data-current="true"] .mobile-depth-card {
-    animation: mobile-depth-enter 300ms ease-out both;
+  .mobile-depth-stack > .mobile-card {
+    z-index: 2;
+    transition: z-index 0s 270ms;
   }
 
-  @keyframes mobile-depth-enter {
-    from {
-      opacity: 0;
-      transform: translate3d(-1.75rem, 0, -100px) scale(0.94);
-    }
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
+  .mobile-depth-stack > .mobile-card:not([data-current="true"]) {
+    visibility: visible;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .mobile-depth-stack > .mobile-card:not([data-current="true"]) .mobile-depth-card {
+    transform: var(--deck-back);
+    filter: brightness(0.72);
+  }
+
+  .mobile-card-stage[data-exchanged="true"] .mobile-depth-stack > .mobile-card[data-current="true"] .mobile-depth-card {
+    animation: mobile-deck-forward var(--deck-duration) ease-in-out both;
+  }
+
+  .mobile-card-stage[data-exchanged="true"] .mobile-depth-stack > .mobile-card:not([data-current="true"]) .mobile-depth-card {
+    animation: mobile-deck-backward var(--deck-duration) ease-in-out both;
+  }
+
+  @keyframes mobile-deck-forward {
+    0% { transform: var(--deck-back); filter: brightness(0.72); }
+    42% { transform: translate3d(-2.8rem, -0.65rem, -35px) rotate(-8deg) scale(0.96); filter: brightness(0.88); }
+    100% { transform: var(--deck-front); filter: brightness(1); }
+  }
+
+  @keyframes mobile-deck-backward {
+    0% { transform: var(--deck-front); filter: brightness(1); }
+    42% { transform: translate3d(1rem, 0.5rem, -25px) rotate(3deg) scale(0.98); filter: brightness(0.93); }
+    100% { transform: var(--deck-back); filter: brightness(0.72); }
   }
 
   @keyframes legal-title-reveal {

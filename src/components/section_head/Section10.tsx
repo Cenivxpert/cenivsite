@@ -41,10 +41,11 @@ export default function Section10() {
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4 py-10 sm:py-14 lg:py-20">
         <MobileCardStack count={cards.length} className="row items-wrapper mobile-card-stack mobile-depth-stack flex flex-col md:flex-row gap-8 mx-[-32px] justify-center">
-          {(active) => cards.map((card, idx) => (
+          {(active, stacked) => cards.map((card, idx) => (
             <motion.div
               key={card.link}
               data-current={idx === active}
+              aria-hidden={stacked && idx !== active ? true : undefined}
               className="item features-image mobile-card w-full md:w-1/2 px-8 md:px-4 mb-8 md:mb-0 flex"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
@@ -52,7 +53,7 @@ export default function Section10() {
             >
               <div
                 className="item-wrapper mobile-depth-card w-full flex flex-col justify-between h-full transition-all duration-300 border border-[#586102] bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] rounded-xl overflow-hidden shadow-lg hover:scale-[1.02] hover:shadow-2xl"
-                tabIndex={0}
+                tabIndex={stacked && idx !== active ? -1 : 0}
               >
                 <div className="item-content px-6 py-6 md:py-8 mb-0">
                   <h4 className="item-title font-serif text-white text-2xl md:text-3xl font-bold mb-2">
@@ -79,6 +80,7 @@ export default function Section10() {
                     <a
                       className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition w-full"
                       href={card.link}
+                      tabIndex={stacked && idx !== active ? -1 : undefined}
                     >
                       {translate(card.btn)}
                     </a>
