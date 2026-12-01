@@ -1,6 +1,7 @@
 // src/components/section_head/Section10.tsx
 
 import { motion } from "framer-motion";
+import MobileCardStack from "./MobileCardStack";
 
 const cards = [
   {
@@ -35,21 +36,22 @@ export default function Section10() {
   const translate = (value: string) => english ? translations[value] ?? value : value;
 
   return (
-    <section className="relative w-full lg:min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative w-full lg:min-h-screen flex items-center justify-center md:overflow-hidden">
 
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4 py-10 sm:py-14 lg:py-20">
-        <div className="row items-wrapper flex flex-col md:flex-row gap-8 mx-[-32px] justify-center">
-          {cards.map((card, idx) => (
+        <MobileCardStack count={cards.length} className="row items-wrapper mobile-card-stack mobile-depth-stack flex flex-col md:flex-row gap-8 mx-[-32px] justify-center">
+          {(active) => cards.map((card, idx) => (
             <motion.div
-              key={idx}
-              className="item features-image w-full md:w-1/2 px-8 md:px-4 mb-8 md:mb-0 flex"
+              key={card.link}
+              data-current={idx === active}
+              className="item features-image mobile-card w-full md:w-1/2 px-8 md:px-4 mb-8 md:mb-0 flex"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 * idx }}
             >
               <div
-                className="item-wrapper flex flex-col justify-between h-full transition-all duration-300 border border-[#586102] bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] rounded-xl overflow-hidden shadow-lg hover:scale-[1.02] hover:shadow-2xl"
+                className="item-wrapper mobile-depth-card w-full flex flex-col justify-between h-full transition-all duration-300 border border-[#586102] bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] rounded-xl overflow-hidden shadow-lg hover:scale-[1.02] hover:shadow-2xl"
                 tabIndex={0}
               >
                 <div className="item-content px-6 py-6 md:py-8 mb-0">
@@ -85,7 +87,7 @@ export default function Section10() {
               </div>
             </motion.div>
           ))}
-        </div>
+        </MobileCardStack>
       </div>
       {/* Responsive styles */}
       <style>{`

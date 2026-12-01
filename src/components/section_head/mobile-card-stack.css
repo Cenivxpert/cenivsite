@@ -17,7 +17,6 @@
     display: block;
     position: sticky;
     top: clamp(3rem, 10svh, 5rem);
-    background: #001822;
   }
 
   .mobile-card-stage .title-wrapper {
@@ -38,7 +37,6 @@
     grid-area: 1 / 1;
     margin: 0 !important;
     padding: 0.75rem 0;
-    background: #001822;
   }
 
   .mobile-card-stack > .mobile-card:not([data-current="true"]) {
@@ -47,6 +45,25 @@
   .mobile-card-stage[data-entered="true"] .mobile-card[data-current="true"] .legal-title-letter {
     animation: legal-title-reveal 0s step-end both;
     animation-delay: calc(var(--letter-index) * 22ms);
+  }
+
+  .mobile-depth-stack {
+    perspective: 850px;
+  }
+
+  .mobile-card-stage[data-entered="true"] .mobile-depth-stack > .mobile-card[data-current="true"] .mobile-depth-card {
+    animation: mobile-depth-enter 300ms ease-out both;
+  }
+
+  @keyframes mobile-depth-enter {
+    from {
+      opacity: 0;
+      transform: translate3d(-1.75rem, 0, -100px) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
   }
 
   @keyframes legal-title-reveal {

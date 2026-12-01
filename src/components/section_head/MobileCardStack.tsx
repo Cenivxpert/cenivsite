@@ -8,7 +8,7 @@ const swipeThreshold = 24;
 export default function MobileCardStack({ count, className, heading, children }: {
   count: number;
   className: string;
-  heading: ReactNode;
+  heading?: ReactNode;
   children: (active: number) => ReactNode;
 }) {
   const stage = useRef<HTMLDivElement>(null);
