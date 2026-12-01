@@ -1,5 +1,5 @@
 import './index.css'
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import { Helmet, HelmetProvider } from 'react-helmet-async'
 import { useSiteLanguage } from './hooks/useSiteLanguage'
@@ -77,7 +77,36 @@ function usePageScroll() {
   }, [key, pathname, hash, navigation, state])
 }
 
+function useDesktopScrollbar() {
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine) and (forced-colors: none)')
+    const root = document.documentElement
+    let timeout: number | undefined
+
+    const hide = () => {
+      window.clearTimeout(timeout)
+      root.classList.remove('is-page-scrollbar-visible')
+    }
+
+    const showOnScroll = () => {
+      if (!desktop.matches) return
+      window.clearTimeout(timeout)
+      root.classList.add('is-page-scrollbar-visible')
+      timeout = window.setTimeout(hide, 850)
+    }
+
+    window.addEventListener('scroll', showOnScroll, { passive: true })
+    desktop.addEventListener('change', hide)
+    return () => {
+      window.removeEventListener('scroll', showOnScroll)
+      desktop.removeEventListener('change', hide)
+      hide()
+    }
+  }, [])
+}
+
 export default function App() {
+  useDesktopScrollbar()
   usePageScroll()
   const { pathname } = useLocation()
   const { locale } = useSiteLanguage()
