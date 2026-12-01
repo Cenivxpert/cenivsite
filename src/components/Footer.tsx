@@ -80,6 +80,7 @@ export default function Footer() {
   return (
     <footer className="relative isolate border-t border-white/15 bg-[#001822] text-white">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,#0b6263_0%,transparent_62%),radial-gradient(ellipse_at_bottom_right,#9b603c_0%,transparent_55%)]" />
+      <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
       <div className="mx-auto max-w-7xl px-5 pt-9 sm:px-8 sm:pt-12">
         <div className="grid grid-cols-1 gap-x-5 gap-y-6 lg:grid-cols-3">
           {groups.map(({ title, links, social }, index) => (
@@ -132,7 +133,8 @@ export default function Footer() {
             if (open && event.key === "Escape") closePanel();
           }}
         >
-          <div id={panelId} hidden={!open} className="max-h-[calc(100dvh-6rem)] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-[#d4a373]/45 bg-[#092c37] p-5 shadow-2xl">
+          <div id={panelId} hidden={!open} className="relative isolate max-h-[calc(100dvh-6rem)] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-[#d4a373]/45 bg-[#092c37] p-5 shadow-2xl">
+            <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10 [--ceniv-grid-step:52px]" />
             <div className="mb-3 flex items-center justify-between gap-3">
               <h2 className="font-serif text-xl font-bold">{english ? "CENIV Agent" : "Agent CENIV"}</h2>
               <button type="button" ref={close} onClick={closePanel} aria-label={english ? "Close" : "Fermer"} className="grid h-11 w-11 place-items-center rounded-full text-2xl hover:bg-white/10 focus-visible:outline">×</button>
@@ -173,7 +175,8 @@ export default function Footer() {
               {english ? "Send request by email" : "Envoyer la demande par e-mail"}
             </a>
           </div>
-          <button type="button" ref={trigger} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={panelId} aria-label={english ? "CENIV Agent — call request" : "Agent CENIV — demande d’appel"} className="grid h-14 w-14 place-items-center rounded-full border border-[#d4a373] bg-[#123946] shadow-lg hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-16 sm:w-16">
+          <button type="button" ref={trigger} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={panelId} aria-label={english ? "CENIV Agent — call request" : "Agent CENIV — demande d’appel"} className="relative isolate grid h-14 w-14 place-items-center rounded-full border border-[#d4a373] bg-[#123946] shadow-lg hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-16 sm:w-16">
+            <span aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10 rounded-full [--ceniv-grid-step:22px]" />
             <img src={chameleon} alt="" width={50} height={50} className="h-12 w-12 object-contain" />
           </button>
         </div>,
