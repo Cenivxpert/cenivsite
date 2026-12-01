@@ -107,7 +107,7 @@ export default function Section11() {
 
   return (
     <section
-      className="activity-gallery w-full py-8 sm:py-12 lg:py-14"
+      className="activity-gallery relative isolate w-full py-8 sm:py-12 lg:py-14"
       aria-label={english ? "Gallery of CENIV activities" : "Galerie des activités CENIV"}
       onPointerDown={startDrag}
       onPointerMove={moveDrag}
@@ -132,6 +132,7 @@ export default function Section11() {
         if (event.key === "Escape") setSelected(null);
       }}
     >
+      <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
       <div ref={trackRef} className="activity-gallery__track" data-paused={selected !== null}>
         {[false, true].map((duplicate) => (
           <div className="activity-gallery__group" key={String(duplicate)} aria-hidden={duplicate || undefined}>

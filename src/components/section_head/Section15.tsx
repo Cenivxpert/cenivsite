@@ -49,6 +49,7 @@ export default function Section15() {
 
   return (
     <section className="relative isolate flex w-full items-center justify-center overflow-hidden bg-[#001822] py-8 md:py-16">
+      <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"

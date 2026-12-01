@@ -87,7 +87,8 @@ export default function Section17() {
   };
 
   return (
-    <section className="relative w-full py-10 md:py-12 xl:py-20 flex items-center justify-center overflow-hidden">
+    <section className="relative isolate w-full py-10 md:py-12 xl:py-20 flex items-center justify-center overflow-hidden">
+      <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4">
         <div className="row">
