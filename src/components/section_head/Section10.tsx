@@ -1,6 +1,7 @@
 // src/components/section_head/Section10.tsx
 
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import MobileCardStack from "./MobileCardStack";
 
 const cards = [
@@ -78,13 +79,13 @@ export default function Section10() {
                     />
                   </div>
                   <div className="mbr-section-btn absolute left-0 bottom-0 w-full px-6 py-6">
-                    <a
+                    <Link
                       className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition w-full"
-                      href={localizedPath(card.link)}
+                      to={localizedPath(card.link)}
                       tabIndex={stacked && idx !== active ? -1 : undefined}
                     >
                       {translate(card.btn)}
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>
