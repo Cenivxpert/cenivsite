@@ -45,11 +45,11 @@ export default function Section12() {
       <div aria-hidden="true" className="ceniv-stage-light pointer-events-none absolute inset-0 -z-10" />
       <div aria-hidden="true" className="ceniv-stage-light ceniv-stage-light-extra pointer-events-none absolute inset-0 -z-10" />
 
-      <div className="pointer-events-none relative z-20 w-full container mx-auto px-4">
+      <div className="relative w-full container mx-auto px-4">
         {/* GRID - desktop: 2 cols, mobile 1 col */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           {/* G A U C H E : Titre + Tabs + Texte */}
-          <div className="flex min-w-0 flex-col justify-start lg:pb-20">
+          <div className="flex min-w-0 flex-col justify-start">
             {/* Ligne horizontal : titre + onglets */}
 
               <motion.h2
@@ -75,11 +75,11 @@ export default function Section12() {
 
           </div>
           {/* D R O I T E : IMAGE */}
-          <div className="image-wrapper flex w-full items-start justify-start lg:-translate-x-[clamp(12px,2vw,32px)]">
+          <div className="image-wrapper relative -top-2 flex w-full items-start justify-start lg:-translate-x-[clamp(12px,2vw,32px)]">
             <motion.img
               src="https://r.mobirisesite.com/1844272/assets/images/photo-1470090606874-79e96ff4d3e3.jpeg"
               alt=""
-              className="pointer-events-auto aspect-[4/3] w-[90%] max-w-[560px] rounded-2xl object-cover shadow-lg lg:w-full"
+              className="aspect-[3/2] w-[90%] max-w-[560px] rounded-2xl object-cover shadow-lg lg:w-full"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.3 }}
@@ -88,7 +88,7 @@ export default function Section12() {
         </div>
       </div>
 
-      <nav aria-label={english ? "Official CENIV platforms" : "Plateformes officielles de CENIV"} className="ceniv-platforms relative z-10 -mt-6 w-full overflow-x-auto border-y border-white/15 bg-[#082630] lg:absolute lg:inset-x-0 lg:top-[65%] lg:mt-0">
+      <nav aria-label={english ? "Official CENIV platforms" : "Plateformes officielles de CENIV"} className="ceniv-platforms relative mt-4 w-full overflow-x-auto border-y border-white/15 bg-[#082630] lg:mt-5">
         <div className="ceniv-platform-track flex w-max">
           {[false, true].map((duplicate) => (
             <ul key={String(duplicate)} aria-hidden={duplicate || undefined} className={`w-max min-w-[100vw] shrink-0 items-center justify-around gap-4 px-2 py-2 ${duplicate ? "ceniv-platform-copy hidden" : "flex"}`}>
@@ -173,7 +173,6 @@ export default function Section12() {
         }
 
         .ceniv-platforms { scrollbar-width: none; }
-        .ceniv-platforms:has(a:focus-visible) { z-index: 30; }
         .ceniv-platforms::-webkit-scrollbar { display: none; }
 
         @keyframes ceniv-platform-scroll {
