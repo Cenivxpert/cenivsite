@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { FaXTwitter } from "react-icons/fa6";
 import { useSiteLanguage } from "../hooks/useSiteLanguage";
 
 const chameleon = "/assets/ico/ceniv-pulse-chameleon.webp";
@@ -35,10 +36,11 @@ export default function Footer() {
     },
     {
       title: english ? "Social media" : "Réseaux",
+      social: true,
       links: [
-        ["YouTube", "https://www.youtube.com/@CENIV-Diaspora"],
-        ["LinkedIn", "https://www.linkedin.com/company/ceniv-design-digital-communication"],
-        ["Instagram", "https://www.instagram.com/ceniv_official/"],
+        ["YouTube", "https://www.youtube.com/@CENIV-Diaspora", "/assets/ico/icone_réseaux/ico/youtube_logo.ico"],
+        ["LinkedIn", "https://www.linkedin.com/company/ceniv-design-digital-communication", "/assets/ico/icone_réseaux/ico/linkedin_logo.ico"],
+        ["Instagram", "https://www.instagram.com/ceniv_official/", "/assets/ico/icone_réseaux/ico/instagram_logo_icon_186894.ico"],
         ["X", "https://x.com/SethLolar"],
       ],
     },
@@ -62,11 +64,27 @@ export default function Footer() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,#0b6263_0%,transparent_62%),radial-gradient(ellipse_at_bottom_right,#9b603c_0%,transparent_55%)]" />
       <div className="mx-auto max-w-7xl px-5 pt-9 sm:px-8 sm:pt-12">
         <div className="grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-3">
-          {groups.map(({ title, links }) => (
+          {groups.map(({ title, links, social }) => (
             <nav key={title} aria-label={title}>
               <h2 className="mb-2 text-sm font-semibold text-[#f3c495]">{title}</h2>
-              <ul className="space-y-1">
-                {links.map(([label, href]) => <li key={href}>{href.startsWith("/") ? <Link className={linkStyle} to={href}>{label}</Link> : <a className={linkStyle} href={href}>{label}</a>}</li>)}
+              <ul className={social ? "flex flex-wrap gap-1 sm:gap-2" : "space-y-1"}>
+                {links.map(([label, href, icon]) => (
+                  <li key={href}>
+                    {social ? (
+                      <a href={href} aria-label={label} title={label} className="grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                        {icon ? (
+                          <img src={icon} alt="" width={28} height={28} className="h-7 w-7 object-contain" />
+                        ) : (
+                          <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-white text-black">
+                            <FaXTwitter className="h-4 w-4" />
+                          </span>
+                        )}
+                      </a>
+                    ) : (
+                      <Link className={linkStyle} to={href}>{label}</Link>
+                    )}
+                  </li>
+                ))}
               </ul>
             </nav>
           ))}
