@@ -8,7 +8,6 @@ import { activities } from "../data/activities";
 
 import Section2 from "./section_head/Section2";
 import Section3 from "./section_head/Section3";
-import Section5 from "./section_head/Section5";
 import Section7 from "./section_head/Section7";
 import Section10 from "./section_head/Section10";
 import Section11 from "./section_head/Section11";
@@ -226,7 +225,6 @@ export default function Header() {
       <Section2 />
       <Section3 />
       <Section12 />
-      <Section5 />
       <Section7 />
       <Section10 />
       <Section11 />
