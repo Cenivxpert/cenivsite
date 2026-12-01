@@ -5,11 +5,10 @@ const mobileStackQuery = "(max-width: 767px) and (min-height: 480px) and (prefer
 const scrollStep = 110;
 const swipeThreshold = 24;
 
-export default function MobileCardStack({ count, className, heading, pauseOnEntry = false, children }: {
+export default function MobileCardStack({ count, className, heading, children }: {
   count: number;
   className: string;
   heading?: ReactNode;
-  pauseOnEntry?: boolean;
   children: (active: number, stacked: boolean) => ReactNode;
 }) {
   const stage = useRef<HTMLDivElement>(null);
@@ -25,10 +24,13 @@ export default function MobileCardStack({ count, className, heading, pauseOnEntr
     let frame = 0;
     let lastDistance: number | undefined;
     let entryTimer: number | undefined;
+    let entryStop: number | undefined;
+    const scrollLength = count * scrollStep;
 
     const releaseEntry = () => {
       window.clearTimeout(entryTimer);
       entryTimer = undefined;
+      entryStop = undefined;
     };
     let gesture: { x: number; y: number; advanced: boolean } | null = null;
 
@@ -51,16 +53,22 @@ export default function MobileCardStack({ count, className, heading, pauseOnEntr
           return;
         }
         let distance = getDistance();
-        const justArrived = lastDistance !== undefined && lastDistance < -1 &&
+        const arrivingFromAbove = lastDistance !== undefined && lastDistance < -1 &&
           lastDistance >= -window.innerHeight && distance >= 0 &&
-          distance < count * scrollStep + element.offsetHeight;
-        if (pauseOnEntry && (justArrived || entryTimer !== undefined)) {
-          if (justArrived || Math.abs(distance - 1) > 1) {
-            releaseEntry();
+          distance < scrollLength + element.offsetHeight;
+        const arrivingFromBelow = lastDistance !== undefined && lastDistance > scrollLength + 1 &&
+          lastDistance <= scrollLength + window.innerHeight && distance <= scrollLength &&
+          distance > -element.offsetHeight;
+        const stop = entryStop ?? (arrivingFromAbove ? 1 : arrivingFromBelow ? scrollLength - 1 : undefined);
+
+        if (stop !== undefined) {
+          if (entryStop === undefined || Math.abs(distance - stop) > 1) {
+            window.clearTimeout(entryTimer);
+            entryStop = stop;
             entryTimer = window.setTimeout(releaseEntry, 180);
-            window.scrollBy({ top: 1 - distance, behavior: "instant" });
+            window.scrollBy({ top: stop - distance, behavior: "instant" });
           }
-          distance = 1;
+          distance = stop;
         }
         lastDistance = distance;
         setEntered(distance >= 0);
@@ -78,7 +86,7 @@ export default function MobileCardStack({ count, className, heading, pauseOnEntr
       finishSwipe();
       if (!media.matches || event.touches.length !== 1) return;
       const distance = getDistance();
-      if (distance < -1 || distance > count * scrollStep) return;
+      if (distance < -1 || distance > scrollLength) return;
       releaseEntry();
       const touch = event.touches[0];
       gesture = { x: touch.clientX, y: touch.clientY, advanced: false };
@@ -133,7 +141,7 @@ export default function MobileCardStack({ count, className, heading, pauseOnEntr
       window.removeEventListener("resize", scheduleUpdate);
       media.removeEventListener("change", scheduleUpdate);
     };
-  }, [count, pauseOnEntry]);
+  }, [count]);
 
   return (
     <div className="mobile-card-scroll">

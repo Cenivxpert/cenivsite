@@ -40,7 +40,7 @@ export default function Section10() {
 
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4 py-10 sm:py-14 lg:py-20">
-        <MobileCardStack count={cards.length} pauseOnEntry className="row items-wrapper mobile-card-stack mobile-depth-stack flex flex-col md:flex-row gap-8 mx-[-32px] justify-center">
+        <MobileCardStack count={cards.length} className="row items-wrapper mobile-card-stack mobile-depth-stack flex flex-col md:flex-row gap-8 mx-[-32px] justify-center">
           {(active, stacked) => cards.map((card, idx) => (
             <motion.div
               key={card.link}
