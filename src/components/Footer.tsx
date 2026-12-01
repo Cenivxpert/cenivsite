@@ -119,11 +119,11 @@ export default function Footer() {
             <button type="button" ref={close} onClick={closePanel} aria-label={english ? "Close" : "Fermer"} className="grid h-11 w-11 place-items-center rounded-full text-2xl hover:bg-white/10 focus-visible:outline">×</button>
           </div>
           <p className="text-sm leading-relaxed text-white/90">{english ? "Tell us about your project and share your availability by email." : "Parlez-nous de votre projet et indiquez vos disponibilités par e-mail."}</p>
-          <a href={callLink} className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#f3c495] px-4 py-2 text-center font-semibold text-[#001822] hover:bg-[#ffdab5] focus-visible:outline focus-visible:outline-offset-4">
+          <a href={callLink} className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#f3c495] px-4 py-2 text-center font-semibold text-[#001822] hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-offset-4">
             {english ? "Request a call" : "Demander un appel"}
           </a>
         </div>
-        <button type="button" ref={trigger} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={panelId} aria-label={english ? "CENIV Agent — call request" : "Agent CENIV — demande d’appel"} className="grid h-14 w-14 place-items-center rounded-full border border-[#d4a373] bg-[#123946] shadow-lg hover:bg-[#21505c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-16 sm:w-16">
+        <button type="button" ref={trigger} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={panelId} aria-label={english ? "CENIV Agent — call request" : "Agent CENIV — demande d’appel"} className="grid h-14 w-14 place-items-center rounded-full border border-[#d4a373] bg-[#123946] shadow-lg hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-16 sm:w-16">
           <img src={chameleon} alt="" width={50} height={50} className="h-12 w-12 object-contain" />
         </button>
       </div>
