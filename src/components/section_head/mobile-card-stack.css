@@ -50,14 +50,14 @@
   .mobile-depth-stack {
     --deck-back: translate3d(-1.6rem, -0.35rem, -80px) rotate(-5deg) scale(0.94);
     --deck-front: translate3d(0, 0, 0);
-    --deck-duration: 640ms;
+    --deck-duration: 1050ms;
     perspective: 850px;
     isolation: isolate;
   }
 
   .mobile-depth-stack > .mobile-card {
     z-index: 2;
-    transition: z-index 0s 270ms;
+    transition: z-index 0s calc(var(--deck-duration) * 0.42);
   }
 
   .mobile-depth-stack > .mobile-card:not([data-current="true"]) {
