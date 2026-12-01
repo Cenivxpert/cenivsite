@@ -131,25 +131,15 @@ export default function Section7() {
   };
 
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative w-full flex items-center justify-center overflow-hidden">
 
       {/* Content */}
-      <div className="relative z-20 w-full container mx-auto px-4 sm:px-8 xl:px-12 py-20">
+      <div className="relative z-20 w-full container mx-auto px-4 sm:px-8 xl:px-12 pt-5 sm:pt-8 lg:pt-12 pb-10 sm:pb-14 lg:pb-20">
         <div className="content-wrapper flex flex-col items-center">
           {/* Title & Description */}
-          <div className="title-wrapper mb-14 md:mb-12 flex flex-col items-center">
-            <div className="desc-wrapper w-full flex justify-center mb-4">
-              <motion.p
-                className="font-serif text-white text-base sm:text-lg lg:text-2xl text-center w-full max-w-2xl xl:w-1/2 mb-4"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
-              >
-                {english ? "Who we are" : "Notre ADN créatif"}
-              </motion.p>
-            </div>
+          <div className="title-wrapper mb-6 sm:mb-10 md:mb-12 flex flex-col items-center">
             <motion.h2
-              className="font-serif text-white text-4xl md:text-6xl font-bold mb-8 text-center"
+              className={`whitespace-nowrap text-center font-serif font-bold leading-tight text-white mb-4 md:mb-8 ${english ? "text-[clamp(0.875rem,4.3vw,3.75rem)]" : "text-[clamp(1rem,5.7vw,3.75rem)]"}`}
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
