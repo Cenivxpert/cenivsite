@@ -9,12 +9,13 @@ export default function MobileCardStack({ count, className, heading, children }:
   count: number;
   className: string;
   heading?: ReactNode;
-  children: (active: number, stacked: boolean) => ReactNode;
+  children: (active: number, stacked: boolean, previous: number) => ReactNode;
 }) {
   const stage = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [entered, setEntered] = useState(false);
   const [stacked, setStacked] = useState(false);
+  const [previous, setPrevious] = useState(-1);
 
   useEffect(() => {
     const media = window.matchMedia(mobileStackQuery);
@@ -22,6 +23,7 @@ export default function MobileCardStack({ count, className, heading, children }:
     const container = element?.parentElement;
     if (!element || !container) return;
     let frame = 0;
+    let currentIndex = 0;
     let lastDistance: number | undefined;
     let entryTimer: number | undefined;
     let entryStop: number | undefined;
@@ -49,6 +51,8 @@ export default function MobileCardStack({ count, className, heading, children }:
           lastDistance = undefined;
           delete element.dataset.exchanged;
           setEntered(false);
+          currentIndex = 0;
+          setPrevious(-1);
           setActive(0);
           return;
         }
@@ -73,8 +77,12 @@ export default function MobileCardStack({ count, className, heading, children }:
         lastDistance = distance;
         setEntered(distance >= 0);
         const index = getIndex(distance);
-        if (index > 0) element.dataset.exchanged = "true";
-        setActive(index);
+        if (index !== currentIndex) {
+          element.dataset.exchanged = "true";
+          setPrevious(currentIndex);
+          currentIndex = index;
+          setActive(index);
+        }
       });
     };
 
@@ -147,7 +155,7 @@ export default function MobileCardStack({ count, className, heading, children }:
     <div className="mobile-card-scroll">
       <div ref={stage} className="mobile-card-stage" data-entered={entered}>
         {heading}
-        <div className={className}>{children(active, stacked)}</div>
+        <div className={className}>{children(active, stacked, previous)}</div>
       </div>
       <div className="mobile-card-scroll-space" aria-hidden="true" style={{ height: count * scrollStep }} />
     </div>

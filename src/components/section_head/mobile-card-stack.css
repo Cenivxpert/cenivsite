@@ -71,11 +71,15 @@
     filter: brightness(0.72);
   }
 
+  .legal-card-stack > .mobile-card:not([data-current="true"]) :is(.item-content, .mbr-section-btn) {
+    visibility: hidden;
+  }
+
   .mobile-card-stage[data-exchanged="true"] .mobile-depth-stack > .mobile-card[data-current="true"] .mobile-depth-card {
     animation: mobile-deck-forward var(--deck-duration) ease-in-out both;
   }
 
-  .mobile-card-stage[data-exchanged="true"] .mobile-depth-stack > .mobile-card:not([data-current="true"]) .mobile-depth-card {
+  .mobile-card-stage[data-exchanged="true"] .mobile-depth-stack > .mobile-card[data-previous="true"] .mobile-depth-card {
     animation: mobile-deck-backward var(--deck-duration) ease-in-out both;
   }
 

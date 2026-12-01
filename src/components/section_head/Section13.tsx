@@ -44,7 +44,7 @@ export default function Section13() {
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4">
         {/* Title & Description */}
-        <MobileCardStack count={cards.length} className="row items-wrapper mobile-card-stack legal-card-stack flex flex-col md:flex-row gap-8 mx-[-32px] justify-center" heading={
+        <MobileCardStack count={cards.length} className="row items-wrapper mobile-card-stack mobile-depth-stack legal-card-stack flex flex-col md:flex-row gap-8 mx-[-32px] justify-center" heading={
         <div className="row">
           <div className="col-12">
             <div className="title-wrapper mb-16 md:mb-12 flex flex-col items-center">
@@ -70,16 +70,18 @@ export default function Section13() {
           </div>
         </div>
         }>
-          {(active) => cards.map((card, idx) => (
+          {(active, stacked, previous) => cards.map((card, idx) => (
             <motion.div
               key={idx}
               data-current={idx === active}
+              data-previous={idx === previous}
+              aria-hidden={stacked && idx !== active ? true : undefined}
               className="item features-image mobile-card w-full md:w-1/3 px-8 md:px-4 mb-8 md:mb-0 flex"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 * idx }}
             >
-              <div className="item-wrapper w-full h-full transition-all duration-300 flex flex-col justify-between">
+              <div className="item-wrapper mobile-depth-card w-full h-full transition-all duration-300 flex flex-col justify-between">
                 <div className="item-wrap flex flex-col h-full justify-between">
                   <div className="item-img relative">
                     <div className="image-wrap mb-8 md:mb-8">
@@ -117,7 +119,7 @@ export default function Section13() {
                     <a
                       className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-3 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition"
                       aria-label={`${translate(card.btn)} — ${translate(card.title)}`}
-                      href={card.link.startsWith("/") ? localizedPath(card.link) : card.link}
+                      tabIndex={stacked && idx !== active ? -1 : undefined} href={card.link.startsWith("/") ? localizedPath(card.link) : card.link}
                     >
                       {translate(card.btn)}
                     </a>

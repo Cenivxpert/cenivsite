@@ -70,7 +70,7 @@ export default function Section14() {
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4">
         {/* Title & Description */}
-        <MobileCardStack count={cards.length} className="row items-wrapper mobile-card-stack flex flex-col md:flex-row gap-2 md:gap-4 mx-[-32px] justify-center" heading={
+        <MobileCardStack count={cards.length} className="row items-wrapper mobile-card-stack mobile-depth-stack flex flex-col md:flex-row gap-2 md:gap-4 mx-[-32px] justify-center" heading={
         <div className="row">
           <div className="col-12">
             <div className="title-wrapper mb-8 md:mb-6 flex flex-col items-center">
@@ -97,24 +97,26 @@ export default function Section14() {
           </div>
         </div>
         }>
-          {(active) => cards.map((card, idx) => (
+          {(active, stacked, previous) => cards.map((card, idx) => (
             <motion.div
               key={idx}
               data-current={idx === active}
+              data-previous={idx === previous}
+              aria-hidden={stacked && idx !== active ? true : undefined}
               className="item features-without-image mobile-card w-full md:w-1/3 px-8 md:px-4 mb-8 md:mb-0 flex"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 * idx }}
             >
               <div
-                className="item-wrapper w-full border-2 border-transparent transition-all duration-300 flex flex-col rounded-3xl hover:border-[#D4A373] hover:bg-[#D4A373] focus:border-[#D4A373] focus:bg-[#D4A373]"
+                className="item-wrapper mobile-depth-card w-full border-2 border-transparent transition-all duration-300 flex flex-col rounded-3xl hover:border-[#D4A373] hover:bg-[#D4A373] focus:border-[#D4A373] focus:bg-[#D4A373]"
                 style={{ minHeight: '500px' }}
-                tabIndex={0}
+                tabIndex={stacked && idx !== active ? -1 : 0}
               >
                 <div className="item-wrap border border-[#586102] bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] flex flex-col overflow-hidden h-full rounded-3xl">
                   {/* Main Icon */}
                   <div className="icon-wrapper-main flex items-center justify-center bg-[#586102] h-[280px] rounded-t-3xl">
-                    <a href={card.link.startsWith("/") ? localizedPath(card.link) : card.link} aria-label={translate(card.title)} className="flex items-center justify-center">
+                    <a tabIndex={stacked && idx !== active ? -1 : undefined} href={card.link.startsWith("/") ? localizedPath(card.link) : card.link} aria-label={translate(card.title)} className="flex items-center justify-center">
                       <span style={{ fontSize: 132, color: card.mainIconColor }}>
                         {card.mainIcon}
                       </span>
@@ -131,7 +133,7 @@ export default function Section14() {
                     </div>
                     {/* Secondary Icon */}
                     <div className="icon-wrapper flex justify-end mt-auto">
-                      <a href={card.link.startsWith("/") ? localizedPath(card.link) : card.link} aria-label={translate(card.title)}>
+                      <a tabIndex={stacked && idx !== active ? -1 : undefined} href={card.link.startsWith("/") ? localizedPath(card.link) : card.link} aria-label={translate(card.title)}>
                         <span style={{ fontSize: 24, color: card.iconColor }}>
                           {card.icon}
                         </span>
