@@ -49,7 +49,7 @@ export default function Section12() {
         {/* GRID - desktop: 2 cols, mobile 1 col */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           {/* G A U C H E : Titre + Tabs + Texte */}
-          <div className="flex min-w-0 flex-col justify-start">
+          <div className="flex min-w-0 flex-col justify-start pl-3 pr-1 lg:pl-8 lg:pr-0">
             {/* Ligne horizontal : titre + onglets */}
 
               <motion.h2
@@ -75,7 +75,7 @@ export default function Section12() {
 
           </div>
           {/* D R O I T E : IMAGE */}
-          <div className="image-wrapper relative -top-2 flex w-full items-start justify-start lg:-translate-x-[clamp(12px,2vw,32px)]">
+          <div className="image-wrapper relative -top-2 flex w-full items-start justify-center lg:justify-start">
             <motion.img
               src="https://r.mobirisesite.com/1844272/assets/images/photo-1470090606874-79e96ff4d3e3.jpeg"
               alt=""
