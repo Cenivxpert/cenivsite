@@ -1,6 +1,8 @@
 .activity-gallery {
   --gallery-gap: clamp(0.75rem, 1.3vw, 1.25rem);
   overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
 }
 
 .activity-gallery__track,
@@ -19,6 +21,7 @@
 }
 
 .activity-gallery__track[data-paused="true"],
+.activity-gallery[data-pointer-down="true"] .activity-gallery__track,
 .activity-gallery:has(.activity-gallery__card:focus-visible) .activity-gallery__track {
   animation-play-state: paused;
 }
@@ -35,6 +38,11 @@
   background: #07151d;
   text-align: start;
   color: white;
+  cursor: grab;
+}
+
+.activity-gallery[data-dragging="true"] .activity-gallery__card {
+  cursor: grabbing;
 }
 
 .activity-gallery__card img {
@@ -67,7 +75,7 @@
   line-height: 1.35;
 }
 
-.activity-gallery__card:focus-visible .activity-gallery__caption,
+.activity-gallery:not([data-dragging="true"]) .activity-gallery__card:focus-visible .activity-gallery__caption,
 .activity-gallery__card[aria-expanded="true"] .activity-gallery__caption {
   display: block;
 }
@@ -77,7 +85,7 @@
     animation-play-state: paused;
   }
 
-  .activity-gallery__card:hover .activity-gallery__caption {
+  .activity-gallery:not([data-dragging="true"]) .activity-gallery__card:hover .activity-gallery__caption {
     display: block;
   }
 }

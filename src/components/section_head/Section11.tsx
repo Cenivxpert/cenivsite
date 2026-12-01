@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 import "./Section11.css";
 
@@ -35,16 +35,96 @@ function shuffleScenes() {
   return order;
 }
 
+type GalleryDrag = {
+  id: number;
+  x: number;
+  y: number;
+  lastX: number;
+  moved: boolean;
+};
+
 export default function Section11() {
   const { locale } = useSiteLanguage();
   const [order] = useState(shuffleScenes);
   const [selected, setSelected] = useState<string | null>(null);
   const english = locale === "en";
+  const trackRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<GalleryDrag | null>(null);
+  const suppressClick = useRef(false);
+
+  function startDrag(event: PointerEvent<HTMLElement>) {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag.current = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      lastX: event.clientX,
+      moved: false,
+    };
+    suppressClick.current = false;
+    event.currentTarget.dataset.pointerDown = "true";
+  }
+
+  function finishDrag(event: PointerEvent<HTMLElement>) {
+    if (drag.current?.id !== event.pointerId) return;
+    drag.current = null;
+    delete event.currentTarget.dataset.pointerDown;
+    delete event.currentTarget.dataset.dragging;
+  }
+
+  function moveDrag(event: PointerEvent<HTMLElement>) {
+    const gesture = drag.current;
+    const track = trackRef.current;
+    if (!gesture || gesture.id !== event.pointerId || !track) return;
+
+    if (!gesture.moved) {
+      const horizontal = Math.abs(event.clientX - gesture.x);
+      const vertical = Math.abs(event.clientY - gesture.y);
+      if (vertical > 7 && vertical >= horizontal) {
+        finishDrag(event);
+        return;
+      }
+      if (horizontal < 7) return;
+      gesture.moved = true;
+      suppressClick.current = true;
+      event.currentTarget.dataset.dragging = "true";
+      event.currentTarget.setPointerCapture(event.pointerId);
+      setSelected(null);
+    }
+
+    const delta = event.clientX - gesture.lastX;
+    gesture.lastX = event.clientX;
+    const [animation] = track.getAnimations();
+    const duration = animation?.effect?.getTiming().duration;
+    if (animation && typeof duration === "number" && typeof animation.currentTime === "number") {
+      const distance = track.getBoundingClientRect().width / 2;
+      const time = animation.currentTime - delta * duration / distance;
+      animation.currentTime = ((time % duration) + duration) % duration;
+    } else {
+      event.currentTarget.scrollLeft -= delta;
+    }
+  }
 
   return (
     <section
       className="activity-gallery w-full py-8 sm:py-12 lg:py-14"
       aria-label={english ? "Gallery of CENIV activities" : "Galerie des activités CENIV"}
+      onPointerDown={startDrag}
+      onPointerMove={moveDrag}
+      onPointerUp={finishDrag}
+      onPointerCancel={finishDrag}
+      onLostPointerCapture={(event) => {
+        if (event.target === event.currentTarget) finishDrag(event);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse" && !drag.current?.moved) finishDrag(event);
+      }}
+      onClickCapture={(event) => {
+        if (suppressClick.current && event.detail !== 0) {
+          suppressClick.current = false;
+          event.stopPropagation();
+        }
+      }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setSelected(null);
       }}
@@ -52,7 +132,7 @@ export default function Section11() {
         if (event.key === "Escape") setSelected(null);
       }}
     >
-      <div className="activity-gallery__track" data-paused={selected !== null}>
+      <div ref={trackRef} className="activity-gallery__track" data-paused={selected !== null}>
         {[false, true].map((duplicate) => (
           <div className="activity-gallery__group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
             {order.map(([slug, activity, french, englishCaption], index) => {
@@ -69,7 +149,7 @@ export default function Section11() {
                   aria-expanded={selected === slug}
                   onClick={() => setSelected((current) => current === slug ? null : slug)}
                 >
-                  <img src={`/activity-gallery/${slug}.webp`} alt="" width="1200" height="675"
+                  <img src={`/activity-gallery/${slug}.webp`} alt="" draggable={false} width="1200" height="675"
                     loading={index < 4 && !duplicate ? "eager" : "lazy"} decoding="async" />
                   <span className="activity-gallery__text">
                     <strong style={{ color }}>{name}</strong>
