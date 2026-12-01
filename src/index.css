@@ -50,3 +50,27 @@ body {
   background-image: repeating-linear-gradient(52deg, transparent 0 82px, #87ceca18 83px, transparent 84px), repeating-linear-gradient(-52deg, transparent 0 82px, #87ceca18 83px, transparent 84px);
   mask-image: radial-gradient(ellipse at 45% 35%, black, transparent 78%);
 }
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  html.is-page-scrollbar-visible {
+    scrollbar-color: #d4a37380 transparent;
+  }
+
+  html::-webkit-scrollbar {
+    width: 2px;
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 999px;
+  }
+
+  html.is-page-scrollbar-visible::-webkit-scrollbar-thumb {
+    background: #d4a37380;
+  }
+}
