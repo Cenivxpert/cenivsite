@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import MobileCardStack from "./MobileCardStack";
 
 const cards = [
@@ -116,13 +117,13 @@ export default function Section13() {
                     </div>
                   </div>
                   <div className="mbr-section-btn flex justify-center mt-2 mb-4">
-                    <a
+                    <Link
                       className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-3 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition"
                       aria-label={`${translate(card.btn)} — ${translate(card.title)}`}
-                      tabIndex={stacked && idx !== active ? -1 : undefined} href={card.link.startsWith("/") ? localizedPath(card.link) : card.link}
+                      tabIndex={stacked && idx !== active ? -1 : undefined} to={localizedPath(card.link)}
                     >
                       {translate(card.btn)}
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>
