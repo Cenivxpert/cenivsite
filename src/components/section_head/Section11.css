@@ -1,0 +1,111 @@
+.activity-gallery {
+  --gallery-gap: clamp(0.75rem, 1.3vw, 1.25rem);
+  overflow: hidden;
+}
+
+.activity-gallery__track,
+.activity-gallery__group {
+  display: flex;
+  width: max-content;
+}
+
+.activity-gallery__track {
+  animation: activity-gallery-scroll 145s linear infinite;
+}
+
+.activity-gallery__group {
+  gap: var(--gallery-gap);
+  padding-inline-end: var(--gallery-gap);
+}
+
+.activity-gallery__track[data-paused="true"],
+.activity-gallery:has(.activity-gallery__card:focus-visible) .activity-gallery__track {
+  animation-play-state: paused;
+}
+
+.activity-gallery__card {
+  position: relative;
+  flex: none;
+  display: block;
+  width: clamp(19rem, 35vw, 38rem);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid #ffffff26;
+  border-radius: 0.75rem;
+  background: #07151d;
+  text-align: start;
+  color: white;
+}
+
+.activity-gallery__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.activity-gallery__card:focus-visible {
+  outline: 2px solid #d4a373;
+  outline-offset: -3px;
+}
+
+.activity-gallery__text {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 0.3rem;
+  padding: 1.25rem 0.9rem 0.8rem;
+  background: linear-gradient(transparent, #07151df5 35%);
+}
+
+.activity-gallery__text strong {
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+}
+
+.activity-gallery__caption {
+  display: none;
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  line-height: 1.35;
+}
+
+.activity-gallery__card:focus-visible .activity-gallery__caption,
+.activity-gallery__card[aria-expanded="true"] .activity-gallery__caption {
+  display: block;
+}
+
+@media (hover: hover) {
+  .activity-gallery:hover .activity-gallery__track {
+    animation-play-state: paused;
+  }
+
+  .activity-gallery__card:hover .activity-gallery__caption {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .activity-gallery__card {
+    width: 77vw;
+  }
+
+  .activity-gallery__track {
+    animation-duration: 170s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-gallery {
+    overflow-x: auto;
+  }
+
+  .activity-gallery__track {
+    animation: none;
+  }
+
+  .activity-gallery__group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@keyframes activity-gallery-scroll {
+  to { transform: translateX(-50%); }
+}

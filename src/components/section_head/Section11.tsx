@@ -1,91 +1,88 @@
-// src/components/section_head/Section11.tsx
+import { useState } from "react";
+import { useSiteLanguage } from "../../hooks/useSiteLanguage";
+import "./Section11.css";
 
-import { useEffect, useRef } from "react";
+const activities = {
+  blog: { name: "Ceniv Blog", color: "#a785ff" },
+  news: { name: "Ceniv News", color: "#e8b755" },
+  edition: { name: "Ceniv Édition", color: "#8cc4a2" },
+  tv: { name: "CENIV TV", color: "#ff819f" },
+  albeta: { name: "Ceniv Albeta Design", color: "#70caff" },
+  pulse: { name: "Ceniv Pulse", color: "#a3a4ff" },
+};
 
-const images = [
-  "https://r.mobirisesite.com/1844272/assets/images/photo-1686769606431-63acc87f9a41.jpeg",
-  "https://r.mobirisesite.com/1844272/assets/images/photo-1658483497492-7b87fdcdcedb.jpeg",
-  "https://r.mobirisesite.com/1844272/assets/images/photo-1691786320721-1f0832e97c42.jpeg",
-  "https://r.mobirisesite.com/1844272/assets/images/photo-1739732119808-0aeef88d14d9.jpeg"
-];
+const scenes = [
+  ["blog-etudes", "blog", "Une étudiante prépare son dossier pour partir étudier à l’étranger.", "A student prepares her application to study abroad."],
+  ["blog-entreprendre", "blog", "Une entrepreneure malgache prépare le lancement de son activité.", "A Malagasy entrepreneur prepares to launch her business."],
+  ["news-marrakech", "news", "Reportage de terrain dans un marché de Marrakech pour Ceniv News sur Facebook.", "Field reporting at a Marrakech market for Ceniv News on Facebook."],
+  ["news-bourses", "news", "Vérification des sources sur des bourses en Irlande et à Singapour pour Ceniv News sur X.", "Fact-checking scholarship sources for Ireland and Singapore for Ceniv News on X."],
+  ["edition-sejour", "edition", "Un couple prépare son séjour à Marrakech avec un guide numérique de Ceniv Édition.", "A couple plans their Marrakech stay with a Ceniv Édition digital guide."],
+  ["edition-recherche", "edition", "Échange avec une voyageuse japonaise pour documenter un guide sur Marrakech.", "An interview with a Japanese traveler to research a guide to Marrakech."],
+  ["tv-plateau", "tv", "Un entretien filmé sur le plateau de CENIV TV.", "An interview filmed in the CENIV TV studio."],
+  ["tv-montage", "tv", "Les coulisses du montage d’une émission de CENIV TV.", "Behind the scenes of editing a CENIV TV show."],
+  ["albeta-croquis", "albeta", "Reconstitution du travail de croquis pour le logo MySuku.", "A recreation of the sketching process for the MySuku logo."],
+  ["albeta-supports", "albeta", "L’identité MySuku déclinée sur des affiches, des sacs de livraison et des vêtements.", "MySuku’s visual identity applied to posters, delivery bags and apparel."],
+  ["pulse-orchid", "pulse", "Scène fictive à Marrakech. L’équipe présente à Mohamed Dekkak une analyse de publications immobilières avec Ceniv Pulse.", "Fictional scene in Marrakech. The team shows Mohamed Dekkak how Ceniv Pulse analyzes real estate posts."],
+  ["pulse-valex", "pulse", "Scène fictive à Rabat. L’équipe prépare un calendrier éditorial avec Ceniv Pulse en présence d’Ali Ouziame.", "Fictional scene in Rabat. The team prepares an editorial calendar with Ceniv Pulse alongside Ali Ouziame."],
+] as const;
+
+function shuffleScenes() {
+  const order = [...scenes];
+  for (let index = order.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [order[index], order[other]] = [order[other], order[index]];
+  }
+  return order;
+}
 
 export default function Section11() {
-  // Animation défilement horizontal
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let animFrame: number;
-    let position = 0; // Position initiale
-    const animate = () => {
-      if (trackRef.current) {
-        position -= 1; // Vitesse du scroll
-        const containerWidth = trackRef.current.scrollWidth / 2; // Moitié car on duplique
-        if (position <= -containerWidth) {
-          position = 0; // Reboucle quand on atteint la moitié
-        }
-        trackRef.current.style.transform = `translate3d(${position}px, 0px, 0px)`;
-      }
-      animFrame = requestAnimationFrame(animate);
-    };
-    animate();
-    return () => cancelAnimationFrame(animFrame);
-  }, []);
+  const { locale } = useSiteLanguage();
+  const [order] = useState(shuffleScenes);
+  const [selected, setSelected] = useState<string | null>(null);
+  const english = locale === "en";
 
   return (
-    <section className="relative w-full flex items-center justify-center overflow-hidden py-8 sm:py-12 lg:py-14">
-      <div className="container-fluid gallery-wrapper relative z-20 overflow-hidden">
-        <div className="row justify-center">
-          <div className="col-12 content-head mx-auto max-w-[800px]">
-            <div className="mbr-section-head">
-            </div>
+    <section
+      className="activity-gallery w-full py-8 sm:py-12 lg:py-14"
+      aria-label={english ? "Gallery of CENIV activities" : "Galerie des activités CENIV"}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setSelected(null);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setSelected(null);
+      }}
+    >
+      <div className="activity-gallery__track" data-paused={selected !== null}>
+        {[false, true].map((duplicate) => (
+          <div className="activity-gallery__group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
+            {order.map(([slug, activity, french, englishCaption], index) => {
+              const { name, color } = activities[activity];
+              const caption = english ? englishCaption : french;
+              return (
+                <button
+                  key={slug}
+                  type="button"
+                  tabIndex={duplicate ? -1 : undefined}
+                  className="activity-gallery__card"
+                  aria-label={name}
+                  aria-describedby={duplicate ? undefined : `activity-gallery-${slug}`}
+                  aria-expanded={selected === slug}
+                  onClick={() => setSelected((current) => current === slug ? null : slug)}
+                >
+                  <img src={`/activity-gallery/${slug}.webp`} alt="" width="1200" height="675"
+                    loading={index < 4 && !duplicate ? "eager" : "lazy"} decoding="async" />
+                  <span className="activity-gallery__text">
+                    <strong style={{ color }}>{name}</strong>
+                    <span className="activity-gallery__caption" id={duplicate ? undefined : `activity-gallery-${slug}`}>
+                      {caption}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
-        </div>
-        <div className="grid-container overflow-hidden">
-          <div
-            className="grid-container-3 moving-left flex gap-1"
-            ref={trackRef}
-            style={{
-              willChange: "transform"
-            }}
-          >
-            {[...images, ...images].map((src, idx) => (
-              <div className="grid-item" key={idx}>
-                <img
-                  src={src}
-                  alt={`Gallery ${(idx % images.length) + 1}`}
-                  className="rounded-lg border-2 border-transparent transition-all duration-300 object-cover"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
-      {/* Responsive styles */}
-      <style>{`
-        .gallery-wrapper { overflow: hidden; }
-        .grid-container { display: flex; width: 200vw; }
-        .grid-container-3 { display: flex; gap: 1rem; }
-        .grid-item { flex-shrink: 0; }
-        .grid-item img { 
-          width: 30vw; 
-          height: 480px; 
-          object-fit: cover; 
-        }
-        /* Desktop intermédiaire */
-        @media (max-width: 1200px) and (min-width: 993px) {
-          .grid-item img { height: 400px; width: 34vw; }
-        }
-        
-        /* Tablette uniquement */
-        @media (min-width: 768px) and (max-width: 992px) {
-          .grid-item img { height: 350px; width: 35vw; }
-        }
-        
-        /* Mobile spécifique */
-        @media (max-width: 767px) {
-          .grid-item img { height: 200px; width: 40vw; }
-        }
-      `}</style>
     </section>
   );
 }
