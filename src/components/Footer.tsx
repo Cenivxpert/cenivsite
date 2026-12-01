@@ -11,6 +11,9 @@ export default function Footer() {
   const { locale, localizedPath, languageUrl, changeLanguage } = useSiteLanguage();
   const english = locale === "en";
   const [open, setOpen] = useState(false);
+  const [selectedDay, setSelectedDay] = useState(0);
+  const [time, setTime] = useState("");
+  const [topic, setTopic] = useState("");
   const panelId = useId();
   const trigger = useRef<HTMLButtonElement>(null);
   const close = useRef<HTMLButtonElement>(null);
@@ -54,11 +57,25 @@ export default function Footer() {
     },
   ];
 
-  const subject = english ? "Call request for CENIV" : "Demande d’appel avec CENIV";
+  const now = new Date();
+  const days = Array.from({ length: 5 }, (_, offset) =>
+    new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, 12),
+  );
+  const day = days[selectedDay];
+  const dateLabel = new Intl.DateTimeFormat(locale, { dateStyle: "full" });
+  const weekdayLabel = new Intl.DateTimeFormat(locale, { weekday: "short" });
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const [hours, minutes] = time.split(":").map(Number);
+  const proposedDate = new Date(day);
+  proposedDate.setHours(hours, minutes, 0, 0);
+  const validTime = time !== "" && proposedDate > now;
+  const subject = english ? "15-minute call request for CENIV" : "Demande d’appel de 15 minutes avec CENIV";
   const emailBody = english
-    ? "Hello CENIV,\n\nI'd like to arrange a call. Here is what I'd like to discuss and when I'm available:\n\n"
-    : "Bonjour CENIV,\n\nJe souhaite convenir d’un appel. Voici le sujet de mon projet et mes disponibilités :\n\n";
-  const callLink = `mailto:cenivxpert.mk96@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+    ? `Hello CENIV,\n\nI’d like to request a 15-minute call.\n\nProposed date: ${dateLabel.format(day)}\nTime: ${time} (${timeZone})\nProject or topic: ${topic.trim()}\n\nPlease let me know if this time works for you.\n\nThank you!`
+    : `Bonjour CENIV,\n\nJe souhaite proposer un appel de 15 minutes.\n\nDate proposée : ${dateLabel.format(day)}\nHeure : ${time} (${timeZone})\nProjet ou sujet : ${topic.trim()}\n\nPouvez-vous me confirmer si ce créneau vous convient ?\n\nMerci !`;
+  const callLink = validTime
+    ? `mailto:cenivxpert.mk96@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`
+    : undefined;
 
   return (
     <footer className="relative isolate border-t border-white/15 bg-[#001822] text-white">
@@ -120,9 +137,40 @@ export default function Footer() {
               <h2 className="font-serif text-xl font-bold">{english ? "CENIV Agent" : "Agent CENIV"}</h2>
               <button type="button" ref={close} onClick={closePanel} aria-label={english ? "Close" : "Fermer"} className="grid h-11 w-11 place-items-center rounded-full text-2xl hover:bg-white/10 focus-visible:outline">×</button>
             </div>
-            <p className="text-sm leading-relaxed text-white/90">{english ? "Tell us about your project and share your availability by email." : "Parlez-nous de votre projet et indiquez vos disponibilités par e-mail."}</p>
-            <a href={callLink} className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#f3c495] px-4 py-2 text-center font-semibold text-[#001822] hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-offset-4">
-              {english ? "Request a call" : "Demander un appel"}
+            <p className="text-sm leading-relaxed text-white/90">
+              {english ? "Propose a time for a 15-minute call. We’ll confirm by email." : "Proposez un créneau pour un appel de 15 minutes. Nous vous le confirmerons par e-mail."}
+            </p>
+            <fieldset className="mt-4">
+              <legend className="mb-2 text-sm font-semibold">{english ? "Choose a day" : "Choisir un jour"}</legend>
+              <div className="grid grid-cols-5 gap-1.5">
+                {days.map((date, index) => (
+                  <label key={index} className="min-w-0 cursor-pointer">
+                    <input className="peer sr-only" type="radio" name={panelId} checked={selectedDay === index}
+                      onChange={() => setSelectedDay(index)} aria-label={dateLabel.format(date)} />
+                    <span className="grid min-h-12 place-content-center gap-0.5 rounded-lg border border-white/20 text-center text-xs peer-checked:border-[#f3c495] peer-checked:bg-[#f3c495]/15 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-[#f3c495]">
+                      <span>{weekdayLabel.format(date)}</span>
+                      <strong className="text-sm">{date.getDate()}</strong>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <label className="mt-4 block text-sm font-semibold">
+              {english ? "Time" : "Heure"} <span className="font-normal text-white/75">({timeZone})</span>
+              <input type="time" value={time} onChange={(event) => setTime(event.target.value)}
+                className="mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-white/25 bg-[#001822] px-3 text-white [color-scheme:dark] focus-visible:outline focus-visible:outline-[#f3c495]" />
+            </label>
+            {time && !validTime && (
+              <p role="status" className="mt-1 text-xs text-[#f3c495]">{english ? "Choose a time in the future." : "Choisissez une heure à venir."}</p>
+            )}
+            <label className="mt-3 block text-sm font-semibold">
+              {english ? "Project or topic (optional)" : "Projet ou sujet (facultatif)"}
+              <input type="text" value={topic} maxLength={200} onChange={(event) => setTopic(event.target.value)}
+                className="mt-1 block min-h-11 w-full rounded-lg border border-white/25 bg-[#001822] px-3 text-white focus-visible:outline focus-visible:outline-[#f3c495]" />
+            </label>
+            <a href={callLink} aria-disabled={!callLink}
+              className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#f3c495] px-4 py-2 text-center font-semibold text-[#001822] hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-offset-4 aria-disabled:cursor-not-allowed aria-disabled:opacity-55">
+              {english ? "Send request by email" : "Envoyer la demande par e-mail"}
             </a>
           </div>
           <button type="button" ref={trigger} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={panelId} aria-label={english ? "CENIV Agent — call request" : "Agent CENIV — demande d’appel"} className="grid h-14 w-14 place-items-center rounded-full border border-[#d4a373] bg-[#123946] shadow-lg hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-16 sm:w-16">

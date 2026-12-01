@@ -85,13 +85,10 @@ export default function Section15() {
                 <div
                   className={`card bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-3xl mt-3 transition-all duration-300 ${open === idx ? "border-[#D4A373]" : ""}`}
                   key={idx}
-                  tabIndex={0}
-                  onFocus={() => setOpen(idx)}
-                  onBlur={() => setOpen(null)}
                 >
                   <div className="card-header bg-transparent border-none px-0">
                     <button
-                      className="panel-title flex justify-between items-center w-full px-0 py-3 focus:outline-none"
+                      className="panel-title flex justify-between items-center gap-3 w-full px-0 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A373]"
                       aria-expanded={open === idx}
                       aria-controls={`collapse${idx}`}
                       onClick={() => setOpen(open === idx ? null : idx)}
@@ -114,8 +111,8 @@ export default function Section15() {
                     id={`collapse${idx}`}
                     className={`panel-collapse noScroll transition-all duration-300 ${open === idx ? "block" : "hidden"}`}
                   >
-                    <div className="panel-body mt-4">
-                      <p className="panel-text font-serif text-white text-base md:text-lg mb-0">
+                    <div className="panel-body pt-2 pb-5 sm:pb-6">
+                      <p className="panel-text font-serif text-white text-base md:text-lg leading-relaxed mb-0">
                         {translate(item.answer)}
                       </p>
                     </div>
