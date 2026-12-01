@@ -149,7 +149,7 @@ export default function Section11() {
                   aria-expanded={selected === slug}
                   onClick={() => setSelected((current) => current === slug ? null : slug)}
                 >
-                  <img src={`/activity-gallery/${slug}.webp`} alt="" draggable={false} width="1200" height="675"
+                  <img src={`/activity-gallery/${slug}.webp`} alt="" draggable={false} width="1200" height={activity === "pulse" ? 900 : 675}
                     loading={index < 4 && !duplicate ? "eager" : "lazy"} decoding="async" />
                   <span className="activity-gallery__text">
                     <strong style={{ color }}>{name}</strong>
