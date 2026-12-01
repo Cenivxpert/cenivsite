@@ -131,7 +131,8 @@ export default function Section7() {
   };
 
   return (
-    <section className="relative w-full flex items-center justify-center overflow-hidden">
+    <section className="relative isolate w-full flex items-center justify-center overflow-hidden">
+      <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0" />
 
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4 sm:px-8 xl:px-12 pt-5 sm:pt-8 lg:pt-12 pb-10 sm:pb-14 lg:pb-20">

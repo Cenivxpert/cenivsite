@@ -112,10 +112,6 @@ export default function Section12() {
         </div>
       </nav>
       <style>{`
-        .ceniv-stage-grid {
-          background-image: repeating-linear-gradient(52deg, transparent 0 82px, #87ceca18 83px, transparent 84px), repeating-linear-gradient(-52deg, transparent 0 82px, #87ceca18 83px, transparent 84px);
-          mask-image: radial-gradient(ellipse at 45% 35%, black, transparent 78%);
-        }
         .ceniv-stage-light::before,
         .ceniv-stage-light::after {
           content: "";
