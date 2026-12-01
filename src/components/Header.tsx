@@ -13,7 +13,6 @@ import Section10 from "./section_head/Section10";
 import Section11 from "./section_head/Section11";
 import Section12 from "./section_head/Section12";
 import Section13 from "./section_head/Section13";
-import Section14 from "./section_head/Section14";
 import Section15 from "./section_head/Section15";
 import Section17 from "./section_head/Section17";
 import { useSiteLanguage } from "../hooks/useSiteLanguage";
@@ -229,7 +228,6 @@ export default function Header() {
       <Section10 />
       <Section11 />
       <Section13 />
-      <Section14 />
       <Section15 />
       <Section17 />
     </header>
