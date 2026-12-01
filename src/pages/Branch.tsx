@@ -232,7 +232,7 @@ export default function Branch() {
                         : english ? activity.en : activity.fr}
                     </p>
                     {activity.url ? (
-                      <a className="mt-5 inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#15172e] shadow-md hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href={activity.url}>
+                      <a className="mt-5 inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#15172e] shadow-md hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href={activity.url}>
                         <span aria-hidden="true" className="inline-grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#9DE7B1]/[0.35] text-base leading-none text-[#16452A] transition-colors duration-200 group-data-[in-view=true]/activity:bg-[#9DE7B1] group-hover/activity:bg-[#9DE7B1] group-focus-within/activity:bg-[#9DE7B1] group-active/activity:bg-[#9DE7B1] motion-reduce:transition-none">↗</span>
                         {english ? actionEn : actionFr}
                       </a>
@@ -279,7 +279,7 @@ export default function Branch() {
                       {branch.links && (
                         <div className="mb-5 flex flex-wrap gap-2">
                           {branch.links.map((link) => (
-                            <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-sm hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+                            <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-sm hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
                               <span aria-hidden="true">{link.icon}</span>
                               {link.name}
                             </a>
