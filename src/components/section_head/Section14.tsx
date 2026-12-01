@@ -1,6 +1,7 @@
 // src/components/section_head/Section14.tsx
 import type { ReactElement } from "react";
 import { motion } from "framer-motion";
+import "./mobile-card-stack.css";
 import { FaArrowRight, FaCheckCircle } from "react-icons/fa";
 
 
@@ -65,7 +66,7 @@ export default function Section14() {
   const translate = (value: string) => english ? translations[value] ?? value : value;
 
   return (
-    <section className="relative w-full py-16 md:py-24 flex items-center justify-center overflow-hidden">
+    <section className="relative w-full py-16 md:py-24 flex items-center justify-center md:overflow-hidden">
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4">
         {/* Title & Description */}
@@ -95,11 +96,11 @@ export default function Section14() {
           </div>
         </div>
         {/* Cards */}
-        <div className="row items-wrapper flex flex-col md:flex-row gap-2 md:gap-4 mx-[-32px] justify-center">
+        <div className="row items-wrapper mobile-card-stack flex flex-col md:flex-row gap-2 md:gap-4 mx-[-32px] justify-center">
           {cards.map((card, idx) => (
             <motion.div
               key={idx}
-              className="item features-without-image w-full md:w-1/3 px-8 md:px-4 mb-8 md:mb-0 flex"
+              className="item features-without-image mobile-card w-full md:w-1/3 px-8 md:px-4 mb-8 md:mb-0 flex"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 * idx }}
