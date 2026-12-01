@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { Link } from "react-router-dom";
 import Navbar from "./Navbar";
 import useEmblaCarousel from "embla-carousel-react";
 import { activities } from "../data/activities";
@@ -29,6 +30,8 @@ const universeActions = [
 const universeSlides = universeActions.flatMap(([name, actionFr, actionEn, background, accent]) =>
   activities.filter((activity) => activity.name === name).map((activity) => ({ ...activity, actionFr, actionEn, background, accent })),
 );
+
+const MotionLink = motion.create(Link);
 
 export default function Header() {
   const { locale, localizedPath } = useSiteLanguage();
@@ -210,15 +213,15 @@ export default function Header() {
             ? "CENIV shares news and opportunities with the African diaspora worldwide."
             : "CENIV partage l’actualité et les opportunités avec la diaspora africaine dans le monde."}
         </motion.p>
-        <motion.a
-          href={localizedPath("/branch")}
+        <MotionLink
+          to={localizedPath("/branch")}
           className="inline-block bg-[#1834ebb5] text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition mb-16"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
         >
           {english ? "Explore our activities" : "Découvrir les activités"}
-        </motion.a>
+        </MotionLink>
       </div>
 
       <Section2 />
