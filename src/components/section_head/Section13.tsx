@@ -1,7 +1,7 @@
 // src/components/section_head/Section13.tsx
 
 import { motion } from "framer-motion";
-import "./mobile-card-stack.css";
+import MobileCardStack from "./MobileCardStack";
 
 const cards = [
   {
@@ -67,10 +67,11 @@ export default function Section13() {
             </div>
           </div>
         </div>
-        <div className="row items-wrapper mobile-card-stack legal-card-stack flex flex-col md:flex-row gap-8 mx-[-32px] justify-center">
-          {cards.map((card, idx) => (
+        <MobileCardStack count={cards.length} className="row items-wrapper mobile-card-stack legal-card-stack flex flex-col md:flex-row gap-8 mx-[-32px] justify-center">
+          {(active) => cards.map((card, idx) => (
             <motion.div
               key={idx}
+              data-current={idx === active}
               className="item features-image mobile-card w-full md:w-1/3 px-8 md:px-4 mb-8 md:mb-0 flex"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
@@ -109,7 +110,7 @@ export default function Section13() {
               </div>
             </motion.div>
           ))}
-        </div>
+        </MobileCardStack>
       </div>
       {/* Responsive styles */}
       <style>{`

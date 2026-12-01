@@ -1,17 +1,33 @@
+.mobile-card-scroll {
+  display: contents;
+}
+
+.mobile-card-scroll-space {
+  display: none;
+}
+
 @media (max-width: 767px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) {
+  .mobile-card-scroll,
+  .mobile-card-scroll-space {
+    display: block;
+  }
+
   .mobile-card-stack {
-    isolation: isolate;
+    position: sticky;
+    top: clamp(4.5rem, 18svh, 9rem);
+    display: grid;
     gap: 0;
     margin-inline: 0;
   }
+
   .mobile-card-stack > .mobile-card {
-    position: sticky;
-    top: clamp(4.5rem, 18svh, 9rem);
+    grid-area: 1 / 1;
     margin: 0 !important;
     padding: 0.75rem 0;
     background: #001822;
   }
-  .mobile-card-stack > .mobile-card:focus-within {
-    z-index: 1;
+
+  .mobile-card-stack > .mobile-card:not([data-current="true"]) {
+    visibility: hidden;
   }
 }

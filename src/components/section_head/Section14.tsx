@@ -1,7 +1,7 @@
 // src/components/section_head/Section14.tsx
 import type { ReactElement } from "react";
 import { motion } from "framer-motion";
-import "./mobile-card-stack.css";
+import MobileCardStack from "./MobileCardStack";
 import { FaArrowRight, FaCheckCircle } from "react-icons/fa";
 
 
@@ -96,10 +96,11 @@ export default function Section14() {
           </div>
         </div>
         {/* Cards */}
-        <div className="row items-wrapper mobile-card-stack flex flex-col md:flex-row gap-2 md:gap-4 mx-[-32px] justify-center">
-          {cards.map((card, idx) => (
+        <MobileCardStack count={cards.length} className="row items-wrapper mobile-card-stack flex flex-col md:flex-row gap-2 md:gap-4 mx-[-32px] justify-center">
+          {(active) => cards.map((card, idx) => (
             <motion.div
               key={idx}
+              data-current={idx === active}
               className="item features-without-image mobile-card w-full md:w-1/3 px-8 md:px-4 mb-8 md:mb-0 flex"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
@@ -141,7 +142,7 @@ export default function Section14() {
               </div>
             </motion.div>
           ))}
-        </div>
+        </MobileCardStack>
       </div>
       {/* Responsive styles */}
       <style>{`
