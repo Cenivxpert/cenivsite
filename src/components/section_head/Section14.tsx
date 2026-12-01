@@ -66,7 +66,7 @@ export default function Section14() {
   const translate = (value: string) => english ? translations[value] ?? value : value;
 
   return (
-    <section className="relative w-full py-16 md:py-24 flex items-center justify-center md:overflow-hidden">
+    <section className="relative w-full py-10 md:py-12 xl:py-20 flex items-center justify-center md:overflow-hidden">
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4">
         {/* Title & Description */}

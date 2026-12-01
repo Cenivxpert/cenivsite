@@ -256,8 +256,8 @@ export default function Contact() {
             {/* Formulaire de contact */}
             <motion.div
               className="bg-white/5 backdrop-blur-lg rounded-3xl p-4 sm:p-8 border border-white/10"
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
               <h2 className="text-3xl font-bold text-[#D4A373] mb-8">{translate("Écrivez-nous")}</h2>
@@ -419,8 +419,8 @@ export default function Contact() {
             {/* Informations de contact */}
             <motion.div
               className="min-w-0 space-y-8"
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               {/* Coordonnées */}

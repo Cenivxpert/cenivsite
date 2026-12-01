@@ -24,7 +24,7 @@ export default function Section2() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative w-full min-h-[clamp(23rem,55svh,35rem)] xl:min-h-screen flex items-center justify-center overflow-hidden"
     >
       {/* Background image + Overlay + Parallax */}
       <div

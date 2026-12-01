@@ -87,7 +87,7 @@ export default function Section17() {
   };
 
   return (
-    <section className="relative w-full py-16 md:py-24 flex items-center justify-center overflow-hidden">
+    <section className="relative w-full py-10 md:py-12 xl:py-20 flex items-center justify-center overflow-hidden">
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4">
         <div className="row">

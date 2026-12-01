@@ -23,7 +23,7 @@ export default function Section3() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative w-full xl:min-h-screen flex items-center justify-center overflow-hidden"
     >
       {/* Background image + Overlay + Parallax */}
       <div
@@ -77,7 +77,7 @@ export default function Section3() {
             <img
               src="https://r.mobirisesite.com/1844272/assets/images/photo-1561382781-76dd6a2ce0b6.jpeg"
               alt="Création"
-              className="rounded-xl object-cover w-full h-[400px] md:h-[480px] shadow-lg"
+              className="rounded-xl object-cover w-full h-[clamp(15rem,70vw,22.5rem)] md:h-[360px] xl:h-[480px] shadow-lg"
             />
           </motion.div>
         </div>
