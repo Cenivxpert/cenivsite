@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import useEmblaCarousel from "embla-carousel-react";
 
 import { useSiteLanguage } from "../../hooks/useSiteLanguage";
@@ -233,12 +234,12 @@ export default function Section7() {
           </div>
           {/* Button */}
           <div className="mbr-section-btn text-center mt-10">
-            <a
+            <Link
               className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition mt-2 lg:mt-24 inline-block"
-              href={localizedPath("/branch")}
+              to={localizedPath("/branch")}
             >
               {english ? "Explore our activities" : "Découvrir les activités"}
-            </a>
+            </Link>
           </div>
         </div>
       </div>
