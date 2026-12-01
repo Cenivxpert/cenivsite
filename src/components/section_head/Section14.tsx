@@ -70,6 +70,7 @@ export default function Section14() {
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4">
         {/* Title & Description */}
+        <MobileCardStack count={cards.length} className="row items-wrapper mobile-card-stack flex flex-col md:flex-row gap-2 md:gap-4 mx-[-32px] justify-center" heading={
         <div className="row">
           <div className="col-12">
             <div className="title-wrapper mb-8 md:mb-6 flex flex-col items-center">
@@ -95,8 +96,7 @@ export default function Section14() {
             </div>
           </div>
         </div>
-        {/* Cards */}
-        <MobileCardStack count={cards.length} className="row items-wrapper mobile-card-stack flex flex-col md:flex-row gap-2 md:gap-4 mx-[-32px] justify-center">
+        }>
           {(active) => cards.map((card, idx) => (
             <motion.div
               key={idx}

@@ -1,5 +1,6 @@
 // src/components/section_head/Section13.tsx
 
+import type { CSSProperties } from "react";
 import { motion } from "framer-motion";
 import MobileCardStack from "./MobileCardStack";
 
@@ -43,6 +44,7 @@ export default function Section13() {
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4">
         {/* Title & Description */}
+        <MobileCardStack count={cards.length} className="row items-wrapper mobile-card-stack legal-card-stack flex flex-col md:flex-row gap-8 mx-[-32px] justify-center" heading={
         <div className="row">
           <div className="col-12">
             <div className="title-wrapper mb-16 md:mb-12 flex flex-col items-center">
@@ -67,7 +69,7 @@ export default function Section13() {
             </div>
           </div>
         </div>
-        <MobileCardStack count={cards.length} className="row items-wrapper mobile-card-stack legal-card-stack flex flex-col md:flex-row gap-8 mx-[-32px] justify-center">
+        }>
           {(active) => cards.map((card, idx) => (
             <motion.div
               key={idx}
@@ -93,7 +95,21 @@ export default function Section13() {
                     </div>
                     <div className="item-content">
                       <h4 className="item-title font-serif text-white text-xl md:text-2xl font-bold mb-4 text-center">
-                        {translate(card.title)}
+                        <span className="sr-only">{translate(card.title)}</span>
+                        <span aria-hidden="true">
+                          {translate(card.title).split(" ").map((word, wordIndex, words) => (
+                            <span key={wordIndex}>
+                              {wordIndex > 0 && " "}
+                              <span className="inline-block">
+                                {Array.from(word, (letter, letterIndex) => (
+                                  <span key={letterIndex} className="legal-title-letter" style={{
+                                    "--letter-index": words.slice(0, wordIndex).join("").length + letterIndex,
+                                  } as CSSProperties}>{letter}</span>
+                                ))}
+                              </span>
+                            </span>
+                          ))}
+                        </span>
                       </h4>
                     </div>
                   </div>
@@ -127,7 +143,7 @@ export default function Section13() {
         /* Mobile spécifique */
         @media (max-width: 767px) {
           .legal-card-stack .image-wrap img {
-            height: clamp(120px, 32svh, 220px) !important;
+            height: clamp(120px, 27svh, 220px) !important;
             max-height: 220px !important;
           }
           .item { margin-bottom: 28px !important; }
