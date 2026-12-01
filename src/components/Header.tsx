@@ -98,7 +98,7 @@ export default function Header() {
   }, [emblaApi]);
 
   return (
-    <header ref={headerRef} className="w-full min-h-screen relative overflow-hidden ">
+    <header ref={headerRef} className="relative min-h-screen w-full overflow-clip md:overflow-hidden">
       {/* Overlay */}
       <div className="absolute inset-0 bg-[#001822] opacity-80 z-5"></div>
       

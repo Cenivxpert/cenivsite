@@ -37,7 +37,7 @@ export default function Section13() {
   const translate = (value: string) => english ? translations[value] ?? value : value;
 
   return (
-    <section className="relative w-full lg:min-h-screen flex items-center justify-center overflow-hidden py-10 sm:py-14 lg:py-20">
+    <section className="relative w-full lg:min-h-screen flex items-center justify-center md:overflow-hidden py-10 sm:py-14 lg:py-20">
 
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4">
@@ -66,16 +66,16 @@ export default function Section13() {
             </div>
           </div>
         </div>
-        <div className="row items-wrapper flex flex-col md:flex-row gap-8 mx-[-32px] justify-center">
+        <div className="row items-wrapper legal-card-stack flex flex-col md:flex-row gap-8 mx-[-32px] justify-center">
           {cards.map((card, idx) => (
             <motion.div
               key={idx}
-              className="item features-image w-full md:w-1/3 px-8 md:px-4 mb-8 md:mb-0 flex"
+              className="item features-image legal-card w-full md:w-1/3 px-8 md:px-4 mb-8 md:mb-0 flex"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 * idx }}
             >
-              <div className="item-wrapper h-full transition-all duration-300 flex flex-col justify-between">
+              <div className="item-wrapper w-full h-full transition-all duration-300 flex flex-col justify-between">
                 <div className="item-wrap flex flex-col h-full justify-between">
                   <div className="item-img relative">
                     <div className="image-wrap mb-8 md:mb-8">
@@ -98,6 +98,7 @@ export default function Section13() {
                   <div className="mbr-section-btn flex justify-center mt-2 mb-4">
                     <a
                       className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-3 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition"
+                      aria-label={`${translate(card.btn)} — ${translate(card.title)}`}
                       href={card.link.startsWith("/") ? localizedPath(card.link) : card.link}
                     >
                       {translate(card.btn)}
@@ -123,9 +124,29 @@ export default function Section13() {
         
         /* Mobile spécifique */
         @media (max-width: 767px) {
-          .image-wrap img { height: 220px !important; max-height: 220px !important; }
+          .legal-card-stack .image-wrap img {
+            height: clamp(120px, 32svh, 220px) !important;
+            max-height: 220px !important;
+          }
           .item { margin-bottom: 28px !important; }
           .title-wrapper { margin-bottom: 48px !important; }
+        }
+        @media (max-width: 767px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) {
+          .legal-card-stack {
+            isolation: isolate;
+            gap: 0;
+            margin-inline: 0;
+          }
+          .legal-card-stack > .legal-card {
+            position: sticky;
+            top: clamp(4.5rem, 18svh, 9rem);
+            margin: 0 !important;
+            padding: 0.75rem 0;
+            background: #001822;
+          }
+          .legal-card-stack > .legal-card:focus-within {
+            z-index: 1;
+          }
         }
       `}</style>
     </section>
