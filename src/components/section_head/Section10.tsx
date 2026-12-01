@@ -23,7 +23,7 @@ const cards = [
 import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 
 export default function Section10() {
-  const { locale } = useSiteLanguage();
+  const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
   const translations: Record<string, string> = {
   "Transparence Totale": "Editorial transparency",
@@ -36,7 +36,7 @@ export default function Section10() {
   const translate = (value: string) => english ? translations[value] ?? value : value;
 
   return (
-    <section className="relative w-full lg:min-h-screen flex items-center justify-center md:overflow-hidden">
+    <section className="relative w-full flex items-center justify-center md:overflow-hidden">
 
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4 py-10 sm:py-14 lg:py-20">
@@ -80,7 +80,7 @@ export default function Section10() {
                   <div className="mbr-section-btn absolute left-0 bottom-0 w-full px-6 py-6">
                     <a
                       className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition w-full"
-                      href={card.link}
+                      href={localizedPath(card.link)}
                       tabIndex={stacked && idx !== active ? -1 : undefined}
                     >
                       {translate(card.btn)}
