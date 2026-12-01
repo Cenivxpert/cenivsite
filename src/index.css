@@ -47,7 +47,8 @@ body {
 }
 
 .ceniv-stage-grid {
-  background-image: repeating-linear-gradient(52deg, transparent 0 82px, #87ceca18 83px, transparent 84px), repeating-linear-gradient(-52deg, transparent 0 82px, #87ceca18 83px, transparent 84px);
+  --ceniv-grid-step: 84px;
+  background-image: repeating-linear-gradient(52deg, transparent 0 calc(var(--ceniv-grid-step) - 2px), #87ceca18 calc(var(--ceniv-grid-step) - 1px), transparent var(--ceniv-grid-step)), repeating-linear-gradient(-52deg, transparent 0 calc(var(--ceniv-grid-step) - 2px), #87ceca18 calc(var(--ceniv-grid-step) - 1px), transparent var(--ceniv-grid-step));
   mask-image: radial-gradient(ellipse at 45% 35%, black, transparent 78%);
 }
 
