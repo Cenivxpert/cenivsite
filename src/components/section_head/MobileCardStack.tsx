@@ -88,16 +88,20 @@ export default function MobileCardStack({ count, className, heading, children }:
 
     const finishSwipe = () => {
       gesture = null;
+      document.removeEventListener("touchmove", moveSwipe);
     };
 
     const startSwipe = (event: TouchEvent) => {
       finishSwipe();
       if (!media.matches || event.touches.length !== 1) return;
+      if (event.target instanceof Element &&
+          event.target.closest('#ceniv-mobile-navigation, [role="dialog"]')) return;
       const distance = getDistance();
       if (distance < -1 || distance > scrollLength) return;
       releaseEntry();
       const touch = event.touches[0];
       gesture = { x: touch.clientX, y: touch.clientY, advanced: false };
+      document.addEventListener("touchmove", moveSwipe, { passive: false });
     };
 
     const moveSwipe = (event: TouchEvent) => {
@@ -129,10 +133,9 @@ export default function MobileCardStack({ count, className, heading, children }:
       scheduleUpdate();
     };
 
-    element.addEventListener("touchstart", startSwipe, { passive: true });
-    element.addEventListener("touchmove", moveSwipe, { passive: false });
-    element.addEventListener("touchend", finishSwipe);
-    element.addEventListener("touchcancel", finishSwipe);
+    document.addEventListener("touchstart", startSwipe, { passive: true });
+    document.addEventListener("touchend", finishSwipe);
+    document.addEventListener("touchcancel", finishSwipe);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
     media.addEventListener("change", scheduleUpdate);
@@ -141,10 +144,10 @@ export default function MobileCardStack({ count, className, heading, children }:
     return () => {
       cancelAnimationFrame(frame);
       releaseEntry();
-      element.removeEventListener("touchstart", startSwipe);
-      element.removeEventListener("touchmove", moveSwipe);
-      element.removeEventListener("touchend", finishSwipe);
-      element.removeEventListener("touchcancel", finishSwipe);
+      document.removeEventListener("touchstart", startSwipe);
+      finishSwipe();
+      document.removeEventListener("touchend", finishSwipe);
+      document.removeEventListener("touchcancel", finishSwipe);
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
       media.removeEventListener("change", scheduleUpdate);
