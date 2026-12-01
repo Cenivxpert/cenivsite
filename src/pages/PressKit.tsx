@@ -1,3 +1,4 @@
+import { FaXTwitter } from "react-icons/fa6";
 // src/pages/PressKit.tsx
 
 import EmailAddress from "../components/EmailAddress";
@@ -120,7 +121,7 @@ const contactInfo = {
   address: "Marrakech, Maroc",
   website: "https://cenivxpert.com/",
   socials: [
-    { name: "Twitter", url: "https://twitter.com/ceniv", icon: "🐦" },
+    { name: "X", url: "https://x.com/SethLolar", icon: <FaXTwitter aria-hidden="true" /> },
     { name: "LinkedIn", url: "https://www.linkedin.com/company/ceniv-design-digital-communication", icon: "💼" },
     { name: "YouTube", url: "https://www.youtube.com/@CENIV-Diaspora", icon: "▶️" },
     { name: "Facebook News", url: "https://www.facebook.com/cenivnews", icon: "📘" },
@@ -349,7 +350,7 @@ export default function PressKit() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`group flex min-h-11 min-w-0 items-center gap-3 p-4 bg-[#D4A373]/10 rounded-xl 
-                          hover:bg-[#D4A373] hover:text-[#001822] transition-all duration-300 
+                          hover:bg-[#ba4b0bce] hover:text-white transition-all duration-300 
                           lg:hover:scale-105`}
                       >
                         <span className="shrink-0 text-xl group-hover:animate-bounce">{social.icon}</span>
