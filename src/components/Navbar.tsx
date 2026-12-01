@@ -1,12 +1,19 @@
 // src/components/Navbar.tsx
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const mobileMenu = useRef<HTMLDivElement>(null);
+
+  function closeMobileMenu() {
+    setIsOpen(false);
+    menuButton.current?.focus();
+  }
 
   const { locale, changeLanguage, languageUrl, localizedPath } = useSiteLanguage();
   const english = locale === 'en';
@@ -29,7 +36,15 @@ export default function Navbar() {
   );
 
   return (
-    <nav className="shadow-lg absolute top-0 left-0 w-full z-50 h-16 flex items-center backdrop-blur-md bg-black/10">
+    <nav onKeyDown={(event) => {
+      if (event.key !== "Escape") return;
+      const details = (event.target as HTMLElement).closest<HTMLDetailsElement>("details[open]");
+      if (details) {
+        details.open = false;
+        details.querySelector("summary")?.focus();
+      }
+      if (isOpen) closeMobileMenu();
+    }} className="shadow-lg absolute top-0 left-0 w-full z-50 h-16 flex items-center backdrop-blur-md bg-black/10">
       <div className="container mx-auto flex justify-between items-center px-4 relative h-16">
         {/* Logo + Brand avec Motion */}
         <motion.div
@@ -114,7 +129,15 @@ export default function Navbar() {
           {languagePicker}
           <button
             className="w-10 h-10 flex flex-col items-center justify-center rounded-full bg-[#1a202c] text-white space-y-1 hover:scale-105 transition-all"
-            onClick={() => setIsOpen(!isOpen)}
+            ref={menuButton}
+            onClick={() => {
+              if (isOpen) closeMobileMenu();
+              else {
+                setIsOpen(true);
+                requestAnimationFrame(() => mobileMenu.current?.querySelector("button")?.focus());
+              }
+            }}
+            aria-controls={isOpen ? "ceniv-mobile-navigation" : undefined}
             aria-label={isOpen ? (english ? "Close menu" : "Fermer le menu") : (english ? "Open menu" : "Ouvrir le menu")}
             aria-expanded={isOpen}
           >
@@ -128,6 +151,8 @@ export default function Navbar() {
       {/* Menu mobile drawer */}
       {isOpen && (
         <motion.div
+          ref={mobileMenu}
+          id="ceniv-mobile-navigation"
           initial={{ x: '100%', opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           exit={{ x: '100%', opacity: 0 }}
@@ -136,7 +161,7 @@ export default function Navbar() {
         >
           <button
             className="self-end mb-8 text-white text-2xl"
-            onClick={() => setIsOpen(false)}
+            onClick={closeMobileMenu}
             aria-label={english ? "Close menu" : "Fermer le menu"}
           >
             &times;
