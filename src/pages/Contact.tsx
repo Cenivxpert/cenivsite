@@ -338,7 +338,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#e48a1f] text-[#001822] font-bold py-4 px-6 rounded-xl hover:bg-[#ba4b0bce]/90 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-105 transition-all duration-300 flex items-center justify-center gap-3"
+                  className="w-full bg-[#e48a1f] text-[#001822] font-bold py-4 px-6 rounded-xl hover:bg-[#ba4b0bce] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-105 transition-all duration-300 flex items-center justify-center gap-3"
                 >
                   {isSubmitting ? (
                     <>
@@ -403,7 +403,7 @@ export default function Contact() {
                         </p>
                         <button
                           onClick={() => setSubmitStatus('idle')}
-                          className="mt-4 px-6 py-3 rounded-xl bg-[#D4A373] text-[#001822] font-semibold hover:bg-[#e6b87b] transition-colors"
+                          className="mt-4 px-6 py-3 rounded-xl bg-[#D4A373] text-[#001822] font-semibold hover:bg-[#ba4b0bce] hover:text-white transition-colors"
                         >
                           Fermer
                         </button>
@@ -476,7 +476,7 @@ export default function Contact() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center gap-3 p-4 bg-[#D4A373]/10 rounded-xl hover:bg-[#D4A373] hover:text-[#001822] transition-all duration-300 transform hover:scale-105"
+                      className="group flex items-center gap-3 p-4 bg-[#D4A373]/10 rounded-xl hover:bg-[#ba4b0bce] hover:text-white transition-all duration-300 transform hover:scale-105"
                     >
                       <span className="text-xl group-hover:animate-bounce">{social.icon}</span>
                       <span className="font-medium">{social.name}</span>
