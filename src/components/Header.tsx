@@ -166,7 +166,7 @@ export default function Header() {
                     <h3 className="font-semibold text-white sm:text-lg">{slide.name}</h3>
                     <p className="mt-1 text-sm text-white/90 sm:text-base">{english ? slide.en : slide.fr}</p>
                     {slide.url ? (
-                      <a tabIndex={index === currentIndex ? 0 : -1} href={slide.url} className="mt-2 inline-flex min-h-11 items-center max-w-full gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#15172e] shadow-md hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                      <a tabIndex={index === currentIndex ? 0 : -1} href={slide.url} className="mt-2 inline-flex min-h-11 items-center max-w-full gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#15172e] shadow-md hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                         <span aria-hidden="true" className="inline-grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#9DE7B1] text-base leading-none text-[#16452A]">↗</span>
                         {english ? slide.actionEn : slide.actionFr}
                       </a>
