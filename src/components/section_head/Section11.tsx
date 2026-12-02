@@ -139,13 +139,18 @@ export default function Section11() {
             {order.map(([slug, activity, french, englishCaption], index) => {
               const { name, color } = activities[activity];
               const caption = english ? englishCaption : french;
+              const credit = slug === "pulse-valex"
+                ? english ? "Ali Ouziame · CEO of Valex Group Inc." : "Ali Ouziame · PDG de Valex Group Inc."
+                : slug === "pulse-orchid"
+                  ? english ? "Mohamed Dekkak · Founder and Chairman of Orchid Island Real Estate" : "Mohamed Dekkak · Fondateur et président d’Orchid Island Real Estate"
+                  : undefined;
               return (
                 <button
                   key={slug}
                   type="button"
                   tabIndex={duplicate ? -1 : undefined}
                   className="activity-gallery__card"
-                  aria-label={name}
+                  aria-label={credit ? `${name} — ${credit}` : name}
                   aria-describedby={duplicate ? undefined : `activity-gallery-${slug}`}
                   aria-expanded={selected === slug}
                   onClick={() => setSelected((current) => current === slug ? null : slug)}
@@ -154,6 +159,7 @@ export default function Section11() {
                     loading={index < 4 && !duplicate ? "eager" : "lazy"} decoding="async" />
                   <span className="activity-gallery__text">
                     <strong style={{ color }}>{name}</strong>
+                    {credit && <span className="block text-xs leading-snug text-white sm:text-sm">{credit}</span>}
                     <span className="activity-gallery__caption" id={duplicate ? undefined : `activity-gallery-${slug}`}>
                       {caption}
                     </span>
