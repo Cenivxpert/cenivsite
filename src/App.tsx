@@ -119,7 +119,7 @@ export default function App() {
         {indexed && <meta property="og:url" content={`https://cenivxpert.com${path}`} />}
         {!indexed && <meta name="robots" content="noindex,follow" />}
       </Helmet>
-      <div className="min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-gray-100">
+      <div className="ceniv-page-grid min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-gray-100">
         <Routes>
         {/* Pages indépendantes (sans Header/Footer) */}
         <Route path="/about" element={<About />} />

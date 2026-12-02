@@ -31,7 +31,7 @@ export default function About() {
         <meta name="keywords" content="CENIV, diaspora, média, design, communication" />
       </Helmet>
       <Navbar />
-      <main lang={locale} className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-gray-100 pt-20">
+      <main lang={locale} className="min-h-screen text-gray-100 pt-20">
         <div className="w-full px-4 py-8">
           <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
           <h1 className="text-4xl md:text-5xl font-bold mb-8 text-white text-center">{english ? "Who we are" : "Qui sommes-nous ?"}</h1>

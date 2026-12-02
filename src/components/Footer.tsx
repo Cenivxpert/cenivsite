@@ -78,9 +78,8 @@ export default function Footer() {
     : undefined;
 
   return (
-    <footer className="relative isolate border-t border-white/15 bg-[#001822] text-white">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,#0b6263_0%,transparent_62%),radial-gradient(ellipse_at_bottom_right,#9b603c_0%,transparent_55%)]" />
-      <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
+    <footer className="relative isolate border-t border-white/15 text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,#0b6263cc_0%,transparent_62%),radial-gradient(ellipse_at_bottom_right,#9b603ccc_0%,transparent_55%)]" />
       <div className="mx-auto max-w-7xl px-5 pt-9 sm:px-8 sm:pt-12">
         <div className="grid grid-cols-1 gap-x-5 gap-y-6 lg:grid-cols-3">
           {groups.map(({ title, links, social }, index) => (

@@ -48,8 +48,7 @@ export default function Section15() {
   const translate = (value: string) => english ? translations[value] ?? value : value;
 
   return (
-    <section className="relative isolate flex w-full items-center justify-center overflow-hidden bg-[#001822] py-8 md:py-16">
-      <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
+    <section className="relative isolate flex w-full items-center justify-center overflow-hidden py-8 md:py-16">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
