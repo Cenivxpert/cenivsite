@@ -166,7 +166,7 @@ export default function Header() {
                     <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#001822]/5 via-[#001822]/85 to-[#001822]" />
                     <div className="min-w-0 text-white">
                       <div aria-hidden="true" className="mb-2 h-0.5 w-9 rounded-full" style={{ backgroundColor: slide.accent }} />
-                      <h3 className="text-lg font-bold italic leading-tight sm:text-xl" style={{ color: slide.accent }}>{slide.name}</h3>
+                      <h3 className="text-lg font-bold italic leading-tight sm:text-xl">{slide.name}</h3>
                       <p className="mt-1 text-sm leading-snug text-white sm:text-base">{english ? slide.en : slide.fr}</p>
                       {slide.url ? (
                         <a tabIndex={index === currentIndex ? 0 : -1} href={slide.url} className="mt-1 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-white px-3 text-sm font-semibold text-[#15172e] hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
