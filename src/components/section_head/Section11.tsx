@@ -22,8 +22,8 @@ const scenes = [
   ["tv-montage", "tv", "Les coulisses du montage d’une émission de CENIV TV.", "Behind the scenes of editing a CENIV TV show."],
   ["albeta-croquis", "albeta", "Reconstitution du travail de croquis pour le logo MySuku.", "A recreation of the sketching process for the MySuku logo."],
   ["albeta-supports", "albeta", "L’identité MySuku déclinée sur des affiches, des sacs de livraison et des vêtements.", "MySuku’s visual identity applied to posters, delivery bags and apparel."],
-  ["pulse-orchid", "pulse", "Scène fictive à Marrakech. L’équipe présente à Mohamed Dekkak une analyse de publications immobilières avec Ceniv Pulse.", "Fictional scene in Marrakech. The team shows Mohamed Dekkak how Ceniv Pulse analyzes real estate posts."],
-  ["pulse-valex", "pulse", "Scène fictive à Rabat. L’équipe prépare un calendrier éditorial avec Ceniv Pulse en présence d’Ali Ouziame.", "Fictional scene in Rabat. The team prepares an editorial calendar with Ceniv Pulse alongside Ali Ouziame."],
+  ["pulse-orchid", "pulse", "Scène fictive à Marrakech. L’équipe présente à la direction une analyse de publications immobilières avec Ceniv Pulse.", "Fictional scene in Marrakech. The team shows company leadership how Ceniv Pulse analyzes real estate posts."],
+  ["pulse-valex", "pulse", "Scène fictive à Rabat. L’équipe prépare un calendrier éditorial en collaboration avec la direction, à l’aide de Ceniv Pulse.", "Fictional scene in Rabat. The team prepares an editorial calendar with Ceniv Pulse alongside the leadership team."],
 ] as const;
 
 function shuffleScenes() {
@@ -140,9 +140,9 @@ export default function Section11() {
               const { name, color } = activities[activity];
               const caption = english ? englishCaption : french;
               const credit = slug === "pulse-valex"
-                ? english ? "Ali Ouziame · CEO of Valex Group Inc." : "Ali Ouziame · PDG de Valex Group Inc."
+                ? english ? "CEO of Valex Group Inc." : "PDG de Valex Group Inc."
                 : slug === "pulse-orchid"
-                  ? english ? "Mohamed Dekkak · Founder and Chairman of Orchid Island Real Estate" : "Mohamed Dekkak · Fondateur et président d’Orchid Island Real Estate"
+                  ? english ? "Founder and Chairman of Orchid Island Real Estate" : "Fondateur et président d’Orchid Island Real Estate"
                   : undefined;
               return (
                 <button
