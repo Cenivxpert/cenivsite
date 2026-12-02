@@ -22,8 +22,8 @@ const scenes = [
   ["tv-montage", "tv", "Les coulisses du montage d’une émission de CENIV TV.", "Behind the scenes of editing a CENIV TV show."],
   ["albeta-croquis", "albeta", "Reconstitution du travail de croquis pour le logo MySuku.", "A recreation of the sketching process for the MySuku logo."],
   ["albeta-supports", "albeta", "L’identité MySuku déclinée sur des affiches, des sacs de livraison et des vêtements.", "MySuku’s visual identity applied to posters, delivery bags and apparel."],
-  ["pulse-orchid", "pulse", "Scène fictive à Marrakech. L’équipe présente à la direction une analyse de publications immobilières avec Ceniv Pulse.", "Fictional scene in Marrakech. The team shows company leadership how Ceniv Pulse analyzes real estate posts."],
-  ["pulse-valex", "pulse", "Scène fictive à Rabat. L’équipe prépare un calendrier éditorial en collaboration avec la direction, à l’aide de Ceniv Pulse.", "Fictional scene in Rabat. The team prepares an editorial calendar with Ceniv Pulse alongside the leadership team."],
+  ["pulse-orchid", "pulse", "Scène fictive à Marrakech. L’équipe présente au fondateur et président d’Orchid Island Real Estate une analyse de publications immobilières avec Ceniv Pulse.", "Fictional scene in Marrakech. The team shows the founder and chairman of Orchid Island Real Estate how Ceniv Pulse analyzes real estate posts."],
+  ["pulse-valex", "pulse", "Scène fictive à Rabat. L’équipe prépare un calendrier éditorial en collaboration avec le PDG de Valex Group Inc., à l’aide de Ceniv Pulse.", "Fictional scene in Rabat. The team prepares an editorial calendar with Ceniv Pulse alongside the CEO of Valex Group Inc.."],
 ] as const;
 
 function shuffleScenes() {
@@ -139,18 +139,13 @@ export default function Section11() {
             {order.map(([slug, activity, french, englishCaption], index) => {
               const { name, color } = activities[activity];
               const caption = english ? englishCaption : french;
-              const credit = slug === "pulse-valex"
-                ? english ? "CEO of Valex Group Inc." : "PDG de Valex Group Inc."
-                : slug === "pulse-orchid"
-                  ? english ? "Founder and Chairman of Orchid Island Real Estate" : "Fondateur et président d’Orchid Island Real Estate"
-                  : undefined;
               return (
                 <button
                   key={slug}
                   type="button"
                   tabIndex={duplicate ? -1 : undefined}
                   className="activity-gallery__card"
-                  aria-label={credit ? `${name} — ${credit}` : name}
+                  aria-label={name}
                   aria-describedby={duplicate ? undefined : `activity-gallery-${slug}`}
                   aria-expanded={selected === slug}
                   onClick={() => setSelected((current) => current === slug ? null : slug)}
@@ -159,7 +154,6 @@ export default function Section11() {
                     loading={index < 4 && !duplicate ? "eager" : "lazy"} decoding="async" />
                   <span className="activity-gallery__text">
                     <strong style={{ color }}>{name}</strong>
-                    {credit && <span className="block text-xs leading-snug text-white sm:text-sm">{credit}</span>}
                     <span className="activity-gallery__caption" id={duplicate ? undefined : `activity-gallery-${slug}`}>
                       {caption}
                     </span>
