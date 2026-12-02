@@ -37,7 +37,7 @@ export default function Header() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
   const reducedMotion = useReducedMotion();
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", loop: true });
   const [currentIndex, setCurrentIndex] = useState(0);
   const [resumeAt, setResumeAt] = useState(0);
   const [focusWithin, setFocusWithin] = useState(false);
@@ -160,22 +160,26 @@ export default function Header() {
           <div ref={emblaRef} onPointerDownCapture={delayAutoplay} className="overflow-hidden rounded-2xl">
             <div className="flex touch-pan-y">
               {universeSlides.map((slide, index) => (
-                <div key={slide.name} aria-hidden={index !== currentIndex} className="flex min-w-0 flex-[0_0_100%] items-center gap-3 rounded-2xl border p-3 sm:gap-5 sm:p-5" style={{ backgroundColor: slide.background, borderColor: `${slide.accent}80`, backgroundImage: `radial-gradient(ellipse at top right, ${slide.accent}55, transparent 72%)` }}>
-                  <img src={slide.image} alt="" draggable={false} className="h-24 w-20 shrink-0 rounded-xl object-cover object-top sm:h-28 sm:w-40" />
-                  <div className="min-w-0 flex-1">
-                    <h3 className="font-semibold text-white sm:text-lg">{slide.name}</h3>
-                    <p className="mt-1 text-sm text-white/90 sm:text-base">{english ? slide.en : slide.fr}</p>
-                    {slide.url ? (
-                      <a tabIndex={index === currentIndex ? 0 : -1} href={slide.url} className="mt-2 inline-flex min-h-11 items-center max-w-full gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#15172e] shadow-md hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                        <span aria-hidden="true" className="inline-grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#9DE7B1] text-base leading-none text-[#16452A]">↗</span>
-                        {english ? slide.actionEn : slide.actionFr}
-                      </a>
-                    ) : (
-                      <span className="mt-2 inline-block rounded-full bg-[#FF8000] px-3 py-1 text-sm font-semibold text-[#24140A]">
-                        {english ? "In development" : "En préparation"}
-                      </span>
-                    )}
-                  </div>
+                <div key={slide.name} aria-hidden={index !== currentIndex} className="min-w-0 flex-[0_0_91%] pr-2 sm:flex-[0_0_100%] sm:pr-0">
+                  <article className="relative isolate flex h-full min-h-44 items-end overflow-hidden rounded-2xl border px-4 pb-3 pt-14 sm:min-h-48 sm:px-6 sm:pb-4" style={{ backgroundColor: slide.background, borderColor: `${slide.accent}90` }}>
+                    <img src={slide.image} alt="" draggable={false} className="absolute inset-0 -z-20 h-full w-full object-cover object-top" />
+                    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#001822]/5 via-[#001822]/85 to-[#001822]" />
+                    <div className="min-w-0 text-white">
+                      <div aria-hidden="true" className="mb-2 h-0.5 w-9 rounded-full" style={{ backgroundColor: slide.accent }} />
+                      <h3 className="text-lg font-bold leading-tight sm:text-xl">{slide.name}</h3>
+                      <p className="mt-1 text-sm leading-snug text-white/90 sm:text-base">{english ? slide.en : slide.fr}</p>
+                      {slide.url ? (
+                        <a tabIndex={index === currentIndex ? 0 : -1} href={slide.url} className="mt-1 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-white px-3 text-sm font-semibold text-[#15172e] hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                          <span aria-hidden="true">↗</span>
+                          {english ? slide.actionEn : slide.actionFr}
+                        </a>
+                      ) : (
+                        <span className="mt-2 inline-block text-xs font-semibold text-[#ffc17d]">
+                          {english ? "In development" : "En préparation"}
+                        </span>
+                      )}
+                    </div>
+                  </article>
                 </div>
               ))}
             </div>
