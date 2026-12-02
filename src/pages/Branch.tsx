@@ -158,6 +158,9 @@ const activityThemes = [
   { name: "Ceniv Pulse", actionFr: "Ouvrir Pulse", actionEn: "Open Pulse", background: "#1a1936", accent: "#6366e9", frame: "#24224a" },
 ];
 
+const sectionId = (prefix: string, name: string) =>
+  `${prefix}-${name.toLowerCase().replaceAll(" ", "-")}`;
+
 function ScrollActivityCard({ titleId, background, children }: React.PropsWithChildren<{ titleId: string; background: string }>) {
   const anchor = React.useRef<HTMLDivElement>(null);
   const inView = useInView(anchor, { amount: 0.4 });
@@ -167,7 +170,7 @@ function ScrollActivityCard({ titleId, background, children }: React.PropsWithCh
   const y = useTransform(scrollYProgress, [0, 0.42, 0.58, 1], [36, 0, 0, -36]);
 
   return (
-    <div ref={anchor} className="min-w-0">
+    <div ref={anchor} id={`${titleId}-card`} className="min-w-0 scroll-mt-5">
       <motion.article
         aria-labelledby={titleId}
         data-in-view={inView ? "true" : undefined}
@@ -197,7 +200,7 @@ export default function Branch() {
 
       {/* Hero Section */}
       <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
-        <div className="container mx-auto px-4 pt-14 pb-8 sm:pt-16 sm:pb-10 lg:pt-24 lg:pb-16">
+        <div className="container mx-auto px-4 pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-24 lg:pb-16">
           {/* Header avec animation */}
           <div className="text-center mb-10 lg:mb-16 animate-fade-in-up">
             <h1 className="text-5xl md:text-7xl font-bold py-2 lg:py-4 mb-4 lg:mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
@@ -208,12 +211,24 @@ export default function Branch() {
             </p>
           </div>
 
+          <nav aria-label={english ? "Jump to an activity" : "Accès direct aux activités"} className="mx-auto mb-7 flex max-w-4xl flex-wrap justify-center gap-2 sm:mb-9">
+            {activityThemes.map(({ name, accent }) => (
+              <a key={name} href={`#${sectionId("activity", name)}-card`} className="inline-flex min-h-11 items-center gap-2 rounded-full border bg-[#001822] px-3 text-sm font-semibold text-white hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" style={{ borderColor: accent }}>
+                <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: accent }} />
+                {name}
+              </a>
+            ))}
+          </nav>
+
           <div className="mx-auto mb-10 grid max-w-7xl gap-6 lg:mb-16">
             {activityThemes.map(({ name, actionFr, actionEn, background, accent, frame }) => {
               const activity = activities.find((entry) => entry.name === name);
               if (!activity) return null;
 
-              const titleId = `activity-${name.toLowerCase().replaceAll(" ", "-")}`;
+              const titleId = sectionId("activity", name);
+              const detailsId = branches.some((branch) => branch.name === name)
+                ? sectionId("formats", name)
+                : undefined;
               return (
                 <ScrollActivityCard key={name} titleId={titleId} background={background}>
                   <div
@@ -222,9 +237,10 @@ export default function Branch() {
                     style={{ backgroundImage: `radial-gradient(ellipse at 80% 0%, ${accent}73, transparent 65%)` }}
                   />
                   <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(216,199,255,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(216,199,255,0.07)_1px,transparent_1px)] bg-[size:48px_48px]" />
-                  <div className="flex min-w-0 flex-col items-start justify-center px-5 py-7 sm:p-10 lg:p-14">
-                    <h2 id={titleId} className="text-2xl font-bold text-white md:text-4xl">{activity.name}</h2>
-                    <p className="mt-3 text-base leading-relaxed text-white/90 sm:text-lg">
+                  <div className="flex min-w-0 flex-col items-start justify-center px-5 py-5 sm:p-8 lg:p-14">
+                    <span aria-hidden="true" className="mb-2 h-0.5 w-9 rounded-full" style={{ backgroundColor: accent }} />
+                    <h2 id={titleId} className="font-serif text-2xl font-bold italic text-white md:text-4xl">{activity.name}</h2>
+                    <p className="mt-2 text-base leading-relaxed text-white/90 sm:text-lg">
                       {activity.name === "Ceniv Blog"
                         ? english
                           ? "Resources for the African diaspora on studying, working and starting a business."
@@ -241,9 +257,17 @@ export default function Branch() {
                         {english ? "In development" : "En préparation"}
                       </span>
                     )}
+                    {detailsId && (
+                      <a href={`#${detailsId}`} onClick={() => {
+                        const details = document.getElementById(detailsId);
+                        if (details instanceof HTMLDetailsElement) details.open = true;
+                      }} className="mt-2 inline-flex min-h-11 items-center rounded text-sm text-white/90 underline decoration-white/40 underline-offset-4 hover:text-[#f3c495] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                        {english ? "Formats and channels" : "Formats et canaux"}
+                      </a>
+                    )}
                   </div>
                   <figure className="relative mx-4 mb-4 min-w-0 overflow-hidden rounded-2xl border border-white/25 sm:mx-6 sm:mb-6 md:ml-0 md:mt-6" style={{ backgroundColor: frame }}>
-                    <img src={activity.image} alt="" className="aspect-[4/3] w-full object-cover object-top md:aspect-[16/10]" loading={name === "Ceniv Blog" ? "eager" : "lazy"} />
+                    <img src={activity.image} alt="" className="aspect-video w-full object-cover object-top md:aspect-[16/10]" loading={name === "Ceniv Blog" ? "eager" : "lazy"} />
                     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3" style={{ backgroundImage: `linear-gradient(to top, ${frame}, transparent)` }} />
                   </figure>
                 </ScrollActivityCard>
@@ -263,7 +287,8 @@ export default function Branch() {
                 return (
                   <details
                     key={branch.name}
-                    className="group relative isolate overflow-hidden rounded-2xl border px-4 sm:px-6"
+                    id={sectionId("formats", branch.name)}
+                    className="group relative scroll-mt-5 isolate overflow-hidden rounded-2xl border px-4 sm:px-6"
                     style={{
                       backgroundColor: background,
                       borderColor: `${accent}80`,
