@@ -126,19 +126,19 @@ export default function Header() {
       </div>
 
       {/* Contenu du header */}
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen pt-8 pb-4">
+      <div className="relative z-10 flex flex-col items-center justify-center lg:min-h-screen pt-6 lg:pt-8 pb-4">
         {/* Logo */}
         <motion.img
           src="https://r.mobirisesite.com/1844272/assets/images/photo-1543349689-727c21d183a6-h_mfpua919.jpg"
           alt="Logo CENIV"
-          className="mx-auto mb-16 mt-32 w-28 h-28 object-cover"
+          className="mx-auto mb-7 mt-16 lg:mb-16 lg:mt-32 w-28 h-28 object-cover"
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.7 }}
         />
         {/* Titre */}
         <motion.h1
-          className="text-white font-serif font-bold text-[clamp(1.5rem,5vw,2.5rem)] xl:text-5xl mb-10 xl:mb-20 px-4 text-center"
+          className="text-white font-serif font-bold text-[clamp(1.5rem,5vw,2.5rem)] xl:text-5xl mb-6 lg:mb-10 xl:mb-20 px-4 text-center"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
@@ -153,7 +153,7 @@ export default function Header() {
             if (!event.currentTarget.contains(event.relatedTarget)) setFocusWithin(false);
           }}
           onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
-          onPointerLeave={() => setHovered(false)} className="mx-auto mb-8 w-full max-w-2xl px-4 sm:mb-12 xl:mb-16">
+          onPointerLeave={() => setHovered(false)} className="mx-auto mb-5 w-full max-w-2xl px-4 lg:mb-12 xl:mb-16">
           <h2 id="universe-heading" className="mb-3 text-center text-lg font-semibold text-white">
             {english ? "Our worlds" : "Nos univers"}
           </h2>
@@ -204,7 +204,7 @@ export default function Header() {
 
         {/* Texte d'accroche et bouton après le carousel */}
         <motion.p
-          className="font-serif text-white text-base sm:text-xl xl:text-4xl font-medium mb-7 xl:mb-12 text-center max-w-2xl px-4 xl:px-2"
+          className="font-serif text-white text-base sm:text-xl xl:text-4xl font-medium mb-5 lg:mb-7 xl:mb-12 text-center max-w-2xl px-4 xl:px-2"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
@@ -215,7 +215,7 @@ export default function Header() {
         </motion.p>
         <MotionLink
           to={localizedPath("/branch")}
-          className="inline-block bg-[#1834ebb5] text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition mb-16"
+          className="inline-block bg-[#1834ebb5] text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition mb-8 lg:mb-16"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}

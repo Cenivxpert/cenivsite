@@ -41,7 +41,7 @@ export default function Section10() {
       <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
 
       {/* Content */}
-      <div className="relative z-20 w-full container mx-auto px-4 py-10 sm:py-14 lg:py-20">
+      <div className="relative z-20 w-full container mx-auto px-4 py-7 sm:py-8 lg:py-20">
         <MobileCardStack count={cards.length} className="row items-wrapper mobile-card-stack mobile-depth-stack flex flex-col md:flex-row gap-8 mx-[-32px] justify-center">
           {(active, stacked, previous) => cards.map((card, idx) => (
             <motion.div

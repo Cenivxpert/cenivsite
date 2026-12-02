@@ -46,7 +46,7 @@ export default function ContactPro() {
 
       <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
         {/* Header */}
-        <header className="relative py-20">
+        <header className="relative pt-12 pb-8 sm:pt-14 sm:pb-10 lg:py-20">
           <div className="container mx-auto px-4">
             <Link 
               to={localizedPath("/")}
@@ -78,7 +78,7 @@ export default function ContactPro() {
         </header>
 
         {/* Contacts Grid */}
-        <main className="container mx-auto px-4 pb-20">
+        <main className="container mx-auto px-4 pb-8 sm:pb-10 lg:pb-20">
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
               {(english ? englishContacts : contacts).map((contact, idx) => (

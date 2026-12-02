@@ -48,7 +48,7 @@ export default function Section15() {
   const translate = (value: string) => english ? translations[value] ?? value : value;
 
   return (
-    <section className="relative isolate flex w-full items-center justify-center overflow-hidden bg-[#001822] py-8 md:py-16">
+    <section className="relative isolate flex w-full items-center justify-center overflow-hidden bg-[#001822] py-7 sm:py-8 lg:py-16">
       <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
       <div
         aria-hidden="true"
@@ -64,7 +64,7 @@ export default function Section15() {
             <div className="content-wrapper w-full">
               <div className="title-wrapper lg:mb-12 flex flex-col items-center lg:items-start">
                 <motion.h2
-                  className="mbr-section-title font-serif text-white text-4xl lg:text-5xl font-medium mb-6 mt-4 lg:pr-48 lg:whitespace-nowrap text-center lg:text-left"
+                  className="mbr-section-title font-serif text-white text-4xl lg:text-5xl font-medium mb-3 lg:mb-6 lg:mt-4 lg:pr-48 lg:whitespace-nowrap text-center lg:text-left"
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7 }}

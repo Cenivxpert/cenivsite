@@ -81,7 +81,7 @@ export default function Footer() {
     <footer className="relative isolate border-t border-white/15 bg-[#001822] text-white">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,#0b6263_0%,transparent_62%),radial-gradient(ellipse_at_bottom_right,#9b603c_0%,transparent_55%)]" />
       <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
-      <div className="mx-auto max-w-7xl px-5 pt-9 sm:px-8 sm:pt-12">
+      <div className="mx-auto max-w-7xl px-5 pt-7 sm:px-8 lg:pt-12 max-sm:pt-6">
         <div className="grid grid-cols-1 gap-x-5 gap-y-6 lg:grid-cols-3">
           {groups.map(({ title, links, social }, index) => (
             <nav key={title} aria-label={title}>
@@ -108,7 +108,7 @@ export default function Footer() {
             </nav>
           ))}
         </div>
-        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/20 pt-3 text-sm">
+        <div className="mt-5 lg:mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/20 pt-3 text-sm">
           <span>© {new Date().getFullYear()} CENIV</span>
           <span>{english ? "Marrakech, Morocco" : "Marrakech, Maroc"}</span>
           <div className="flex items-center gap-2" aria-label={english ? "Language" : "Langue"}>
@@ -120,7 +120,7 @@ export default function Footer() {
             {english ? "Back to top ↑" : "Retour en haut ↑"}
           </button>
         </div>
-        <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden pb-7 pt-4 font-serif text-[clamp(3rem,14vw,11rem)] font-bold leading-none tracking-[0.05em] text-white/25">
+        <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden pb-5 pt-3 lg:pb-7 lg:pt-4 font-serif text-[clamp(3rem,14vw,11rem)] font-bold leading-none tracking-[0.05em] text-white/25">
           CENIV
         </div>
       </div>

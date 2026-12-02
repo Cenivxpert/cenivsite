@@ -16,7 +16,7 @@ export default function MentionsLegales() {
 
       <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
         {/* Header */}
-        <header className="relative py-20">
+        <header className="relative pt-12 pb-8 sm:pt-14 sm:pb-10 lg:py-20">
           <div className="container mx-auto px-4">
             <Link 
               to={localizedPath("/")}
@@ -39,7 +39,7 @@ export default function MentionsLegales() {
         </header>
 
         {/* Content */}
-        <main className="container mx-auto px-4 pb-20">
+        <main className="container mx-auto px-4 pb-8 sm:pb-10 lg:pb-20">
           <div className="max-w-4xl mx-auto">
             <motion.div
               className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8 md:p-12"

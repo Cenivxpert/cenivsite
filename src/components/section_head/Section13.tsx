@@ -40,7 +40,7 @@ export default function Section13() {
   const translate = (value: string) => english ? translations[value] ?? value : value;
 
   return (
-    <section className="relative isolate w-full lg:min-h-screen flex items-center justify-center md:overflow-hidden py-10 sm:py-14 lg:py-20">
+    <section className="relative isolate w-full lg:min-h-screen flex items-center justify-center md:overflow-hidden py-7 sm:py-8 lg:py-20">
       <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
 
       {/* Content */}
@@ -140,8 +140,8 @@ export default function Section13() {
         /* Tablette uniquement */
         @media (min-width: 768px) and (max-width: 992px) {
           .image-wrap img { height: 280px !important; max-height: 280px !important; }
-          .item { margin-bottom: 24px !important; }
-          .title-wrapper { margin-bottom: 40px !important; }
+          .item { margin-bottom: 0 !important; }
+          .title-wrapper { margin-bottom: 24px !important; }
         }
         
         /* Mobile spécifique */

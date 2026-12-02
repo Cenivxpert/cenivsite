@@ -136,10 +136,10 @@ export default function Section7() {
       <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0" />
 
       {/* Content */}
-      <div className="relative z-20 w-full container mx-auto px-4 sm:px-8 xl:px-12 pt-5 sm:pt-8 lg:pt-12 pb-10 sm:pb-14 lg:pb-20">
+      <div className="relative z-20 w-full container mx-auto px-4 sm:px-8 xl:px-12 pt-5 sm:pt-8 lg:pt-12 pb-7 sm:pb-8 lg:pb-20">
         <div className="content-wrapper flex flex-col items-center">
           {/* Title & Description */}
-          <div className="title-wrapper mb-6 sm:mb-10 md:mb-12 flex flex-col items-center">
+          <div className="title-wrapper mb-5 sm:mb-7 lg:mb-12 flex flex-col items-center">
             <motion.h2
               className={`whitespace-nowrap text-center font-serif font-bold leading-tight text-white mb-4 md:mb-8 ${english ? "text-[clamp(0.875rem,4.3vw,3.75rem)]" : "text-[clamp(1rem,5.7vw,3.75rem)]"}`}
               initial={{ opacity: 0, y: 40 }}
@@ -171,7 +171,7 @@ export default function Section7() {
                     className="embla__slide flex-[0_0_100%] min-w-0 px-0"
                   >
                     <div className="slide-content flex flex-col items-center">
-                      <div className="item-img mb-8 w-full max-w-4xl">
+                      <div className="item-img mb-5 lg:mb-8 w-full max-w-4xl">
                         <img
                           src={slide.img}
                           alt=""
@@ -217,7 +217,7 @@ export default function Section7() {
             </div>
             
             {/* Dots indicator */}
-            <div className="flex justify-center gap-2 mt-6">
+            <div className="flex justify-center gap-2 mt-3 lg:mt-6">
               {slides.map((_, idx) => (
                 <button
                   key={idx}
@@ -233,7 +233,7 @@ export default function Section7() {
             </div>
           </div>
           {/* Button */}
-          <div className="mbr-section-btn text-center mt-10">
+          <div className="mbr-section-btn text-center mt-5 lg:mt-10">
             <Link
               className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition mt-2 lg:mt-24 inline-block"
               to={localizedPath("/branch")}

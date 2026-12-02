@@ -40,7 +40,7 @@ export default function Section3() {
       <div className="absolute inset-0 bg-[#060606] opacity-70 z-10"></div>
 
       {/* Content */}
-      <div className="relative z-20 w-full flex flex-col md:flex-row items-center justify-center container mx-auto py-10 sm:py-14 lg:py-20 px-4">
+      <div className="relative z-20 w-full flex flex-col md:flex-row items-center justify-center container mx-auto py-6 sm:py-8 lg:py-20 px-4">
         {/* Text Card */}
         <div className="w-full md:w-1/2 flex flex-col items-start justify-center px-0 py-4 sm:px-4 lg:px-8 lg:py-8">
           <motion.div

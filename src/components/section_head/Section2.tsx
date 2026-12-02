@@ -25,7 +25,7 @@ export default function Section2() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full min-h-[clamp(23rem,55svh,35rem)] xl:min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative w-full min-h-[clamp(18rem,42svh,28rem)] lg:min-h-[clamp(23rem,55svh,35rem)] xl:min-h-screen flex items-center justify-center overflow-hidden"
     >
       {/* Background image + Overlay + Parallax */}
       <div
@@ -41,7 +41,7 @@ export default function Section2() {
       <div className="absolute inset-0 bg-black opacity-60 z-10"></div>
 
       {/* Contenu principal */}
-      <div className="relative z-20 w-full flex flex-col items-center justify-center px-4 text-center">
+      <div className="relative z-20 w-full flex flex-col items-center justify-center px-4 py-8 lg:py-0 text-center">
         <motion.h1
           className="font-serif text-white text-[clamp(1.875rem,7vw,4rem)] xl:text-8xl font-bold mb-2 leading-none"
           initial={{ opacity: 0, y: 40 }}

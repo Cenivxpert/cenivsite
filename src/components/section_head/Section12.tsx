@@ -32,7 +32,7 @@ export default function Section12() {
 
   return (
     <section
-      className="relative isolate w-full overflow-hidden bg-[#001822] py-10 sm:py-12 lg:py-16"
+      className="relative isolate w-full overflow-hidden bg-[#001822] py-7 sm:py-8 lg:py-16"
       onPointerMove={(event) => {
         if (event.pointerType !== "mouse") return;
         const bounds = event.currentTarget.getBoundingClientRect();
@@ -47,7 +47,7 @@ export default function Section12() {
 
       <div className="relative w-full container mx-auto px-4">
         {/* GRID - desktop: 2 cols, mobile 1 col */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-8 items-center">
           {/* G A U C H E : Titre + Tabs + Texte */}
           <div className="flex min-w-0 flex-col justify-start pl-3 pr-1 lg:pl-8 lg:pr-0">
             {/* Ligne horizontal : titre + onglets */}

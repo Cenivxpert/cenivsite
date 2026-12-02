@@ -87,14 +87,13 @@ export default function Section17() {
   };
 
   return (
-    <section className="relative isolate w-full py-10 md:py-12 xl:py-20 flex items-center justify-center overflow-hidden">
+    <section className="relative isolate w-full py-7 sm:py-8 lg:py-12 xl:py-20 flex items-center justify-center overflow-hidden">
       <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4">
         <div className="row">
           <div className="col-12">
-            <div className="content-wrapper relative flex justify-center items-center rounded-[1000px] border border-[#586102] overflow-hidden py-[100px] md:py-[100px] px-4 md:px-0 bg-transparent"
-              style={{ minHeight: "500px" }}>
+            <div className="content-wrapper relative flex justify-center items-center rounded-[1000px] border border-[#586102] overflow-hidden py-[100px] px-4 md:px-0 bg-transparent lg:min-h-[500px]">
               {/* Image de fond */}
               <div className="image-wrapper absolute inset-0 w-full h-full">
                 <img
@@ -227,7 +226,7 @@ export default function Section17() {
       {/* Responsive styles */}
       <style>{`
         /* Tablette uniquement */
-        @media (min-width: 768px) and (max-width: 992px) {
+        @media (min-width: 768px) and (max-width: 1023px) {
           .content-wrapper { border-radius: 32px !important; padding: 24px !important; }
           .content-wrap { width: 100% !important; }
         }

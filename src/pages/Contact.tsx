@@ -219,7 +219,7 @@ export default function Contact() {
       <Navbar />
 
       <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
-        <div className="container mx-auto px-4 pt-24 pb-10 sm:pb-14 lg:pb-20">
+        <div className="container mx-auto px-4 pt-14 pb-8 sm:pt-16 sm:pb-10 lg:pt-24 lg:pb-20">
           
           {/* Header Hero Section */}
           <div className="text-center mb-10 lg:mb-16 animate-fade-in-up">

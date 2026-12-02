@@ -107,7 +107,7 @@ export default function Section11() {
 
   return (
     <section
-      className="activity-gallery relative isolate w-full py-8 sm:py-12 lg:py-14"
+      className="activity-gallery relative isolate w-full py-6 sm:py-8 lg:py-14"
       aria-label={english ? "Gallery of CENIV activities" : "Galerie des activités CENIV"}
       onPointerDown={startDrag}
       onPointerMove={moveDrag}

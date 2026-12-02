@@ -197,7 +197,7 @@ export default function Branch() {
 
       {/* Hero Section */}
       <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
-        <div className="container mx-auto px-4 pt-24 pb-10 sm:pb-12 lg:pb-16">
+        <div className="container mx-auto px-4 pt-14 pb-8 sm:pt-16 sm:pb-10 lg:pt-24 lg:pb-16">
           {/* Header avec animation */}
           <div className="text-center mb-10 lg:mb-16 animate-fade-in-up">
             <h1 className="text-5xl md:text-7xl font-bold py-2 lg:py-4 mb-4 lg:mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
