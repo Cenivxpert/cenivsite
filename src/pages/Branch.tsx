@@ -196,7 +196,7 @@ export default function Branch() {
       <Navbar />  
 
       {/* Hero Section */}
-      <div className="min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
+      <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
         <div className="container mx-auto px-4 pt-24 pb-10 sm:pb-12 lg:pb-16">
           {/* Header avec animation */}
           <div className="text-center mb-10 lg:mb-16 animate-fade-in-up">
