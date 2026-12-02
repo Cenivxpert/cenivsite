@@ -100,7 +100,7 @@ export default function PhotosGallery() {
       </Helmet>
       <Navbar />
 
-      <section className="min-h-screen text-white">
+      <section className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
         <div className="container mx-auto px-4 pt-24 pb-10 sm:pb-14 lg:pb-20">
           
           {/* Header Hero Section */}

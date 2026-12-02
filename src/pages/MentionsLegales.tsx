@@ -14,7 +14,7 @@ export default function MentionsLegales() {
         <meta name="description" content={english ? "CENIV legal notice" : "Mentions légales de CENIV - Informations juridiques et légales"} />
       </Helmet>
 
-      <div className="min-h-screen text-white">
+      <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
         {/* Header */}
         <header className="relative py-20">
           <div className="container mx-auto px-4">

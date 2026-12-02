@@ -44,7 +44,7 @@ export default function ContactPro() {
         <meta name="description" content={english ? "CENIV business contacts for partnerships and projects" : "Contacts professionnels CENIV - Partenariats, collaborations et projets"} />
       </Helmet>
 
-      <div className="min-h-screen text-white">
+      <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
         {/* Header */}
         <header className="relative py-20">
           <div className="container mx-auto px-4">

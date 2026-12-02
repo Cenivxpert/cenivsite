@@ -102,7 +102,7 @@ export default function Header() {
   return (
     <header ref={headerRef} className="relative min-h-screen w-full overflow-clip md:overflow-hidden">
       {/* Overlay */}
-      <div className="pointer-events-none absolute inset-0 bg-[#001822] opacity-80 z-5 [mask-image:linear-gradient(black_100svh,transparent_145svh)]"></div>
+      <div className="absolute inset-0 bg-[#001822] opacity-80 z-5"></div>
       
       {/* Navbar en haut */}
       <div className="w-full z-20 relative">
@@ -122,7 +122,7 @@ export default function Header() {
           backgroundPosition: `center ${bgPos}px`
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] opacity-40 [mask-image:linear-gradient(black_100svh,transparent_145svh)]"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] opacity-40"></div>
       </div>
 
       {/* Contenu du header */}

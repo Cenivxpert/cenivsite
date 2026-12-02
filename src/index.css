@@ -65,6 +65,13 @@ body {
   background-image: repeating-linear-gradient(52deg, transparent 0 calc(var(--ceniv-grid-step, 84px) - 2px), #87ceca18 calc(var(--ceniv-grid-step, 84px) - 1px), transparent var(--ceniv-grid-step, 84px)), repeating-linear-gradient(-52deg, transparent 0 calc(var(--ceniv-grid-step, 84px) - 2px), #87ceca18 calc(var(--ceniv-grid-step, 84px) - 1px), transparent var(--ceniv-grid-step, 84px));
 }
 
+[style*="--ceniv-grid-origin"].ceniv-stage-grid,
+[style*="--ceniv-grid-origin"].ceniv-page-grid::before {
+  background-size: var(--ceniv-grid-size);
+  background-position: var(--ceniv-grid-origin);
+  background-repeat: no-repeat;
+}
+
 .ceniv-stage-grid {
   mask-image: radial-gradient(ellipse at 45% 35%, black, transparent 78%);
 }

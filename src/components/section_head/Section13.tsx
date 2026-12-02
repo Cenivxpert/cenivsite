@@ -41,6 +41,7 @@ export default function Section13() {
 
   return (
     <section className="relative isolate w-full lg:min-h-screen flex items-center justify-center md:overflow-hidden py-10 sm:py-14 lg:py-20">
+      <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
 
       {/* Content */}
       <div className="relative z-20 w-full container mx-auto px-4">

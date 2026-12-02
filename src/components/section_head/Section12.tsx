@@ -32,7 +32,7 @@ export default function Section12() {
 
   return (
     <section
-      className="relative isolate w-full overflow-hidden py-10 sm:py-12 lg:py-16"
+      className="relative isolate w-full overflow-hidden bg-[#001822] py-10 sm:py-12 lg:py-16"
       onPointerMove={(event) => {
         if (event.pointerType !== "mouse") return;
         const bounds = event.currentTarget.getBoundingClientRect();
@@ -41,6 +41,7 @@ export default function Section12() {
       }}
       onPointerLeave={(event) => event.currentTarget.style.removeProperty("--ceniv-stage-pointer")}
     >
+      <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
       <div aria-hidden="true" className="ceniv-stage-light pointer-events-none absolute inset-0 -z-10" />
       <div aria-hidden="true" className="ceniv-stage-light ceniv-stage-light-extra pointer-events-none absolute inset-0 -z-10" />
 

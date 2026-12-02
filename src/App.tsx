@@ -105,11 +105,40 @@ function useDesktopScrollbar() {
   }, [])
 }
 
+function useAlignedPageGrid(pathname: string, locale: string) {
+  useLayoutEffect(() => {
+    const page = document.getElementById('ceniv-page')
+    if (!page) return
+
+    const layers = Array.from(page.querySelectorAll<HTMLElement>('.ceniv-stage-grid:not([class*="--ceniv-grid-step"]), .ceniv-page-grid'))
+    const align = () => {
+      const origin = page.getBoundingClientRect()
+      const offsets = layers.map(layer => layer.getBoundingClientRect())
+      page.style.setProperty('--ceniv-grid-size', `${origin.width}px ${origin.height}px`)
+      layers.forEach((layer, index) => {
+        const bounds = offsets[index]
+        layer.style.setProperty('--ceniv-grid-origin', `${origin.left - bounds.left}px ${origin.top - bounds.top}px`)
+      })
+    }
+
+    align()
+    const observer = new ResizeObserver(align)
+    observer.observe(page)
+    page.querySelectorAll('main, section, footer, header').forEach(element => observer.observe(element))
+    window.addEventListener('resize', align)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', align)
+    }
+  }, [pathname, locale])
+}
+
 export default function App() {
   useDesktopScrollbar()
   usePageScroll()
   const { pathname } = useLocation()
   const { locale } = useSiteLanguage()
+  useAlignedPageGrid(pathname, locale)
   const path = pathname.replace(/\/$/, '') || '/'
   const indexed = indexedPaths.has(path)
   return (
@@ -119,7 +148,7 @@ export default function App() {
         {indexed && <meta property="og:url" content={`https://cenivxpert.com${path}`} />}
         {!indexed && <meta name="robots" content="noindex,follow" />}
       </Helmet>
-      <div className="ceniv-page-grid min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-gray-100">
+      <div id="ceniv-page" className="min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-gray-100">
         <Routes>
         {/* Pages indépendantes (sans Header/Footer) */}
         <Route path="/about" element={<About />} />

@@ -15,7 +15,7 @@ export default function PolitiqueEditoriale() {
         <meta name="description" content={english ? "CENIV editorial principles, values and quality standards" : "Politique éditoriale de CENIV - Nos principes, valeurs et standards de qualité"} />
       </Helmet>
 
-      <div className="min-h-screen text-white">
+      <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
         {/* Header */}
         <header className="relative py-20">
           <div className="container mx-auto px-4">
