@@ -95,7 +95,7 @@ export default function Section15() {
                       onClick={() => setOpen(open === idx ? null : idx)}
                     >
                       <h4 className="panel-title-edit font-serif text-white text-lg md:text-xl mb-0">
-                        {translate(item.question)}
+                        {translate(item.question).replace(/ \?$/, "\u00A0?")}
                       </h4>
                       <div
                         className={`icon-wrapper w-12 h-12 min-w-12 flex items-center justify-center ml-4 rounded-full bg-[#586102] transition-all duration-300 shadow-lg`}
