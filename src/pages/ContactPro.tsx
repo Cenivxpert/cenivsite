@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
@@ -48,10 +49,34 @@ const contactActions = [
   { fr: "Contacter la rédaction", en: "Contact the newsroom", ar: "التواصل مع فريق التحرير", base: "#271e11", accent: "#c48a27" },
 ];
 
+const sceneSheet = "/assets/image/contact-pro-scenes.svg";
+
+function ContactScenes({ frames, arabic, base }: { frames: readonly number[]; arabic: boolean; base: string }) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
+      <div className="absolute inset-y-0 end-0 w-[78%] md:w-[68%]">
+        {frames.map((frame, index) => (
+          <svg key={frame} viewBox={`${(frame % 4) * 384 + 1} ${Math.round(Math.floor(frame / 4) * 1024 / 3) + 1} 382 339`}
+            preserveAspectRatio="xMidYMid slice" focusable="false"
+            className={`absolute inset-0 h-full w-full ${index ? "contact-scene-rotation" : ""}`}
+            style={index ? { animationDuration: `${frames.length * 7}s`, animationDelay: `${index * 7 - 7}s` } : undefined}
+            data-frames={frames.length}>
+            <image href={sceneSheet} width="1536" height="1024" />
+          </svg>
+        ))}
+      </div>
+      <div className="absolute inset-0" style={{
+        backgroundImage: `linear-gradient(to ${arabic ? "left" : "right"}, ${base} 0%, ${base}fa 29%, ${base}da 51%, ${base}50 76%, ${base}20 100%), linear-gradient(to top, ${base}aa, transparent 45%)`,
+      }} />
+    </div>
+  );
+}
+
 export default function ContactPro() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === 'en';
   const arabic = locale === "ar";
+  const [paused, setPaused] = useState(false);
   return (
     <>
       <Helmet>
@@ -93,23 +118,45 @@ export default function ContactPro() {
         </header>
 
         {/* Contacts Grid */}
-        <main className="container mx-auto px-4 pb-8 sm:pb-10 lg:pb-20">
+        <main className="container mx-auto px-4 pb-8 sm:pb-10 lg:pb-20" data-scenes-paused={paused}>
+          <style>{`
+            .contact-scene-rotation { opacity: 0; animation: contact-scene-pair linear infinite; }
+            .contact-scene-rotation[data-frames="4"] { animation-name: contact-scene-quartet; }
+            [data-scenes-paused="true"] .contact-scene-rotation { animation-play-state: paused; }
+            @keyframes contact-scene-pair {
+              0%, 48%, 100% { opacity: 0; }
+              55%, 93% { opacity: 1; }
+            }
+            @keyframes contact-scene-quartet {
+              0%, 23%, 53%, 100% { opacity: 0; }
+              30%, 46% { opacity: 1; }
+            }
+            @media (prefers-reduced-motion: reduce) { .contact-scene-rotation { animation: none; } }
+          `}</style>
           <div className="max-w-6xl mx-auto">
+            <div className="mb-3 flex justify-end motion-reduce:hidden">
+              <button type="button" onClick={() => setPaused(value => !value)} className="min-h-11 rounded-full border border-white/25 px-3 text-xs text-white/90 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                {paused
+                  ? arabic ? "استئناف حركة الصور" : english ? "Resume background images" : "Reprendre le défilement des images"
+                  : arabic ? "إيقاف حركة الصور مؤقتًا" : english ? "Pause background images" : "Mettre les images en pause"}
+              </button>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-10">
               {(arabic ? arabicContacts : english ? englishContacts : contacts).map((contact, idx) => {
                 const action = contactActions[idx];
                 return (
                 <motion.div
                   key={contact.department}
-                  className="flex min-w-0 flex-col items-start rounded-2xl border p-5 sm:p-8"
+                  className="relative isolate flex min-h-56 min-w-0 flex-col items-start overflow-hidden rounded-2xl border p-5 sm:p-8"
                   style={{ borderColor: `${action.accent}80`, backgroundColor: action.base, backgroundImage: `radial-gradient(ellipse at top right, ${action.accent}45, transparent 75%)` }}
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.1 * idx }}
                 >
-                  <h3 className="mb-2 font-serif text-2xl font-bold text-white">{contact.department}</h3>
-                  <h4 className="text-xl font-semibold text-white mb-4">{contact.name}</h4>
-                  <p className="text-gray-300 mb-6">{contact.description}</p>
+                  <ContactScenes frames={[idx * 2, idx * 2 + 1]} arabic={arabic} base={action.base} />
+                  <h3 className="mb-2 max-w-[75%] font-serif text-2xl font-bold text-white">{contact.department}</h3>
+                  <h4 className="text-xl font-semibold text-white mb-4 max-w-[75%]">{contact.name}</h4>
+                  <p className="text-white/90 mb-6 max-w-[75%]">{contact.description}</p>
                   
                   <a href={`mailto:cenivxpert.mk96@outlook.com?subject=${encodeURIComponent(contact.department)}`}
                     className="mt-auto inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-white/35 bg-[#001822]/45 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-transparent hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
@@ -123,12 +170,14 @@ export default function ContactPro() {
 
             {/* Informations générales */}
             <motion.div
-              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8"
+              className="relative isolate overflow-hidden rounded-2xl border border-[#D4A373]/45 bg-[#001822] p-5 sm:p-8"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.5 }}
             >
-              <h3 className="text-2xl font-bold text-[#D4A373] mb-6">{arabic ? "معلومات عامة" : english ? "General information" : "Informations générales"}</h3>
+              <ContactScenes frames={[8, 9, 10, 11]} arabic={arabic} base="#001822" />
+              <div className="max-w-[85%] md:max-w-[65%]">
+              <h3 className="text-2xl font-bold text-[#f3c495] mb-6">{arabic ? "معلومات عامة" : english ? "General information" : "Informations générales"}</h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>
@@ -166,6 +215,7 @@ export default function ContactPro() {
                   {arabic ? "السبت: 10 صباحًا–4 مساءً" : english ? "Saturday: 10 am–4 pm" : "Samedi : 10h00 - 16h00"}<br />
                   {arabic ? "الأحد: مغلق" : english ? "Sunday: Closed" : "Dimanche : Fermé"}
                 </p>
+              </div>
               </div>
             </motion.div>
           </div>
