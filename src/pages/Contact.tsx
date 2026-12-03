@@ -74,6 +74,7 @@ const englishCopy: Record<string, string> = {
 export default function Contact() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
+  const arabic = locale === "ar";
   const translate = (text: string) => english ? englishCopy[text] ?? text : text;
   const [formData, setFormData] = useState<FormData>({
     name: '',
@@ -188,7 +189,7 @@ export default function Contact() {
   const contactInfo = {
     email: "cenivxpert.mk96@outlook.com",
     phone: "+212 601 058 129",
-    address: english ? "Marrakech, Morocco" : "Marrakech, Maroc",
+    address: arabic ? "مراكش، المغرب" : english ? "Marrakech, Morocco" : "Marrakech, Maroc",
     website: "https://cenivxpert.com",
     socials: [
       { name: "CENIV | Design, Digital & Communication", background: "#102433", accent: "#379ccc", url: "https://www.linkedin.com/company/ceniv-design-digital-communication", icon: "💼" },
@@ -203,7 +204,7 @@ export default function Contact() {
     <>
       <Helmet>
         <title>Contact - CENIV</title>
-        <meta name="description" content={english ? "Contact CENIV for design, digital communications and media projects." : "Contactez CENIV pour vos projets de design, de communication digitale et de création de contenu."} />
+        <meta name="description" content={arabic ? "تواصل مع CENIV لمشاريع التصميم والتواصل الرقمي والإعلام." : english ? "Contact CENIV for design, digital communications and media projects." : "Contactez CENIV pour vos projets de design, de communication digitale et de création de contenu."} />
         <meta name="keywords" content="CENIV, contact, devis, design, communication digitale, Marrakech" />
       </Helmet>
       <Navbar />
@@ -215,16 +216,16 @@ export default function Contact() {
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_0%,#1b9d9633,transparent_60%),radial-gradient(ellipse_at_95%_70%,#f2746430,transparent_55%)]" />
             <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">Contact</h1>
             <p className="mt-3 max-w-[55ch] leading-relaxed text-white/90 sm:text-lg">
-              {english ? "Tell us about your design, digital communications or media project." : "Parlons de votre projet de design, de communication digitale ou de création de contenu."}
+              {arabic ? "حدّثنا عن مشروعك في التصميم أو التواصل الرقمي أو إنتاج المحتوى." : english ? "Tell us about your design, digital communications or media project." : "Parlons de votre projet de design, de communication digitale ou de création de contenu."}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
               <a href={`mailto:${contactInfo.email}`} className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#15172e] hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                 <span aria-hidden="true" className="inline-grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#9DE7B1] leading-none text-[#16452A]">↗</span>
-                {english ? "Send an email" : "Envoyer un e-mail"}
+                {arabic ? "إرسال بريد إلكتروني" : english ? "Send an email" : "Envoyer un e-mail"}
               </a>
               <span className="min-w-0 text-sm text-[#f3c495]"><EmailAddress address={contactInfo.email} /></span>
               <Link to={localizedPath("/contact-pro")} className="inline-flex min-h-11 items-center rounded text-sm underline underline-offset-4 hover:text-[#f3c495] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-                {english ? "Business contact" : "Contact pro"}
+                {arabic ? "التواصل المهني" : english ? "Business contact" : "Contact pro"}
               </Link>
             </div>
           </header>
@@ -342,7 +343,7 @@ export default function Contact() {
 
                 {submitStatus === 'unavailable' && (
                   <p role="status" className="text-sm text-white">
-                    {english ? "The form is temporarily unavailable. Email us at " : "Le formulaire est temporairement indisponible. Écris-nous à "}
+                    {arabic ? "النموذج غير متاح مؤقتًا. راسلنا على " : english ? "The form is temporarily unavailable. Email us at " : "Le formulaire est temporairement indisponible. Écris-nous à "}
                     <a className="underline" href="mailto:cenivxpert.mk96@outlook.com"><EmailAddress address="cenivxpert.mk96@outlook.com" /></a>.
                   </p>
                 )}
