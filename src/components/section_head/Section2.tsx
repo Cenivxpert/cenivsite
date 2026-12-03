@@ -9,6 +9,7 @@ import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 export default function Section2() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
+  const arabic = locale === "ar";
   // Parallax dynamique
   const [bgPos, setBgPos] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
@@ -48,7 +49,7 @@ export default function Section2() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
         >
-          {english ? "What drives us" : "Notre ADN"}
+          {arabic ? "ما يدفعنا للعمل" : english ? "What drives us" : "Notre ADN"}
         </motion.h1>
 
         <motion.p
@@ -57,7 +58,7 @@ export default function Section2() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
         >
-          {english ? "Our mission, vision and values." : "Notre mission, notre vision et nos valeurs."}
+          {arabic ? "رسالتنا ورؤيتنا وقيمنا." : english ? "Our mission, vision and values." : "Notre mission, notre vision et nos valeurs."}
         </motion.p>
 
         <motion.p
@@ -66,7 +67,7 @@ export default function Section2() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
-          {english ? "We make information and opportunities easier to find for the African diaspora." : "Nous facilitons l’accès à l’information et aux opportunités pour la diaspora africaine."}
+          {arabic ? "نسهّل وصول الجاليات الأفريقية إلى المعلومات والفرص." : english ? "We make information and opportunities easier to find for the African diaspora." : "Nous facilitons l’accès à l’information et aux opportunités pour la diaspora africaine."}
         </motion.p>
 
         <div className="mbr-section-btn text-center mt-7 mb-8 lg:mt-12 lg:mb-16">
@@ -74,7 +75,7 @@ export default function Section2() {
             className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition"
             to={localizedPath('/about')}
           >
-            {english ? "Our story" : "Notre Histoire"}
+            {arabic ? "قصتنا" : english ? "Our story" : "Notre Histoire"}
           </Link>
         </div>
       </div>
