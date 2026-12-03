@@ -33,6 +33,7 @@ import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 export default function Section15() {
   const { locale } = useSiteLanguage();
   const english = locale === "en";
+  const arabic = locale === "ar";
   const [open, setOpen] = useState<number | null>(null);
 
   const translations: Record<string, string> = {
@@ -69,7 +70,7 @@ export default function Section15() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7 }}
                 >
-                  {english ? "Frequently asked questions" : "Questions Fréquentes"}
+                  {arabic ? "الأسئلة الشائعة" : english ? "Frequently asked questions" : "Questions Fréquentes"}
                 </motion.h2>
               </div>
             </div>
