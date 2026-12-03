@@ -13,7 +13,7 @@ export default function Navbar() {
 
   function closeMobileMenu() {
     setIsOpen(false);
-    menuButton.current?.focus();
+    menuButton.current?.focus({ preventScroll: true });
   }
 
   const { locale, localizedPath } = useSiteLanguage();
@@ -125,7 +125,7 @@ export default function Navbar() {
               if (isOpen) closeMobileMenu();
               else {
                 setIsOpen(true);
-                requestAnimationFrame(() => mobileMenu.current?.querySelector("button")?.focus());
+                requestAnimationFrame(() => mobileMenu.current?.querySelector("button")?.focus({ preventScroll: true }));
               }
             }}
             aria-controls={isOpen ? "ceniv-mobile-navigation" : undefined}
@@ -144,11 +144,10 @@ export default function Navbar() {
         <motion.div
           ref={mobileMenu}
           id="ceniv-mobile-navigation"
-          initial={{ x: '100%', opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          exit={{ x: '100%', opacity: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 0.3 }}
-          className="fixed top-16 right-0 w-64 max-w-full h-[calc(100dvh-4rem)] overflow-y-auto backdrop-blur-xl bg-black/80 shadow-lg flex flex-col py-6 px-8 lg:hidden z-50"
+          className="absolute top-full end-0 w-64 max-w-full h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-[#101c26] shadow-lg flex flex-col py-6 px-8 lg:hidden z-50"
         >
           <button
             className="self-end mb-8 text-white text-2xl"
