@@ -38,7 +38,13 @@ export default function Section13() {
   "Contact Pro": "Business enquiries",
   "Politique Éditoriale": "Editorial policy"
 };
-  const translate = (value: string) => english ? translations[value] ?? value : value;
+  const arabicCopy: Record<string, string> = {
+    "Mentions Légales": "الإشعارات القانونية",
+    "Lire Ici": "اقرأ المزيد",
+    "Contact Pro": "التواصل المهني",
+    "Politique Éditoriale": "السياسة التحريرية",
+  };
+  const translate = (value: string) => arabic ? arabicCopy[value] ?? value : english ? translations[value] ?? value : value;
 
   return (
     <section className="relative isolate w-full lg:min-h-screen flex items-center justify-center md:overflow-hidden py-7 sm:py-8 lg:py-20">
@@ -102,7 +108,7 @@ export default function Section13() {
                       <h4 className="item-title font-serif text-white text-xl md:text-2xl font-bold mb-4 text-center">
                         <span className="sr-only">{translate(card.title)}</span>
                         <span aria-hidden="true">
-                          {translate(card.title).split(" ").map((word, wordIndex, words) => (
+                          {arabic ? translate(card.title) : translate(card.title).split(" ").map((word, wordIndex, words) => (
                             <span key={wordIndex}>
                               {wordIndex > 0 && " "}
                               <span className="inline-block">
