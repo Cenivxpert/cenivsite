@@ -268,13 +268,15 @@ export default function Contact() {
             <p className="mt-3 max-w-[55ch] leading-relaxed text-white/90 sm:text-lg md:max-w-[55%]">
               {arabic ? "حدّثنا عن مشروعك في التصميم أو التواصل الرقمي أو إنتاج المحتوى." : english ? "Tell us about your design, digital communications or media project." : "Parlons de votre projet de design, de communication digitale ou de création de contenu."}
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div className="mt-5 flex flex-col items-start gap-3">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <a href={`mailto:${contactInfo.email}`} className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#15172e] hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                 <span aria-hidden="true" className="inline-grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#9DE7B1] leading-none text-[#16452A]">↗</span>
                 {arabic ? "إرسال بريد إلكتروني" : english ? "Send an email" : "Envoyer un e-mail"}
               </a>
               <span className="min-w-0 text-sm text-[#f3c495]"><EmailAddress address={contactInfo.email} /></span>
-              <Link to={localizedPath("/contact-pro")} className="inline-flex min-h-11 items-center rounded-full border border-white/40 bg-[#001822]/45 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-transparent hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              </div>
+              <Link to={localizedPath("/contact-pro")} className="inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#15172e] transition-colors hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                 {arabic ? "التواصل المهني" : english ? "Business contact" : "Contact pro"}
               </Link>
             </div>
