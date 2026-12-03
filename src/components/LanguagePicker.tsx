@@ -1,32 +1,60 @@
+import { useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useSiteLanguage } from "../hooks/useSiteLanguage";
 
 const names = { fr: "Français", en: "English", ar: "العربية" } as const;
-const labels = { fr: "Langue", en: "Language", ar: "اللغة" };
+const labels = { fr: "Changer de langue", en: "Change language", ar: "تغيير اللغة" };
 const locales = ["fr", "en", "ar"] as const;
+
+const flags = {
+  fr: "bg-[linear-gradient(90deg,#163e92_33.33%,#fafafa_33.33%,#fafafa_66.66%,#c7283b_66.66%)]",
+  en: "bg-[linear-gradient(90deg,transparent_42%,#c8102e_42%,#c8102e_58%,transparent_58%),linear-gradient(0deg,#fff_42%,#c8102e_42%,#c8102e_58%,#fff_58%)]",
+  ar: "bg-[#bd182c]",
+};
 
 export default function LanguagePicker() {
   const { locale, languageUrl, changeLanguage } = useSiteLanguage();
-  const [left, right] = locales.filter(language => language !== locale);
+  const [expanded, setExpanded] = useState(false);
+  const activeButton = useRef<HTMLButtonElement>(null);
+  const optionsId = useId();
+  const alternatives = locales.filter(language => language !== locale);
+  const bubble = "absolute left-1/2 top-1/2 grid h-11 w-11 place-items-center rounded-full border text-xs font-bold transition-[transform,background-color,box-shadow] duration-300 ease-out motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
   return (
-    <nav aria-label={labels[locale]} dir="ltr" className="inline-flex shrink-0 items-center gap-0.5 pt-1">
-      {[left, locale, right].map(language => (
-        <Link
-          key={language}
-          to={languageUrl(language)}
-          lang={language}
-          aria-label={names[language]}
-          aria-current={language === locale ? "true" : undefined}
-          onClick={() => changeLanguage(language)}
-          className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-full text-[10px] font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-11 sm:w-11 sm:text-xs ${language === locale
-            ? "bg-[#f3c495] text-[#001822] shadow-[0_0_15px_#f3c49566]"
-            : "-translate-y-1.5 border border-white/25 bg-[#082630] text-white hover:border-[#f3c495] hover:text-[#f3c495]"
-          }`}
-        >
-          {language.toUpperCase()}
-        </Link>
-      ))}
-    </nav>
+    <div dir="ltr" className="relative isolate h-14 w-[8.75rem] shrink-0"
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setExpanded(false);
+      }}
+      onKeyDown={event => {
+        if (event.key !== "Escape" || !expanded) return;
+        event.stopPropagation();
+        setExpanded(false);
+        activeButton.current?.focus();
+      }}
+    >
+      <button ref={activeButton} type="button" aria-expanded={expanded} aria-controls={optionsId}
+        aria-label={`${labels[locale]} · ${names[locale]}`}
+        onClick={() => setExpanded(value => !value)}
+        className={`${bubble} z-20 -translate-x-1/2 -translate-y-1/2 border-white/50 shadow-[0_0_14px_#ffffff50] ${expanded ? "bg-[#39414a]" : flags[locale]}`}>
+        {locale === "ar" && !expanded && <span aria-hidden="true" className="absolute top-0.5 text-[10px] leading-none text-[#a7f3a3]">☆</span>}
+        <span className="rounded-full bg-[#07151deb] px-1.5 py-0.5 text-white">{locale.toUpperCase()}</span>
+      </button>
+      <div id={optionsId} aria-hidden={!expanded}>
+        {alternatives.map((language, side) => (
+          <Link key={language} to={languageUrl(language)} lang={language} aria-label={names[language]} tabIndex={expanded ? 0 : -1}
+            onClick={() => {
+              changeLanguage(language);
+              setExpanded(false);
+              activeButton.current?.focus();
+            }}
+            className={`${bubble} border-white/30 bg-[#39414a] text-white ${expanded
+              ? side === 0 ? "-translate-x-[calc(50%+2.9rem)] -translate-y-[calc(50%+0.35rem)]" : "translate-x-[calc(-50%+2.9rem)] -translate-y-[calc(50%+0.35rem)]"
+              : side === 0 ? "pointer-events-none -translate-x-[calc(50%+0.3rem)] -translate-y-[calc(50%+0.1rem)]" : "pointer-events-none translate-x-[calc(-50%+0.3rem)] -translate-y-[calc(50%+0.1rem)]"
+            }`}>
+            <span className={expanded ? undefined : "invisible"}>{language.toUpperCase()}</span>
+          </Link>
+        ))}
+      </div>
+    </div>
   );
 }
