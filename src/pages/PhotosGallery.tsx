@@ -10,9 +10,8 @@ import { useSiteLanguage } from "../hooks/useSiteLanguage";
 const archive = "/press/photos-video-hd/";
 const photos = [
   ["Ceniv-&-Centrafric-Community.jpg", "CENIV et Centrafric Community", "CENIV and Centrafric Community"],
-  ["Ceniv-design.jpeg", "Création visuelle", "Visual design"],
-  ["Ceniv-coding.jpg", "Développement web", "Web development"],
-  ["Studio-Ceniv-2-Goodies.jpg", "Objets aux couleurs de CENIV", "CENIV branded items"],
+  ["Ceniv-coding.jpg", "Poste de développement", "Development workstation"],
+  ["Studio-Ceniv-2-Goodies.jpg", "Matériel de tournage", "Filming equipment"],
 ];
 const videos = [
   ["Studio-Ceniv-1-work.mp4", "En production au studio", "In production at the studio"],
