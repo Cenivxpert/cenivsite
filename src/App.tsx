@@ -133,8 +133,40 @@ function useAlignedPageGrid(pathname: string, locale: string) {
   }, [pathname, locale])
 }
 
+function useExternalLinks() {
+  useLayoutEffect(() => {
+    const page = document.getElementById('ceniv-page')
+    if (!page) return
+
+    const internalHosts = new Set([window.location.host, 'cenivxpert.com', 'www.cenivxpert.com', 'ceniv.vercel.app'])
+    const sync = () => {
+      page.querySelectorAll<HTMLAnchorElement>('a[href]').forEach(link => {
+        const url = new URL(link.href, window.location.href)
+        const external = (url.protocol === 'https:' || url.protocol === 'http:') &&
+          !internalHosts.has(url.host) && !link.hasAttribute('download')
+        if (external) {
+          link.target = '_blank'
+          link.relList.add('noopener', 'noreferrer')
+        } else if (link.hasAttribute('data-ceniv-external-link')) {
+          link.removeAttribute('target')
+          link.relList.remove('noopener', 'noreferrer')
+        }
+        link.toggleAttribute('data-ceniv-external-link', external)
+        link.toggleAttribute('data-ceniv-external-mark', external &&
+          !/[↗⇗]/u.test(link.textContent ?? ''))
+      })
+    }
+
+    sync()
+    const observer = new MutationObserver(sync)
+    observer.observe(page, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] })
+    return () => observer.disconnect()
+  }, [])
+}
+
 export default function App() {
   useDesktopScrollbar()
+  useExternalLinks()
   usePageScroll()
   const { pathname } = useLocation()
   const { locale } = useSiteLanguage()
@@ -149,6 +181,25 @@ export default function App() {
         {!indexed && <meta name="robots" content="noindex,follow" />}
       </Helmet>
       <div id="ceniv-page" className="min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-gray-100">
+        <style>{`
+          a[data-ceniv-external-mark]::after {
+            content: "↗";
+            display: inline-block;
+            margin-inline-start: .35em;
+            font-size: .8em;
+            line-height: 1;
+          }
+          a[data-ceniv-external-mark]:has(> svg:only-child),
+          a[data-ceniv-external-mark]:has(> img:only-child) {
+            position: relative;
+          }
+          a[data-ceniv-external-mark]:has(> svg:only-child)::after,
+          a[data-ceniv-external-mark]:has(> img:only-child)::after {
+            position: absolute;
+            inset-block-start: 0;
+            inset-inline-end: 0;
+          }
+        `}</style>
         <Routes>
         {/* Pages indépendantes (sans Header/Footer) */}
         <Route path="/about" element={<About />} />
