@@ -72,7 +72,9 @@ export default function Footer() {
   proposedDate.setHours(hours, minutes, 0, 0);
   const validTime = time !== "" && proposedDate > now;
   const subject = arabic ? "طلب مكالمة مدتها 15 دقيقة مع CENIV" : english ? "15-minute call request for CENIV" : "Demande d’appel de 15 minutes avec CENIV";
-  const emailBody = english
+  const emailBody = arabic
+    ? `مرحبًا بفريق CENIV،\n\nأود طلب مكالمة مدتها 15 دقيقة.\n\nالتاريخ المقترح: ${dateLabel.format(day)}\nالوقت: ${time} (${timeZone})\nالمشروع أو الموضوع: ${topic.trim()}\n\nيرجى تأكيد الموعد. شكرًا!`
+    : english
     ? `Hello CENIV,\n\nI’d like to request a 15-minute call.\n\nProposed date: ${dateLabel.format(day)}\nTime: ${time} (${timeZone})\nProject or topic: ${topic.trim()}\n\nPlease let me know if this time works for you.\n\nThank you!`
     : `Bonjour CENIV,\n\nJe souhaite proposer un appel de 15 minutes.\n\nDate proposée : ${dateLabel.format(day)}\nHeure : ${time} (${timeZone})\nProjet ou sujet : ${topic.trim()}\n\nPouvez-vous me confirmer si ce créneau vous convient ?\n\nMerci !`;
   const callLink = validTime
