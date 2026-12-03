@@ -36,7 +36,7 @@ export default function Footer() {
         [arabic ? "من نحن" : english ? "About" : "À propos", localizedPath("/about")],
         [arabic ? "الأنشطة" : english ? "Activities" : "Activités", localizedPath("/branch")],
         [arabic ? "الصحافة" : english ? "Press" : "Presse", localizedPath("/press")],
-        ["Contact", localizedPath("/contact")],
+        [arabic ? "اتصل بنا" : "Contact", localizedPath("/contact")],
         [arabic ? "التواصل المهني" : english ? "Business enquiries" : "Contact pro", localizedPath("/contact-pro")],
       ],
     },

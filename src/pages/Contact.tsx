@@ -239,7 +239,7 @@ export default function Contact() {
   return (
     <>
       <Helmet>
-        <title>Contact - CENIV</title>
+        <title>{arabic ? 'اتصل بنا - CENIV' : 'Contact - CENIV'}</title>
         <meta name="description" content={arabic ? "تواصل مع CENIV لمشاريع التصميم والتواصل الرقمي والإعلام." : english ? "Contact CENIV for design, digital communications and media projects." : "Contactez CENIV pour vos projets de design, de communication digitale et de création de contenu."} />
         <meta name="keywords" content="CENIV, contact, devis, design, communication digitale, Marrakech" />
       </Helmet>
@@ -256,7 +256,7 @@ export default function Contact() {
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 hidden md:block" style={{
               backgroundImage: `linear-gradient(to ${arabic ? "left" : "right"}, #001822 14%, #001822f5 32%, #001822b8 51%, #00182212 79%), linear-gradient(to top, #00182260, transparent 55%)`,
             }} />
-            <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">Contact</h1>
+            <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">{arabic ? "اتصل بنا" : "Contact"}</h1>
             <p className="mt-3 max-w-[55ch] leading-relaxed text-white/90 sm:text-lg md:max-w-[55%]">
               {arabic ? "حدّثنا عن مشروعك في التصميم أو التواصل الرقمي أو إنتاج المحتوى." : english ? "Tell us about your design, digital communications or media project." : "Parlons de votre projet de design, de communication digitale ou de création de contenu."}
             </p>
@@ -468,7 +468,7 @@ export default function Contact() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 p-3 sm:p-4 lg:gap-x-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
                     <div className="text-2xl lg:row-span-2">✉️</div>
-                    <p className="text-[#D4A373] font-semibold">Email</p>
+                    <p className="text-[#D4A373] font-semibold">{arabic ? "البريد الإلكتروني" : "Email"}</p>
                     <a href={`mailto:${contactInfo.email}`} className="col-span-2 min-w-0 lg:col-span-1 text-[clamp(0.8125rem,3.8vw,1rem)] text-white [overflow-wrap:anywhere] hover:text-[#D4A373] transition-colors">
                       <EmailAddress address={contactInfo.email} />
                     </a>
