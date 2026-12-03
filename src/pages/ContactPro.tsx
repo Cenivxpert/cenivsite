@@ -3,7 +3,7 @@ import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FaArrowLeft, FaEnvelope, FaMapMarkerAlt, FaLinkedin } from 'react-icons/fa';
+import { FaArrowLeft, FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaPause, FaPlay } from 'react-icons/fa';
 
 const arabicContacts = [
   { department: "الإدارة العامة", name: "فريق CENIV", description: "الشراكات والتعاون" },
@@ -142,10 +142,12 @@ export default function ContactPro() {
           `}</style>
           <div className="max-w-6xl mx-auto">
             <div className="mb-3 flex justify-end motion-reduce:hidden">
-              <button type="button" onClick={() => setPaused(value => !value)} className="min-h-11 rounded-full border border-white/25 px-3 text-xs text-white/90 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
-                {paused
+              <button type="button" onClick={() => setPaused(value => !value)}
+                aria-label={paused
                   ? arabic ? "استئناف حركة الصور" : english ? "Resume background images" : "Reprendre le défilement des images"
                   : arabic ? "إيقاف حركة الصور مؤقتًا" : english ? "Pause background images" : "Mettre les images en pause"}
+                className="grid h-11 w-11 place-items-center rounded-full border border-white/25 text-white hover:border-transparent hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                {paused ? <FaPlay aria-hidden="true" /> : <FaPause aria-hidden="true" />}
               </button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-10">
