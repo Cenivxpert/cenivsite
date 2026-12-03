@@ -1,3 +1,4 @@
+import LanguagePicker from "./LanguagePicker";
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { createPortal } from "react-dom";
@@ -8,7 +9,7 @@ const chameleon = "/assets/ico/ceniv-pulse-chameleon.webp";
 const linkStyle = "inline-block py-1 text-white/90 hover:text-[#f3c495] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4";
 
 export default function Footer() {
-  const { locale, localizedPath, languageUrl, changeLanguage } = useSiteLanguage();
+  const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
   const arabic = locale === "ar";
   const [open, setOpen] = useState(false);
@@ -112,11 +113,7 @@ export default function Footer() {
         <div className="mt-5 lg:mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/20 pt-3 text-sm">
           <span>© {new Date().getFullYear()} CENIV</span>
           <span>{arabic ? "مراكش، المغرب" : english ? "Marrakech, Morocco" : "Marrakech, Maroc"}</span>
-          <div className="flex items-center gap-2" aria-label={arabic ? "اللغة" : english ? "Language" : "Langue"}>
-            {(["fr", "en", "ar"] as const).map((lang) => (
-              <Link key={lang} to={languageUrl(lang)} lang={lang} aria-current={locale === lang ? "true" : undefined} onClick={() => changeLanguage(lang)} className={`rounded-full px-3 py-1 focus-visible:outline ${locale === lang ? "bg-white text-[#001822]" : "hover:bg-white/15"}`}>{lang.toUpperCase()}</Link>
-            ))}
-          </div>
+          <LanguagePicker opensUp />
           <button type="button" className={`${linkStyle} md:ml-auto`} onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>
             {arabic ? "العودة إلى الأعلى ↑" : english ? "Back to top ↑" : "Retour en haut ↑"}
           </button>
