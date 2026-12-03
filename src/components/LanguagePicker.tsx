@@ -19,7 +19,7 @@ export default function LanguagePicker() {
           aria-label={names[language]}
           aria-current={language === locale ? "true" : undefined}
           onClick={() => changeLanguage(language)}
-          className={`relative grid h-11 w-9 shrink-0 place-items-center rounded-full text-[10px] font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-11 sm:text-xs ${language === locale
+          className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-full text-[10px] font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-11 sm:w-11 sm:text-xs ${language === locale
             ? "bg-[#f3c495] text-[#001822] shadow-[0_0_15px_#f3c49566]"
             : "-translate-y-1.5 border border-white/25 bg-[#082630] text-white hover:border-[#f3c495] hover:text-[#f3c495]"
           }`}
