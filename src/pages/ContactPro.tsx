@@ -51,10 +51,10 @@ const contactActions = [
 
 const sceneSheet = "/assets/image/contact-pro-scenes.svg";
 
-function ContactScenes({ frames, arabic, base, banner = false }: { frames: readonly number[]; arabic: boolean; base: string; banner?: boolean }) {
+function ContactScenes({ frames, arabic, base, banner = false, mobileBanner = false }: { frames: readonly number[]; arabic: boolean; base: string; banner?: boolean; mobileBanner?: boolean }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
-      <div className={`absolute inset-y-0 end-0 ${banner ? "w-full" : "w-[78%] md:w-[68%]"}`}>
+      <div className={`absolute inset-y-0 end-0 ${banner || mobileBanner ? "w-full" : "w-[78%] md:w-[68%]"}`}>
         {frames.map((frame, index) => {
           const crop = `${(frame % 4) * 384 + 1} ${Math.round(Math.floor(frame / 4) * 1024 / 3) + 1} 382 339`;
           return (
@@ -73,7 +73,7 @@ function ContactScenes({ frames, arabic, base, banner = false }: { frames: reado
         })}
       </div>
       <div className="absolute inset-0" style={{
-        backgroundImage: `linear-gradient(to ${arabic ? "left" : "right"}, ${base} 0%, ${base}fa 29%, ${base}da 51%, ${base}50 76%, ${base}20 100%), linear-gradient(to top, ${base}aa, transparent 45%)`,
+        backgroundImage: mobileBanner ? `linear-gradient(to top, ${base}, transparent 50%)` : `linear-gradient(to ${arabic ? "left" : "right"}, ${base} 0%, ${base}fa 29%, ${base}da 51%, ${base}50 76%, ${base}20 100%), linear-gradient(to top, ${base}aa, transparent 45%)`,
       }} />
     </div>
   );
@@ -184,8 +184,13 @@ export default function ContactPro() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.5 }}
             >
-              <ContactScenes frames={[8, 9, 10, 11]} arabic={arabic} base="#001822" banner />
-              <div className="max-w-[85%] md:max-w-[65%]">
+              <div className="relative isolate -mx-5 -mt-5 mb-5 h-44 overflow-hidden sm:-mx-8 sm:-mt-8 sm:h-56 md:hidden">
+                <ContactScenes frames={[8, 9, 10, 11]} arabic={arabic} base="#001822" mobileBanner />
+              </div>
+              <div className="absolute inset-0 -z-10 hidden md:block">
+                <ContactScenes frames={[8, 9, 10, 11]} arabic={arabic} base="#001822" banner />
+              </div>
+              <div className="md:max-w-[65%]">
               <h3 className="text-2xl font-bold text-[#f3c495] mb-6">{arabic ? "معلومات عامة" : english ? "General information" : "Informations générales"}</h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
