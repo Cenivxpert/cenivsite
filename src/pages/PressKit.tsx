@@ -36,6 +36,9 @@ export default function PressKit() {
                   <span aria-hidden="true" className="inline-grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#9DE7B1] text-base leading-none text-[#16452A]">↗</span>
                   {arabic ? "اطلب الملف الصحفي" : english ? "Request the press kit" : "Demander le dossier de presse"}
                 </a>
+                <a href={english ? "/press/ceniv-press-en.pdf" : "/press/ceniv-press-fr.pdf"} download className="inline-flex min-h-11 items-center rounded text-sm underline underline-offset-4 hover:text-[#f3c495] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                  {arabic ? "تنزيل الملف الصحفي (PDF، بالفرنسية)" : english ? "Download the press kit (PDF)" : "Télécharger le dossier de presse (PDF)"}
+                </a>
                 <a href="#press-contact" className="inline-flex min-h-11 items-center rounded text-sm underline underline-offset-4 hover:text-[#f3c495] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
                   {arabic ? "التواصل الصحفي" : english ? "Press contact" : "Contact presse"}
                 </a>
