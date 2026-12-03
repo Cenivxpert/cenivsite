@@ -153,7 +153,9 @@ function useExternalLinks() {
         }
         link.toggleAttribute('data-ceniv-external-link', external)
         link.toggleAttribute('data-ceniv-external-mark', external &&
-          !/[↗⇗]/u.test(link.textContent ?? ''))
+          Boolean(link.textContent?.trim()) &&
+          !link.querySelector('svg, img, i, [role="img"], [aria-hidden="true"]') &&
+          !/[↗⇗\p{Extended_Pictographic}]/u.test(link.textContent ?? ''))
       })
     }
 
@@ -188,16 +190,6 @@ export default function App() {
             margin-inline-start: .35em;
             font-size: .8em;
             line-height: 1;
-          }
-          a[data-ceniv-external-mark]:has(> svg:only-child),
-          a[data-ceniv-external-mark]:has(> img:only-child) {
-            position: relative;
-          }
-          a[data-ceniv-external-mark]:has(> svg:only-child)::after,
-          a[data-ceniv-external-mark]:has(> img:only-child)::after {
-            position: absolute;
-            inset-block-start: 0;
-            inset-inline-end: 0;
           }
         `}</style>
         <Routes>
