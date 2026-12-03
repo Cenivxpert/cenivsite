@@ -178,13 +178,15 @@ export default function App() {
   const indexed = indexedPaths.has(path)
   return (
     <HelmetProvider>
-      <Helmet htmlAttributes={{ lang: locale }}>
+      <Helmet htmlAttributes={{ lang: locale, dir: locale === "ar" ? "rtl" : "ltr" }}>
         {indexed && <link rel="canonical" href={`https://cenivxpert.com${path}`} />}
         {indexed && <meta property="og:url" content={`https://cenivxpert.com${path}`} />}
         {!indexed && <meta name="robots" content="noindex,follow" />}
       </Helmet>
       <div id="ceniv-page" className="min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-gray-100">
         <style>{`
+          html[lang="ar"] body, html[lang="ar"] .font-serif { font-family: Tahoma, Arial, sans-serif; }
+          html[dir="rtl"] input[type="email"], html[dir="rtl"] input[type="tel"] { direction: ltr; text-align: start; }
           a[data-ceniv-text-link] {
             text-decoration: underline;
             text-decoration-color: currentColor;
