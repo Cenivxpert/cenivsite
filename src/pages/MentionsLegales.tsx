@@ -26,7 +26,8 @@ export default function MentionsLegales() {
 
       <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
         {/* Header */}
-        <header className="relative pt-12 pb-8 sm:pt-14 sm:pb-10 lg:py-20">
+        <header className="relative isolate overflow-hidden pt-12 pb-8 sm:pt-14 sm:pb-10 lg:py-20">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_23%_0%,#37c7ba26,transparent_58%),radial-gradient(ellipse_at_78%_0%,#ff937c20,transparent_55%)]" />
           <div className="container mx-auto px-4">
             <Link 
               to={localizedPath("/")}
