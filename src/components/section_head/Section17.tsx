@@ -17,15 +17,18 @@ import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 export default function Section17() {
   const { locale } = useSiteLanguage();
   const english = locale === "en";
+  const arabic = locale === "ar";
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: ''
   });
+  const [nameRequired, setNameRequired] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error' | 'unavailable'>('idle');
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    if (name === 'name' && value.trim()) setNameRequired(false);
     setFormData(prev => ({
       ...prev,
       [name]: value
@@ -35,9 +38,9 @@ export default function Section17() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Validation simple
-    if (!formData.name.trim() || !formData.email.trim()) {
-      setSubmitStatus('error');
+    if (!formData.name.trim()) {
+      setNameRequired(true);
+      setSubmitStatus('idle');
       return;
     }
 
@@ -90,7 +93,7 @@ export default function Section17() {
               <div className="image-wrapper absolute inset-0 w-full h-full">
                 <img
                   src="/assets/image/parlonsaffaire.jpg"
-                  alt="Mobirise"
+                  alt=""
                   className="w-full h-full object-cover absolute top-0 left-0"
                   style={{ zIndex: 0 }}
                 />
@@ -113,7 +116,7 @@ export default function Section17() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7 }}
                   >
-                    {english ? "Work with us" : "Parlons Affaires"}
+                    {arabic ? "لنتعاون" : english ? "Work with us" : "Parlons Affaires"}
                   </motion.h2>
                   <div className="text-wrapper">
                     <motion.p
@@ -122,7 +125,7 @@ export default function Section17() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.7, delay: 0.1 }}
                     >
-                      {english ? "Get in touch and we’ll get back to you." : "Envoyez-nous un message, nous vous contacterons dans les plus brefs délais."}
+                      {arabic ? "تواصل معنا وسنرد عليك." : english ? "Get in touch and we’ll get back to you." : "Envoyez-nous un message, nous vous contacterons dans les plus brefs délais."}
                     </motion.p>
                   </div>
                 </div>
@@ -132,40 +135,50 @@ export default function Section17() {
                   className="form-wrapper w-full mt-6"
                   autoComplete="off"
                 >
-              <input type="text" name="website" hidden tabIndex={-1} autoComplete="off" />
+                  <input type="text" name="website" hidden tabIndex={-1} autoComplete="off" />
                   <div className="dragArea row flex flex-col gap-4">
                     <div className="form-group mb-3 w-full">
                       <label htmlFor="section17-name" className="sr-only">
-                        {english ? "Full name" : "Nom complet"}
+                        {arabic ? "الاسم الكامل" : english ? "Full name" : "Nom complet"}
                       </label>
                       <input
                         type="text"
                         id="section17-name"
                         name="name"
+                        maxLength={120}
+                        aria-invalid={nameRequired}
+                        aria-describedby={nameRequired ? "section17-name-error" : undefined}
                         value={formData.name}
                         onChange={handleInputChange}
-                        placeholder={english ? "Name" : "Nom"}
+                        placeholder={arabic ? "الاسم" : english ? "Name" : "Nom"}
                         className="form-control w-full px-4 py-3 rounded-lg border border-white bg-transparent text-white text-lg placeholder:text-white/70 focus:border-[#D4A373] transition"
                         autoComplete="name"
                         required
-                        aria-label={english ? "Full name" : "Nom complet"}
+                        aria-label={arabic ? "الاسم الكامل" : english ? "Full name" : "Nom complet"}
                       />
+                      {nameRequired && (
+                        <p id="section17-name-error" role="alert" className="mt-2 text-sm text-red-200">
+                          {arabic ? "أدخل اسمك." : english ? "Enter your name." : "Saisissez votre nom."}
+                        </p>
+                      )}
                     </div>
                     <div className="form-group mb-3 w-full">
                       <label htmlFor="section17-email" className="sr-only">
-                        {english ? "Email address" : "Adresse email"}
+                        {arabic ? "البريد الإلكتروني" : english ? "Email address" : "Adresse email"}
                       </label>
                       <input
                         type="email"
                         id="section17-email"
                         name="email"
+                        dir="ltr"
+                        maxLength={254}
                         value={formData.email}
                         onChange={handleInputChange}
-                        placeholder="Email"
+                        placeholder={arabic ? "البريد الإلكتروني" : "Email"}
                         className="form-control w-full px-4 py-3 rounded-lg border border-white bg-transparent text-white text-lg placeholder:text-white/70 focus:border-[#D4A373] transition"
                         autoComplete="email"
                         required
-                        aria-label={english ? "Email address" : "Adresse email"}
+                        aria-label={arabic ? "البريد الإلكتروني" : english ? "Email address" : "Adresse email"}
                       />
                     </div>
                     
@@ -174,15 +187,16 @@ export default function Section17() {
                       <motion.div
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
+                        role="status"
                         className="bg-green-500/20 border border-green-400/30 rounded-lg p-4 text-green-200 text-center"
                       >
-                        {english ? "✅ Message sent. We’ll be in touch soon." : "✅ Message envoyé avec succès ! Nous vous contacterons bientôt."}
+                        {arabic ? "✅ تم إرسال الرسالة. سنتواصل معك قريبًا." : english ? "✅ Message sent. We’ll be in touch soon." : "✅ Message envoyé avec succès ! Nous vous contacterons bientôt."}
                       </motion.div>
                     )}
                     
                     {submitStatus === 'unavailable' && (
                       <p role="status" className="text-sm text-white">
-                        {english ? "The form is temporarily unavailable. Email us at " : "Le formulaire est temporairement indisponible. Écris-nous à "}
+                        {arabic ? "النموذج غير متاح مؤقتًا. راسلنا على " : english ? "The form is temporarily unavailable. Email us at " : "Le formulaire est temporairement indisponible. Écris-nous à "}
                         <a className="underline" href="mailto:contact@cenivxpert.com"><EmailAddress address="contact@cenivxpert.com" /></a>.
                       </p>
                     )}
@@ -190,9 +204,10 @@ export default function Section17() {
                       <motion.div
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
+                        role="alert"
                         className="bg-red-500/20 border border-red-400/30 rounded-lg p-4 text-red-200 text-center"
                       >
-                        {english ? "❌ Your message could not be sent. Please try again." : "❌ Erreur lors de l'envoi. Veuillez réessayer."}
+                        {arabic ? "❌ تعذّر إرسال الرسالة. يُرجى المحاولة مجددًا." : english ? "❌ Your message could not be sent. Please try again." : "❌ Erreur lors de l'envoi. Veuillez réessayer."}
                       </motion.div>
                     )}
                     
@@ -206,7 +221,7 @@ export default function Section17() {
                             : 'bg-[#D4A373] text-[#1D2200] hover:bg-[#ba4b0bce]'
                         }`}
                       >
-                        {isSubmitting ? (english ? 'Sending…' : 'Envoi en cours…') : (english ? 'Send' : 'Envoyer')}
+                        {isSubmitting ? (arabic ? 'جارٍ الإرسال…' : english ? 'Sending…' : 'Envoi en cours…') : (arabic ? 'إرسال' : english ? 'Send' : 'Envoyer')}
                       </button>
                     </div>
                   </div>

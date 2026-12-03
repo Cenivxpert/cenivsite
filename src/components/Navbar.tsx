@@ -1,3 +1,4 @@
+import LanguagePicker from "./LanguagePicker";
 // src/components/Navbar.tsx
 
 import { useRef, useState } from 'react';
@@ -15,25 +16,15 @@ export default function Navbar() {
     menuButton.current?.focus();
   }
 
-  const { locale, changeLanguage, languageUrl, localizedPath } = useSiteLanguage();
+  const { locale, localizedPath } = useSiteLanguage();
   const english = locale === 'en';
+  const arabic = locale === "ar";
   const mediaLinks = [
-    { path: "/press", label: english ? "Press kit" : "Dossier de presse" },
-    { path: "/photos-gallery", label: english ? "Photo gallery" : "Galerie photo" },
+    { path: "/press", label: arabic ? "الملف الصحفي" : english ? "Press kit" : "Dossier de presse" },
+    { path: "/photos-gallery", label: arabic ? "معرض الصور" : english ? "Photo gallery" : "Galerie photo" },
   ];
-  const mediaLabel = english ? "Press & media" : "Presse et médias";
-  const languagePicker = (
-    <div className="flex items-center gap-1 rounded-full border border-white/35 px-2 py-1 text-xs text-white" aria-label={english ? 'Language' : 'Langue'}>
-      {(['fr', 'en'] as const).map(language => (
-        <Link key={language} to={languageUrl(language)} onClick={() => changeLanguage(language)}
-          lang={language} aria-label={language === 'fr' ? 'Français' : 'English'}
-          aria-current={locale === language ? 'true' : undefined}
-          className={locale === language ? 'rounded-full bg-white px-2 py-1 font-bold text-black' : 'rounded-full px-2 py-1 hover:bg-white/20'}>
-          {language.toUpperCase()}
-        </Link>
-      ))}
-    </div>
-  );
+  const mediaLabel = arabic ? "الصحافة والإعلام" : english ? "Press & media" : "Presse et médias";
+
 
   return (
     <nav onKeyDown={(event) => {
@@ -69,7 +60,7 @@ export default function Navbar() {
             transition={{ duration: 0.5, delay: 0.1 }}
           >
             <Link to={localizedPath('/')} className="text-white px-3 lg:px-4 py-2 rounded hover:bg-[#ba4b0bce] hover:underline decoration-black decoration-2 underline-offset-[6px] hover:scale-105 transition-all">
-              {english ? 'Home' : 'Accueil'}
+              {arabic ? "الرئيسية" : english ? 'Home' : 'Accueil'}
             </Link>
           </motion.li>
           <motion.li
@@ -78,7 +69,7 @@ export default function Navbar() {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <Link to={localizedPath('/about')} className="text-white px-3 lg:px-4 py-2 rounded hover:bg-[#ba4b0bce] hover:underline decoration-black decoration-2 underline-offset-[6px] hover:scale-105 transition-all">
-              {english ? 'About' : 'À Propos'}
+              {arabic ? "من نحن" : english ? 'About' : 'À Propos'}
             </Link>
           </motion.li>
           <motion.li
@@ -87,7 +78,7 @@ export default function Navbar() {
             transition={{ duration: 0.5, delay: 0.3 }}
           >
             <Link to={localizedPath('/branch')} className="text-white px-3 lg:px-4 py-2 rounded hover:bg-[#ba4b0bce] hover:underline decoration-black decoration-2 underline-offset-[6px] hover:scale-105 transition-all">
-              {english ? 'Activities' : 'Activités'}
+              {arabic ? "الأنشطة" : english ? 'Activities' : 'Activités'}
             </Link>
           </motion.li>
           <motion.li
@@ -99,7 +90,7 @@ export default function Navbar() {
               <summary className="flex cursor-pointer list-none items-center gap-2 whitespace-nowrap rounded px-3 py-2 text-white hover:bg-[#ba4b0bce] hover:underline decoration-black decoration-2 underline-offset-[6px] focus-visible:bg-[#ba4b0bce] focus-visible:underline focus-visible:outline [&::-webkit-details-marker]:hidden">
                 {mediaLabel} <span aria-hidden="true" className="group-open:rotate-180">⌄</span>
               </summary>
-              <ul className="absolute right-0 top-full mt-2 min-w-48 rounded-xl border border-white/20 bg-[#082630] p-2 shadow-xl">
+              <ul className="absolute end-0 top-full mt-2 min-w-48 rounded-xl border border-white/20 bg-[#082630] p-2 shadow-xl">
                 {mediaLinks.map(({ path, label }) => (
                   <li key={path}>
                     <Link to={localizedPath(path)} onClick={(event) => {
@@ -120,13 +111,13 @@ export default function Navbar() {
           transition={{ duration: 0.5, delay: 0.5 }}
         >
           <Link to={localizedPath('/contact')} className="btn btn-primary bg-[#e48a1f] text-gray-900 px-5 py-2 rounded-full hover:bg-[#ba4b0bce] hover:scale-105 transition-all">
-            {english ? 'Contact' : 'Nous Joindre'}
+            {arabic ? "اتصل بنا" : english ? 'Contact' : 'Nous Joindre'}
           </Link>
-          {languagePicker}
+          <LanguagePicker />
         </motion.div>
         {/* Bouton Hamburger mobile */}
         <div className="lg:hidden flex items-center gap-3">
-          {languagePicker}
+          <LanguagePicker />
           <button
             className="w-10 h-10 flex flex-col items-center justify-center rounded-full bg-[#1a202c] text-white space-y-1 hover:scale-105 transition-all"
             ref={menuButton}
@@ -138,7 +129,7 @@ export default function Navbar() {
               }
             }}
             aria-controls={isOpen ? "ceniv-mobile-navigation" : undefined}
-            aria-label={isOpen ? (english ? "Close menu" : "Fermer le menu") : (english ? "Open menu" : "Ouvrir le menu")}
+            aria-label={isOpen ? (arabic ? "إغلاق القائمة" : english ? "Close menu" : "Fermer le menu") : (arabic ? "فتح القائمة" : english ? "Open menu" : "Ouvrir le menu")}
             aria-expanded={isOpen}
           >
             <span className="block w-6 h-0.5 bg-white"></span>
@@ -162,7 +153,7 @@ export default function Navbar() {
           <button
             className="self-end mb-8 text-white text-2xl"
             onClick={closeMobileMenu}
-            aria-label={english ? "Close menu" : "Fermer le menu"}
+            aria-label={arabic ? "إغلاق القائمة" : english ? "Close menu" : "Fermer le menu"}
           >
             &times;
           </button>
@@ -171,21 +162,21 @@ export default function Navbar() {
             className="text-white px-3 lg:px-4 py-2 rounded hover:bg-[#ba4b0bce] hover:underline decoration-black decoration-2 underline-offset-[6px] hover:scale-105 transition-all" 
             onClick={() => setIsOpen(false)}
           >
-            {english ? 'Home' : 'Accueil'}
+            {arabic ? "الرئيسية" : english ? 'Home' : 'Accueil'}
           </Link>
           <Link 
             to={localizedPath('/about')} 
             className="text-white px-3 lg:px-4 py-2 rounded hover:bg-[#ba4b0bce] hover:underline decoration-black decoration-2 underline-offset-[6px] hover:scale-105 transition-all" 
             onClick={() => setIsOpen(false)}
           >
-            {english ? 'About' : 'À Propos'}
+            {arabic ? "من نحن" : english ? 'About' : 'À Propos'}
           </Link>
           <Link 
             to={localizedPath('/branch')} 
             className="text-white px-3 lg:px-4 py-2 rounded hover:bg-[#ba4b0bce] hover:underline decoration-black decoration-2 underline-offset-[6px] hover:scale-105 transition-all" 
             onClick={() => setIsOpen(false)}
           >
-            {english ? 'Activities' : 'Activités'}
+            {arabic ? "الأنشطة" : english ? 'Activities' : 'Activités'}
           </Link>
           <div className="my-2 border-y border-white/15 py-2">
             <p className="px-3 py-1 text-sm font-semibold text-[#f3c495]">{mediaLabel}</p>
@@ -198,7 +189,7 @@ export default function Navbar() {
             className="mt-6 btn btn-primary bg-[#e48a1f] text-gray-900 px-5 py-2 rounded-full hover:bg-[#ba4b0bce] hover:scale-105 transition-all" 
             onClick={() => setIsOpen(false)}
           >
-            {english ? 'Contact' : 'Nous Joindre'}
+            {arabic ? "اتصل بنا" : english ? 'Contact' : 'Nous Joindre'}
           </Link>
         </motion.div>
       )}

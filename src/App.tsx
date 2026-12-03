@@ -133,8 +133,43 @@ function useAlignedPageGrid(pathname: string, locale: string) {
   }, [pathname, locale])
 }
 
+function useSiteLinks() {
+  useLayoutEffect(() => {
+    const page = document.getElementById('ceniv-page')
+    if (!page) return
+
+    const internalHosts = new Set([window.location.host, 'cenivxpert.com', 'www.cenivxpert.com', 'ceniv.vercel.app'])
+    const sync = () => {
+      page.querySelectorAll<HTMLAnchorElement>('a[href]').forEach(link => {
+        const href = link.getAttribute('href') ?? ''
+        const url = URL.canParse(href, window.location.href) ? new URL(href, window.location.href) : null
+        const external = url !== null && (url.protocol === 'https:' || url.protocol === 'http:') &&
+          !internalHosts.has(url.host)
+        if (external) {
+          link.target = '_blank'
+          link.relList.add('noopener', 'noreferrer')
+        } else if (link.hasAttribute('data-ceniv-external-link')) {
+          link.removeAttribute('target')
+          link.relList.remove('noopener', 'noreferrer')
+        }
+        link.toggleAttribute('data-ceniv-external-link', external)
+        const label = link.textContent?.trim() ?? ''
+        const isButton = link.matches('.btn, [role="button"], .rounded-full, .rounded-pill')
+        link.toggleAttribute('data-ceniv-text-link',
+          /\p{L}/u.test(label) && !isButton && !link.closest('nav, [role="navigation"]'))
+      })
+    }
+
+    sync()
+    const observer = new MutationObserver(sync)
+    observer.observe(page, { childList: true, subtree: true, attributes: true, characterData: true, attributeFilter: ['href', 'class'] })
+    return () => observer.disconnect()
+  }, [])
+}
+
 export default function App() {
   useDesktopScrollbar()
+  useSiteLinks()
   usePageScroll()
   const { pathname } = useLocation()
   const { locale } = useSiteLanguage()
@@ -143,12 +178,22 @@ export default function App() {
   const indexed = indexedPaths.has(path)
   return (
     <HelmetProvider>
-      <Helmet htmlAttributes={{ lang: locale }}>
+      <Helmet htmlAttributes={{ lang: locale, dir: locale === "ar" ? "rtl" : "ltr" }}>
         {indexed && <link rel="canonical" href={`https://cenivxpert.com${path}`} />}
         {indexed && <meta property="og:url" content={`https://cenivxpert.com${path}`} />}
         {!indexed && <meta name="robots" content="noindex,follow" />}
       </Helmet>
       <div id="ceniv-page" className="min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-gray-100">
+        <style>{`
+          html[lang="ar"] body, html[lang="ar"] .font-serif { font-family: Tahoma, Arial, sans-serif; }
+          html[dir="rtl"] input[type="email"], html[dir="rtl"] input[type="tel"] { direction: ltr; text-align: start; }
+          a[data-ceniv-text-link] {
+            text-decoration: underline;
+            text-decoration-color: currentColor;
+            text-decoration-thickness: 1px;
+            text-underline-offset: .22em;
+          }
+        `}</style>
         <Routes>
         {/* Pages indépendantes (sans Header/Footer) */}
         <Route path="/about" element={<About />} />

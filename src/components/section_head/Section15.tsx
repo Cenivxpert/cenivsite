@@ -33,6 +33,7 @@ import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 export default function Section15() {
   const { locale } = useSiteLanguage();
   const english = locale === "en";
+  const arabic = locale === "ar";
   const [open, setOpen] = useState<number | null>(null);
 
   const translations: Record<string, string> = {
@@ -45,7 +46,17 @@ export default function Section15() {
   "Quelle est notre politique ?": "Where can I read your policies?",
   "Consultez nos mentions légales et notre politique éditoriale pour plus de détails.": "See our legal notice and editorial policy for more details."
 };
-  const translate = (value: string) => english ? translations[value] ?? value : value;
+  const arabicCopy: Record<string, string> = {
+    "Qu'est-ce que CENIV ?": "ما هي CENIV؟",
+    "CENIV est une entité média et créative dynamique, regroupant diverses branches pour offrir des expériences uniques et percutantes.": "تجمع CENIV بين الإعلام والنشر والخدمات الإبداعية والأدوات الرقمية للجاليات الأفريقية.",
+    "Comment nous contacter ?": "كيف نتواصل معكم؟",
+    "Utilisez notre formulaire de contact ou envoyez un email à notre adresse professionnelle.": "استخدم نموذج التواصل أو راسلنا عبر بريدنا المهني.",
+    "Où trouver nos réseaux ?": "أين أجد حساباتكم؟",
+    "Nos liens sont disponibles en pied de page pour vous connecter à notre univers.": "تجد روابط حساباتنا في أسفل الصفحة.",
+    "Quelle est notre politique ?": "ما سياستكم؟",
+    "Consultez nos mentions légales et notre politique éditoriale pour plus de détails.": "راجع الإشعارات القانونية والسياسة التحريرية للمزيد من التفاصيل.",
+  };
+  const translate = (value: string) => arabic ? arabicCopy[value] ?? value : english ? translations[value] ?? value : value;
 
   return (
     <section className="relative isolate flex w-full items-center justify-center overflow-hidden bg-[#001822] py-7 sm:py-8 lg:py-16">
@@ -69,7 +80,7 @@ export default function Section15() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7 }}
                 >
-                  {english ? "Frequently asked questions" : "Questions Fréquentes"}
+                  {arabic ? "الأسئلة الشائعة" : english ? "Frequently asked questions" : "Questions Fréquentes"}
                 </motion.h2>
               </div>
             </div>

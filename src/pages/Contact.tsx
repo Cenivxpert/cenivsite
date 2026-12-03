@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import EmailAddress from "../components/EmailAddress";
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { useState } from 'react';
@@ -68,11 +69,56 @@ const englishCopy: Record<string, string> = {
   "Le message est requis": "Enter a message.",
   "Le message doit contenir au moins 10 caractères": "Enter at least 10 characters."
 };
+  const arabicCopy: Record<string, string> = {
+    "Contactez-Nous": "اتصل بنا",
+    "Écrivez-nous": "راسلنا",
+    "Nom complet *": "الاسم الكامل *",
+    "Email *": "البريد الإلكتروني *",
+    "Sujet *": "الموضوع *",
+    "Message *": "الرسالة *",
+    "Votre nom": "اسمك",
+    "votre@email.com": "you@example.com",
+    "Choisir un sujet": "اختر موضوعًا",
+    "Design & Branding": "التصميم والهوية البصرية",
+    "Développement Web": "تطوير الويب",
+    "Communication Digitale": "التواصل الرقمي",
+    "Audiovisuel & Média": "السمعي البصري والإعلام",
+    "Partenariat": "الشراكة",
+    "Autre": "أخرى",
+    "Décrivez votre projet en détail...": "أخبرنا عن مشروعك…",
+    "Envoi en cours...": "جارٍ الإرسال…",
+    "Envoyer le message": "إرسال الرسالة",
+    "✅ Message envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.": "✅ تم إرسال الرسالة. سنرد عليك في أقرب وقت.",
+    "❌ Une erreur s'est produite. Veuillez réessayer ou nous contacter directement.": "❌ تعذّر إرسال الرسالة. أعد المحاولة أو تواصل معنا مباشرة.",
+    "Message envoyé !": "تم إرسال الرسالة!",
+    "Merci de nous avoir contactés. Notre équipe vous répondra sous 24h.": "شكرًا لتواصلك معنا. سيرد فريقنا خلال 24 ساعة.",
+    "Nos Coordonnées": "بيانات التواصل",
+    "Téléphone": "الهاتف",
+    "Localisation": "الموقع",
+    "Site web": "الموقع الإلكتروني",
+    "Suivez-nous": "تابعنا",
+    "Disponibilités": "ساعات العمل",
+    "Lundi - Vendredi": "الاثنين–الجمعة",
+    "Samedi": "السبت",
+    "Dimanche": "الأحد",
+    "Fermé": "مغلق",
+    "💡 Réponse sous 24 h en semaine": "💡 نرد خلال 24 ساعة في أيام العمل",
+    "9h00 - 18h00": "09:00–18:00",
+    "10h00 - 16h00": "10:00–16:00",
+    "Le nom est requis": "أدخل اسمك.",
+    "Le nom doit contenir au moins 2 caractères": "أدخل حرفين على الأقل.",
+    "L'email est requis": "أدخل بريدك الإلكتروني.",
+    "Format d'email invalide": "أدخل بريدًا إلكترونيًا صالحًا.",
+    "Le sujet est requis": "اختر موضوعًا.",
+    "Le message est requis": "أدخل رسالة.",
+    "Le message doit contenir au moins 10 caractères": "أدخل عشرة أحرف على الأقل.",
+  };
 
 export default function Contact() {
-  const { locale } = useSiteLanguage();
+  const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
-  const translate = (text: string) => english ? englishCopy[text] ?? text : text;
+  const arabic = locale === "ar";
+  const translate = (text: string) => arabic ? arabicCopy[text] ?? text : english ? englishCopy[text] ?? text : text;
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
@@ -179,70 +225,54 @@ export default function Contact() {
   const contactInfo = {
     email: "contact@cenivxpert.com",
     phone: "+212 601 058 129",
-    address: english ? "Marrakech, Morocco" : "Marrakech, Maroc",
+    address: arabic ? "مراكش، المغرب" : english ? "Marrakech, Morocco" : "Marrakech, Maroc",
     website: "https://cenivxpert.com",
     socials: [
-      { name: "LinkedIn", url: "https://www.linkedin.com/company/ceniv-design-digital-communication", icon: "💼" },
-      { name: "Instagram", url: "https://www.instagram.com/ceniv_official/", icon: "📸" },
-      { name: "Facebook Design", url: "https://www.facebook.com/CenivAlbetaDesign/", icon: "🎨" },
-      { name: "YouTube", url: "https://www.youtube.com/@CENIV-Diaspora", icon: "▶️" },
+      { name: "CENIV | Design, Digital & Communication", background: "#102433", accent: "#379ccc", url: "https://www.linkedin.com/company/ceniv-design-digital-communication", icon: "💼" },
+      { name: "Ceniv Official", background: "#27192d", accent: "#cf629d", url: "https://www.instagram.com/ceniv_official/", icon: "📸" },
+      { name: "Ceniv Albeta Design", background: "#102433", accent: "#379ccc", url: "https://www.facebook.com/CenivAlbetaDesign/", icon: "🎨" },
+      { name: "CENIV TV", background: "#2a161e", accent: "#d34768", url: "https://www.youtube.com/@CENIV-Diaspora", icon: "▶️" },
     ]
   };
 
-  const services = english ? [
-    { name: "Graphic design", icon: "🎨", description: "Logos, visual identity and branding" },
-    { name: "Web design", icon: "💻", description: "Websites, applications and UI/UX" },
-    { name: "Communications", icon: "📢", description: "Strategy, social media and content" },
-    { name: "Video and audio", icon: "🎬", description: "Videos, podcasts and editing" },
-  ] : [
-    { name: "Design Graphique", icon: "🎨", description: "Logo, identité visuelle, branding" },
-    { name: "Web Design", icon: "💻", description: "Sites web, applications, UI/UX" },
-    { name: "Communication", icon: "📢", description: "Stratégie, réseaux sociaux, content" },
-    { name: "Audiovisuel", icon: "🎬", description: "Vidéos, podcasts, montage" }
-  ];
 
   return (
     <>
       <Helmet>
-        <title>Contact - CENIV</title>
-        <meta name="description" content={english ? "Contact CENIV for design, digital communications and media projects." : "Contactez CENIV pour vos projets de design, de communication digitale et de création de contenu."} />
+        <title>{arabic ? 'اتصل بنا - CENIV' : 'Contact - CENIV'}</title>
+        <meta name="description" content={arabic ? "تواصل مع CENIV لمشاريع التصميم والتواصل الرقمي والإعلام." : english ? "Contact CENIV for design, digital communications and media projects." : "Contactez CENIV pour vos projets de design, de communication digitale et de création de contenu."} />
         <meta name="keywords" content="CENIV, contact, devis, design, communication digitale, Marrakech" />
       </Helmet>
       <Navbar />
 
       <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
-        <div className="container mx-auto px-4 pt-14 pb-8 sm:pt-16 sm:pb-10 lg:pt-24 lg:pb-20">
+        <div className="container mx-auto px-4 pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-24 lg:pb-20">
           
-          {/* Header Hero Section */}
-          <div className="text-center mb-10 lg:mb-16 animate-fade-in-up">
-            <div className="inline-flex items-center gap-3 mb-6 px-6 py-3 bg-white/5 backdrop-blur-lg rounded-full border border-white/10">
-              <span className="text-2xl">✉️</span>
-              <span className="text-[#D4A373] font-semibold">Contact</span>
-            </div>
-            <h1 className="text-5xl md:text-7xl font-bold py-2 lg:py-4 mb-4 lg:mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
-              {translate("Contactez-Nous")}
-            </h1>
-            <p className="text-base sm:text-lg lg:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
-              {english ? "Tell us about your design, digital communications or media project." : "Parlons de votre projet de design, de communication digitale ou de création de contenu."}
+          <header className="relative isolate mx-auto mb-8 max-w-7xl overflow-hidden rounded-3xl border border-white/15 bg-[#001822] px-5 pb-7 pt-36 sm:px-8 md:py-10 lg:mb-12 lg:px-12 lg:py-12">
+            <img src="/assets/image/contact-hero.svg" alt="" width="1440" height="655"
+              className="pointer-events-none absolute inset-x-0 top-0 -z-20 h-48 w-full object-cover object-[75%_38%] md:inset-x-auto md:end-0 md:h-full md:w-[66%]" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,#00182210_0%,#00182250_24%,#001822_61%)] md:bg-none"
+              />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 hidden md:block" style={{
+              backgroundImage: `linear-gradient(to ${arabic ? "left" : "right"}, #001822 14%, #001822f5 32%, #001822b8 51%, #00182212 79%), linear-gradient(to top, #00182260, transparent 55%)`,
+            }} />
+            <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">{arabic ? "اتصل بنا" : "Contact"}</h1>
+            <p className="mt-3 max-w-[55ch] leading-relaxed text-white/90 sm:text-lg md:max-w-[55%]">
+              {arabic ? "حدّثنا عن مشروعك في التصميم أو التواصل الرقمي أو إنتاج المحتوى." : english ? "Tell us about your design, digital communications or media project." : "Parlons de votre projet de design, de communication digitale ou de création de contenu."}
             </p>
-          </div>
-
-          {/* Services rapides */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10 lg:mb-16">
-            {services.map((service, index) => (
-              <motion.div
-                key={service.name}
-                className="bg-white/5 backdrop-blur-lg rounded-2xl p-6 border border-white/10 hover:border-[#D4A373]/50 transition-all duration-300 hover:scale-105"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-              >
-                <div className="text-4xl mb-4">{service.icon}</div>
-                <h3 className="text-xl font-bold text-[#D4A373] mb-2">{service.name}</h3>
-                <p className="text-gray-300 text-sm">{service.description}</p>
-              </motion.div>
-            ))}
-          </div>
+            <div className="mt-5 flex flex-col items-start gap-3">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a href={`mailto:${contactInfo.email}`} className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#15172e] hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                <span aria-hidden="true" className="inline-grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#9DE7B1] leading-none text-[#16452A]">↗</span>
+                {arabic ? "إرسال بريد إلكتروني" : english ? "Send an email" : "Envoyer un e-mail"}
+              </a>
+              <span className="min-w-0 text-sm text-[#f3c495]"><EmailAddress address={contactInfo.email} /></span>
+              </div>
+              <Link to={localizedPath("/contact-pro")} className="inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#15172e] transition-colors hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                {arabic ? "التواصل المهني" : english ? "Business contact" : "Contact pro"}
+              </Link>
+            </div>
+          </header>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-12 max-w-7xl mx-auto">
             {/* Formulaire de contact */}
@@ -255,7 +285,7 @@ export default function Contact() {
               <h2 className="text-3xl font-bold text-[#D4A373] mb-8">{translate("Écrivez-nous")}</h2>
               
               <form onSubmit={handleSubmit} className="space-y-6">
-              <input type="text" name="website" hidden tabIndex={-1} autoComplete="off" />
+                  <input type="text" name="website" hidden tabIndex={-1} autoComplete="off" />
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="name" className="block text-white font-semibold mb-2">
@@ -265,12 +295,16 @@ export default function Contact() {
                       type="text"
                       id="name"
                       name="name"
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? "name-error" : undefined}
+                      autoComplete="name"
                       value={formData.name}
                       onChange={handleInputChange}
                       required
                       className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:border-[#D4A373] focus:outline-none focus:ring-2 focus:ring-[#D4A373]/50 transition-all"
                       placeholder={translate("Votre nom")}
                     />
+                      {errors.name && <p id="name-error" className="mt-2 text-sm text-red-200">{translate(errors.name)}</p>}
                   </div>
                   
                   <div>
@@ -281,12 +315,17 @@ export default function Contact() {
                       type="email"
                       id="email"
                       name="email"
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? "email-error" : undefined}
+                      dir="ltr"
+                      autoComplete="email"
                       value={formData.email}
                       onChange={handleInputChange}
                       required
                       className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:border-[#D4A373] focus:outline-none focus:ring-2 focus:ring-[#D4A373]/50 transition-all"
                       placeholder={translate("votre@email.com")}
                     />
+                      {errors.email && <p id="email-error" className="mt-2 text-sm text-red-200">{translate(errors.email)}</p>}
                   </div>
                 </div>
 
@@ -297,6 +336,8 @@ export default function Contact() {
                   <select
                     id="subject"
                     name="subject"
+                    aria-invalid={Boolean(errors.subject)}
+                    aria-describedby={errors.subject ? "subject-error" : undefined}
                     value={formData.subject}
                     onChange={handleInputChange}
                     required
@@ -310,6 +351,7 @@ export default function Contact() {
                     <option value="partenariat" className="bg-[#001822]">{translate("Partenariat")}</option>
                     <option value="autre" className="bg-[#001822]">{translate("Autre")}</option>
                   </select>
+                    {errors.subject && <p id="subject-error" className="mt-2 text-sm text-red-200">{translate(errors.subject)}</p>}
                 </div>
 
                 <div>
@@ -319,6 +361,8 @@ export default function Contact() {
                   <textarea
                     id="message"
                     name="message"
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? "message-error" : undefined}
                     value={formData.message}
                     onChange={handleInputChange}
                     required
@@ -326,6 +370,7 @@ export default function Contact() {
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:border-[#D4A373] focus:outline-none focus:ring-2 focus:ring-[#D4A373]/50 transition-all resize-none"
                     placeholder={translate("Décrivez votre projet en détail...")}
                   />
+                    {errors.message && <p id="message-error" className="mt-2 text-sm text-red-200">{translate(errors.message)}</p>}
                 </div>
 
                 <button
@@ -358,7 +403,7 @@ export default function Contact() {
 
                 {submitStatus === 'unavailable' && (
                   <p role="status" className="text-sm text-white">
-                    {english ? "The form is temporarily unavailable. Email us at " : "Le formulaire est temporairement indisponible. Écris-nous à "}
+                    {arabic ? "النموذج غير متاح مؤقتًا. راسلنا على " : english ? "The form is temporarily unavailable. Email us at " : "Le formulaire est temporairement indisponible. Écris-nous à "}
                     <a className="underline" href="mailto:contact@cenivxpert.com"><EmailAddress address="contact@cenivxpert.com" /></a>.
                   </p>
                 )}
@@ -366,6 +411,7 @@ export default function Contact() {
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
+                    role="alert"
                     className="bg-red-500/20 border border-red-500/50 rounded-xl p-4 text-red-300"
                   >
                     {translate("❌ Une erreur s'est produite. Veuillez réessayer ou nous contacter directement.")}
@@ -422,7 +468,7 @@ export default function Contact() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 p-3 sm:p-4 lg:gap-x-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
                     <div className="text-2xl lg:row-span-2">✉️</div>
-                    <p className="text-[#D4A373] font-semibold">Email</p>
+                    <p className="text-[#D4A373] font-semibold">{arabic ? "البريد الإلكتروني" : "Email"}</p>
                     <a href={`mailto:${contactInfo.email}`} className="col-span-2 min-w-0 lg:col-span-1 text-[clamp(0.8125rem,3.8vw,1rem)] text-white [overflow-wrap:anywhere] hover:text-[#D4A373] transition-colors">
                       <EmailAddress address={contactInfo.email} />
                     </a>
@@ -469,10 +515,11 @@ export default function Contact() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center gap-3 p-4 bg-[#D4A373]/10 rounded-xl hover:bg-[#ba4b0bce] hover:text-white transition-all duration-300 transform hover:scale-105"
+                      className="group flex items-center gap-3 rounded-xl border p-4 transition-colors hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      style={{ borderColor: `${social.accent}80`, backgroundImage: `radial-gradient(ellipse at top right, ${social.accent}45, transparent 75%), linear-gradient(${social.background}b3, ${social.background}b3)` }}
                     >
-                      <span className="text-xl group-hover:animate-bounce">{social.icon}</span>
-                      <span className="font-medium">{social.name}</span>
+                      <span aria-hidden="true" className="shrink-0 text-xl">{social.icon}</span>
+                      <span className="min-w-0 font-semibold">{social.name}</span>
                     </a>
                   ))}
                 </div>
@@ -505,24 +552,6 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* CSS personnalisé pour les animations */}
-        <style>{`
-          @keyframes fade-in-up {
-            from {
-              opacity: 0;
-              transform: translateY(30px);
-            }
-            to {
-              opacity: 1;
-              transform: translateY(0);
-            }
-          }
-          
-          .animate-fade-in-up {
-            animation: fade-in-up 0.8s ease-out forwards;
-            opacity: 0;
-          }
-        `}</style>
       </div>
 
       <Footer />

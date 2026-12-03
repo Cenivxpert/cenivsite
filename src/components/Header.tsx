@@ -31,13 +31,23 @@ const universeSlides = universeActions.flatMap(([name, actionFr, actionEn, backg
   activities.filter((activity) => activity.name === name).map((activity) => ({ ...activity, actionFr, actionEn, background, accent })),
 );
 
+const arabicUniverses: Record<string, { description: string; action: string }> = {
+  "Ceniv Blog": { description: "موارد للدراسة والعمل وريادة الأعمال.", action: "" },
+  "Ceniv News": { description: "أخبار الجاليات الأفريقية وبلدانها الأصلية.", action: "اقرأ الأخبار" },
+  "Ceniv Édition": { description: "أدلّة رقمية للسفر واكتشاف وجهات جديدة.", action: "تصفّح الأدلة" },
+  "CENIV TV": { description: "فيديوهات وقصص عن الجاليات الأفريقية.", action: "شاهد الفيديوهات" },
+  "Ceniv Albeta Design": { description: "تصميم بصري وهوية إبداعية.", action: "شاهد الأعمال" },
+  "Ceniv Pulse": { description: "مساعد لإدارة شبكات التواصل وتحليل الأداء.", action: "افتح Pulse" },
+};
+
 const MotionLink = motion.create(Link);
 
 export default function Header() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
+  const arabic = locale === "ar";
   const reducedMotion = useReducedMotion();
-  const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", loop: true });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", loop: true, direction: arabic ? "rtl" : "ltr" });
   const [currentIndex, setCurrentIndex] = useState(0);
   const [resumeAt, setResumeAt] = useState(0);
   const [focusWithin, setFocusWithin] = useState(false);
@@ -143,7 +153,7 @@ export default function Header() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
-          {english ? "Welcome to CENIV" : "Bienvenue chez CENIV"}
+          {arabic ? "مرحبًا بكم في CENIV" : english ? "Welcome to CENIV" : "Bienvenue chez CENIV"}
         </motion.h1>
 
         <section
@@ -155,9 +165,9 @@ export default function Header() {
           onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
           onPointerLeave={() => setHovered(false)} className="mx-auto mb-5 w-full max-w-2xl px-4 lg:mb-12 xl:mb-16">
           <h2 id="universe-heading" className="mb-3 text-center text-lg font-semibold text-white">
-            {english ? "Our worlds" : "Nos univers"}
+            {arabic ? "مجالاتنا" : english ? "Our worlds" : "Nos univers"}
           </h2>
-          <div ref={emblaRef} onPointerDownCapture={delayAutoplay} className="overflow-hidden rounded-2xl">
+          <div ref={emblaRef} dir={arabic ? "rtl" : "ltr"} onPointerDownCapture={delayAutoplay} className="overflow-hidden rounded-2xl">
             <div className="flex touch-pan-y">
               {universeSlides.map((slide, index) => (
                 <div key={slide.name} aria-hidden={index !== currentIndex} className="min-w-0 flex-[0_0_91%] pr-2 sm:flex-[0_0_100%] sm:pr-0">
@@ -167,15 +177,15 @@ export default function Header() {
                     <div className="min-w-0 text-white">
                       <div aria-hidden="true" className="mb-2 h-0.5 w-9 rounded-full" style={{ backgroundColor: slide.accent }} />
                       <h3 className="text-lg font-bold italic leading-tight sm:text-xl">{slide.name}</h3>
-                      <p className="mt-1 text-sm leading-snug text-white sm:text-base">{english ? slide.en : slide.fr}</p>
+                      <p className="mt-1 text-sm leading-snug text-white sm:text-base">{arabic ? arabicUniverses[slide.name]?.description ?? slide.fr : english ? slide.en : slide.fr}</p>
                       {slide.url ? (
                         <a tabIndex={index === currentIndex ? 0 : -1} href={slide.url} className="mt-1 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-white px-3 text-sm font-semibold text-[#15172e] hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                           <span aria-hidden="true" className="inline-grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#9DE7B1] text-base leading-none text-[#16452A]">↗</span>
-                          {english ? slide.actionEn : slide.actionFr}
+                          {arabic ? arabicUniverses[slide.name]?.action ?? slide.actionFr : english ? slide.actionEn : slide.actionFr}
                         </a>
                       ) : (
                         <span className="mt-2 inline-block text-xs font-semibold text-[#ffc17d]">
-                          {english ? "In development" : "En préparation"}
+                          {arabic ? "قيد الإعداد" : english ? "In development" : "En préparation"}
                         </span>
                       )}
                     </div>
@@ -185,7 +195,7 @@ export default function Header() {
             </div>
           </div>
           <fieldset className="mt-2 flex justify-center">
-            <legend className="sr-only">{english ? "Select an activity" : "Choisir une activité"}</legend>
+            <legend className="sr-only">{arabic ? "اختر نشاطًا" : english ? "Select an activity" : "Choisir une activité"}</legend>
             {universeSlides.map((slide, index) => (
               <label key={slide.name} className="grid h-11 w-10 cursor-pointer place-items-center">
                 <input
@@ -213,7 +223,7 @@ export default function Header() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
         >
-          {english
+          {arabic ? "تشارك CENIV الأخبار والفرص مع الجاليات الأفريقية حول العالم." : english
             ? "CENIV shares news and opportunities with the African diaspora worldwide."
             : "CENIV partage l’actualité et les opportunités avec la diaspora africaine dans le monde."}
         </motion.p>
@@ -224,7 +234,7 @@ export default function Header() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
         >
-          {english ? "Explore our activities" : "Découvrir les activités"}
+          {arabic ? "اكتشف أنشطتنا" : english ? "Explore our activities" : "Découvrir les activités"}
         </MotionLink>
       </div>
 

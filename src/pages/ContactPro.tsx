@@ -1,8 +1,16 @@
+import { useState } from "react";
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FaArrowLeft, FaEnvelope, FaMapMarkerAlt, FaLinkedin } from 'react-icons/fa';
+import { FaArrowLeft, FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaPause, FaPlay } from 'react-icons/fa';
+
+const arabicContacts = [
+  { department: "الإدارة العامة", name: "فريق CENIV", description: "الشراكات والتعاون" },
+  { department: "CENIV TV", name: "الإنتاج السمعي البصري", description: "الفيديو والأفلام الوثائقية" },
+  { department: "Ceniv Albeta Design", name: "استوديو إبداعي", description: "الهوية البصرية والتصميم الجرافيكي" },
+  { department: "Ceniv News", name: "فريق التحرير", description: "التغطية الإعلامية والعلاقات الصحفية" },
+];
 
 const englishContacts = [
   { department: "Management", name: "CENIV team", description: "Partnerships and collaboration" },
@@ -34,14 +42,53 @@ const contacts = [
   }
 ];
 
+const contactActions = [
+  { fr: "Proposer un partenariat", en: "Propose a partnership", ar: "اقتراح شراكة", base: "#082630", accent: "#46bdb1" },
+  { fr: "Parler d’un projet vidéo", en: "Discuss a video project", ar: "مناقشة مشروع فيديو", base: "#2a161e", accent: "#d34768" },
+  { fr: "Demander un devis design", en: "Request a design quote", ar: "طلب عرض سعر للتصميم", base: "#102433", accent: "#379ccc" },
+  { fr: "Contacter la rédaction", en: "Contact the newsroom", ar: "التواصل مع فريق التحرير", base: "#271e11", accent: "#c48a27" },
+];
+
+const sceneSheet = "/assets/image/contact-pro-scenes.svg";
+
+function ContactScenes({ frames, arabic, base, banner = false }: { frames: readonly number[]; arabic: boolean; base: string; banner?: boolean }) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
+      <div className={`absolute inset-y-0 end-0 ${banner ? "w-full" : "w-[78%] md:w-[68%]"}`}>
+        {frames.map((frame, index) => {
+          const crop = `${(frame % 4) * 384 + 1} ${Math.round(Math.floor(frame / 4) * 1024 / 3) + 1} 382 339`;
+          return (
+            <svg key={frame} viewBox={banner ? "0 0 840 339" : crop}
+              preserveAspectRatio={banner ? (arabic ? "xMinYMid meet" : "xMaxYMid meet") : "xMidYMid slice"}
+              focusable="false" className={`absolute inset-0 h-full w-full ${index ? "contact-scene-rotation" : ""}`}
+              style={index ? { animationDuration: `${frames.length * 7}s`, animationDelay: `${index * 7 - 7}s` } : undefined}
+              data-frames={frames.length}>
+              {banner ? (
+                <svg x={arabic ? 0 : 458} width="382" height="339" viewBox={crop} overflow="hidden">
+                  <image href={sceneSheet} width="1536" height="1024" />
+                </svg>
+              ) : <image href={sceneSheet} width="1536" height="1024" />}
+            </svg>
+          );
+        })}
+      </div>
+      <div className="absolute inset-0" style={{
+        backgroundImage: `linear-gradient(to ${arabic ? "left" : "right"}, ${base} 0%, ${base}fa 29%, ${base}da 51%, ${base}50 76%, ${base}20 100%), linear-gradient(to top, ${base}aa, transparent 45%)`,
+      }} />
+    </div>
+  );
+}
+
 export default function ContactPro() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === 'en';
+  const arabic = locale === "ar";
+  const [paused, setPaused] = useState(false);
   return (
     <>
       <Helmet>
-        <title>{english ? "Business contact - CENIV" : "Contact Professionnel - CENIV"}</title>
-        <meta name="description" content={english ? "CENIV business contacts for partnerships and projects" : "Contacts professionnels CENIV - Partenariats, collaborations et projets"} />
+        <title>{arabic ? "التواصل المهني - CENIV" : english ? "Business contact - CENIV" : "Contact Professionnel - CENIV"}</title>
+        <meta name="description" content={arabic ? "تواصل مع CENIV بشأن الشراكات والمشاريع" : english ? "CENIV business contacts for partnerships and projects" : "Contacts professionnels CENIV - Partenariats, collaborations et projets"} />
       </Helmet>
 
       <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
@@ -53,8 +100,8 @@ export default function ContactPro() {
               state={{ restoreHomeScroll: true }}
               className="inline-flex items-center gap-2 text-[#D4A373] hover:text-white transition-colors mb-8"
             >
-              <FaArrowLeft />
-              {english ? "Back to home" : "Retour à l'accueil"}
+              <FaArrowLeft aria-hidden="true" className={arabic ? "rotate-180" : undefined} />
+              {arabic ? "العودة إلى الرئيسية" : english ? "Back to home" : "Retour à l'accueil"}
             </Link>
             
             <motion.h1
@@ -63,7 +110,7 @@ export default function ContactPro() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
-              {english ? "Business contact" : "Contact Professionnel"}
+              {arabic ? "التواصل المهني" : english ? "Business contact" : "Contact Professionnel"}
             </motion.h1>
             
             <motion.p
@@ -72,63 +119,90 @@ export default function ContactPro() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
             >
-              {english ? "Work with us on creative and media projects" : "Collaborons ensemble sur vos projets créatifs et médiatiques"}
+              {arabic ? "تعاون معنا في مشاريع إبداعية وإعلامية" : english ? "Work with us on creative and media projects" : "Collaborons ensemble sur vos projets créatifs et médiatiques"}
             </motion.p>
           </div>
         </header>
 
         {/* Contacts Grid */}
-        <main className="container mx-auto px-4 pb-8 sm:pb-10 lg:pb-20">
+        <main className="container mx-auto px-4 pb-8 sm:pb-10 lg:pb-20" data-scenes-paused={paused}>
+          <style>{`
+            .contact-scene-rotation { opacity: 0; animation: contact-scene-pair linear infinite; }
+            .contact-scene-rotation[data-frames="4"] { animation-name: contact-scene-quartet; }
+            [data-scenes-paused="true"] .contact-scene-rotation { animation-play-state: paused; }
+            @keyframes contact-scene-pair {
+              0%, 48%, 100% { opacity: 0; }
+              55%, 93% { opacity: 1; }
+            }
+            @keyframes contact-scene-quartet {
+              0%, 23%, 53%, 100% { opacity: 0; }
+              30%, 46% { opacity: 1; }
+            }
+            @media (prefers-reduced-motion: reduce) { .contact-scene-rotation { animation: none; } }
+          `}</style>
           <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-              {(english ? englishContacts : contacts).map((contact, idx) => (
+            <div className="mb-3 flex justify-end motion-reduce:hidden">
+              <button type="button" onClick={() => setPaused(value => !value)}
+                aria-label={paused
+                  ? arabic ? "استئناف حركة الصور" : english ? "Resume background images" : "Reprendre le défilement des images"
+                  : arabic ? "إيقاف حركة الصور مؤقتًا" : english ? "Pause background images" : "Mettre les images en pause"}
+                className="grid h-11 w-11 place-items-center rounded-full border border-white/25 text-white hover:border-transparent hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                {paused ? <FaPlay aria-hidden="true" /> : <FaPause aria-hidden="true" />}
+              </button>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-10">
+              {(arabic ? arabicContacts : english ? englishContacts : contacts).map((contact, idx) => {
+                const action = contactActions[idx];
+                return (
                 <motion.div
-                  key={idx}
-                  className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8 hover:border-[#D4A373] transition-colors duration-300"
+                  key={contact.department}
+                  className="relative isolate flex min-h-56 min-w-0 flex-col items-start overflow-hidden rounded-2xl border p-5 sm:p-8"
+                  style={{ borderColor: `${action.accent}80`, backgroundColor: action.base, backgroundImage: `radial-gradient(ellipse at top right, ${action.accent}45, transparent 75%)` }}
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.1 * idx }}
                 >
-                  <h3 className="text-2xl font-bold text-[#D4A373] mb-2">{contact.department}</h3>
-                  <h4 className="text-xl font-semibold text-white mb-4">{contact.name}</h4>
-                  <p className="text-gray-300 mb-6">{contact.description}</p>
+                  <ContactScenes frames={[idx * 2, idx * 2 + 1]} arabic={arabic} base={action.base} />
+                  <h3 className="mb-2 max-w-[75%] font-serif text-2xl font-bold text-white">{contact.department}</h3>
+                  <h4 className="text-xl font-semibold text-white mb-4 max-w-[75%]">{contact.name}</h4>
+                  <p className="text-white/90 mb-6 max-w-[75%]">{contact.description}</p>
                   
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3">
-                      <FaEnvelope className="text-[#D4A373]" />
-                      <a href={`mailto:contact@cenivxpert.com?subject=${encodeURIComponent(contact.department)}`} className="text-white hover:text-[#D4A373] transition-colors">
-                        {english ? "Email CENIV" : "Écrire à CENIV"}
-                      </a>
-                    </div>
-                  </div>
+                  <a href={`mailto:contact@cenivxpert.com?subject=${encodeURIComponent(contact.department)}`}
+                    className="mt-auto inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-white/35 bg-[#001822]/45 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-transparent hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                    <FaEnvelope aria-hidden="true" className="shrink-0" />
+                    {action[locale]}
+                  </a>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Informations générales */}
             <motion.div
-              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8"
+              className="relative isolate overflow-hidden rounded-2xl border border-[#D4A373]/45 bg-[#001822] p-5 sm:p-8"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.5 }}
             >
-              <h3 className="text-2xl font-bold text-[#D4A373] mb-6">{english ? "General information" : "Informations générales"}</h3>
+              <ContactScenes frames={[8, 9, 10, 11]} arabic={arabic} base="#001822" banner />
+              <div className="max-w-[85%] md:max-w-[65%]">
+              <h3 className="text-2xl font-bold text-[#f3c495] mb-6">{arabic ? "معلومات عامة" : english ? "General information" : "Informations générales"}</h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>
                   <h4 className="text-xl font-semibold text-white mb-4 flex items-center gap-3">
                     <FaMapMarkerAlt className="text-[#D4A373]" />
-                    {english ? "Location" : "Adresse"}
+                    {arabic ? "الموقع" : english ? "Location" : "Adresse"}
                   </h4>
                   <p className="text-gray-300 leading-relaxed">
-                    {english ? "Marrakech, Morocco" : "Marrakech, Maroc"}
+                    {arabic ? "مراكش، المغرب" : english ? "Marrakech, Morocco" : "Marrakech, Maroc"}
                   </p>
                 </div>
                 
                 <div>
                   <h4 className="text-xl font-semibold text-white mb-4 flex items-center gap-3">
                     <FaLinkedin className="text-[#D4A373]" />
-                    {english ? "Professional networks" : "Réseaux professionnels"}
+                    {arabic ? "الشبكات المهنية" : english ? "Professional networks" : "Réseaux professionnels"}
                   </h4>
                   <div className="space-y-2">
                     <a 
@@ -144,12 +218,13 @@ export default function ContactPro() {
               </div>
               
               <div className="mt-8 pt-8 border-t border-[#586102]">
-                <h4 className="text-xl font-semibold text-white mb-4">{english ? "Opening hours" : "Horaires d'ouverture"}</h4>
+                <h4 className="text-xl font-semibold text-white mb-4">{arabic ? "ساعات العمل" : english ? "Opening hours" : "Horaires d'ouverture"}</h4>
                 <p className="text-gray-300">
-                  {english ? "Monday–Friday: 9 am–6 pm" : "Lundi - Vendredi : 9h00 - 18h00"}<br />
-                  {english ? "Saturday: 10 am–4 pm" : "Samedi : 10h00 - 16h00"}<br />
-                  {english ? "Sunday: Closed" : "Dimanche : Fermé"}
+                  {arabic ? "الاثنين إلى الجمعة: 9 صباحًا–6 مساءً" : english ? "Monday–Friday: 9 am–6 pm" : "Lundi - Vendredi : 9h00 - 18h00"}<br />
+                  {arabic ? "السبت: 10 صباحًا–4 مساءً" : english ? "Saturday: 10 am–4 pm" : "Samedi : 10h00 - 16h00"}<br />
+                  {arabic ? "الأحد: مغلق" : english ? "Sunday: Closed" : "Dimanche : Fermé"}
                 </p>
+              </div>
               </div>
             </motion.div>
           </div>

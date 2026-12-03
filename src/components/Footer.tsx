@@ -1,3 +1,4 @@
+import LanguagePicker from "./LanguagePicker";
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { createPortal } from "react-dom";
@@ -8,8 +9,9 @@ const chameleon = "/assets/ico/ceniv-pulse-chameleon.webp";
 const linkStyle = "inline-block py-1 text-white/90 hover:text-[#f3c495] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4";
 
 export default function Footer() {
-  const { locale, localizedPath, languageUrl, changeLanguage } = useSiteLanguage();
+  const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
+  const arabic = locale === "ar";
   const [open, setOpen] = useState(false);
   const [selectedDay, setSelectedDay] = useState(0);
   const [time, setTime] = useState("");
@@ -29,17 +31,17 @@ export default function Footer() {
 
   const groups = [
     {
-      title: "Navigation",
+      title: arabic ? "التنقل" : "Navigation",
       links: [
-        [english ? "About" : "À propos", localizedPath("/about")],
-        [english ? "Activities" : "Activités", localizedPath("/branch")],
-        [english ? "Press" : "Presse", localizedPath("/press")],
-        ["Contact", localizedPath("/contact")],
-        [english ? "Business enquiries" : "Contact pro", localizedPath("/contact-pro")],
+        [arabic ? "من نحن" : english ? "About" : "À propos", localizedPath("/about")],
+        [arabic ? "الأنشطة" : english ? "Activities" : "Activités", localizedPath("/branch")],
+        [arabic ? "الصحافة" : english ? "Press" : "Presse", localizedPath("/press")],
+        [arabic ? "اتصل بنا" : "Contact", localizedPath("/contact")],
+        [arabic ? "التواصل المهني" : english ? "Business enquiries" : "Contact pro", localizedPath("/contact-pro")],
       ],
     },
     {
-      title: english ? "Social media" : "Réseaux",
+      title: arabic ? "شبكات التواصل الاجتماعي" : english ? "Social media" : "Réseaux",
       social: true,
       links: [
         ["YouTube", "https://www.youtube.com/@CENIV-Diaspora", "/assets/ico/icone_réseaux/ico/youtube_logo.ico"],
@@ -49,10 +51,10 @@ export default function Footer() {
       ],
     },
     {
-      title: english ? "Legal" : "Informations légales",
+      title: arabic ? "المعلومات القانونية" : english ? "Legal" : "Informations légales",
       links: [
-        [english ? "Legal notice" : "Mentions légales", localizedPath("/mentions-legales")],
-        [english ? "Editorial policy" : "Politique éditoriale", localizedPath("/politique-editoriale")],
+        [arabic ? "الإشعارات القانونية" : english ? "Legal notice" : "Mentions légales", localizedPath("/mentions-legales")],
+        [arabic ? "السياسة التحريرية" : english ? "Editorial policy" : "Politique éditoriale", localizedPath("/politique-editoriale")],
       ],
     },
   ];
@@ -69,8 +71,10 @@ export default function Footer() {
   const proposedDate = new Date(day);
   proposedDate.setHours(hours, minutes, 0, 0);
   const validTime = time !== "" && proposedDate > now;
-  const subject = english ? "15-minute call request for CENIV" : "Demande d’appel de 15 minutes avec CENIV";
-  const emailBody = english
+  const subject = arabic ? "طلب مكالمة مدتها 15 دقيقة مع CENIV" : english ? "15-minute call request for CENIV" : "Demande d’appel de 15 minutes avec CENIV";
+  const emailBody = arabic
+    ? `مرحبًا بفريق CENIV،\n\nأود طلب مكالمة مدتها 15 دقيقة.\n\nالتاريخ المقترح: ${dateLabel.format(day)}\nالوقت: ${time} (${timeZone})\nالمشروع أو الموضوع: ${topic.trim()}\n\nيرجى تأكيد الموعد. شكرًا!`
+    : english
     ? `Hello CENIV,\n\nI’d like to request a 15-minute call.\n\nProposed date: ${dateLabel.format(day)}\nTime: ${time} (${timeZone})\nProject or topic: ${topic.trim()}\n\nPlease let me know if this time works for you.\n\nThank you!`
     : `Bonjour CENIV,\n\nJe souhaite proposer un appel de 15 minutes.\n\nDate proposée : ${dateLabel.format(day)}\nHeure : ${time} (${timeZone})\nProjet ou sujet : ${topic.trim()}\n\nPouvez-vous me confirmer si ce créneau vous convient ?\n\nMerci !`;
   const callLink = validTime
@@ -110,14 +114,10 @@ export default function Footer() {
         </div>
         <div className="mt-5 lg:mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/20 pt-3 text-sm">
           <span>© {new Date().getFullYear()} CENIV</span>
-          <span>{english ? "Marrakech, Morocco" : "Marrakech, Maroc"}</span>
-          <div className="flex items-center gap-2" aria-label={english ? "Language" : "Langue"}>
-            {(["fr", "en"] as const).map((lang) => (
-              <Link key={lang} to={languageUrl(lang)} lang={lang} aria-current={locale === lang ? "true" : undefined} onClick={() => changeLanguage(lang)} className={`rounded-full px-3 py-1 focus-visible:outline ${locale === lang ? "bg-white text-[#001822]" : "hover:bg-white/15"}`}>{lang.toUpperCase()}</Link>
-            ))}
-          </div>
+          <span>{arabic ? "مراكش، المغرب" : english ? "Marrakech, Morocco" : "Marrakech, Maroc"}</span>
+          <LanguagePicker />
           <button type="button" className={`${linkStyle} md:ml-auto`} onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>
-            {english ? "Back to top ↑" : "Retour en haut ↑"}
+            {arabic ? "العودة إلى الأعلى ↑" : english ? "Back to top ↑" : "Retour en haut ↑"}
           </button>
         </div>
         <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden pb-5 pt-3 lg:pb-7 lg:pt-4 font-serif text-[clamp(3rem,14vw,11rem)] font-bold leading-none tracking-[0.05em] text-white/25">
@@ -136,14 +136,14 @@ export default function Footer() {
           <div id={panelId} hidden={!open} className="relative isolate max-h-[calc(100dvh-6rem)] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-[#d4a373]/45 bg-[#092c37] p-5 shadow-2xl">
             <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10 [--ceniv-grid-step:52px]" />
             <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 className="font-serif text-xl font-bold">{english ? "CENIV Agent" : "Agent CENIV"}</h2>
-              <button type="button" ref={close} onClick={closePanel} aria-label={english ? "Close" : "Fermer"} className="grid h-11 w-11 place-items-center rounded-full text-2xl hover:bg-white/10 focus-visible:outline">×</button>
+              <h2 className="font-serif text-xl font-bold">{arabic ? "مساعد CENIV" : english ? "CENIV Agent" : "Agent CENIV"}</h2>
+              <button type="button" ref={close} onClick={closePanel} aria-label={arabic ? "إغلاق" : english ? "Close" : "Fermer"} className="grid h-11 w-11 place-items-center rounded-full text-2xl hover:bg-white/10 focus-visible:outline">×</button>
             </div>
             <p className="text-sm leading-relaxed text-white/90">
-              {english ? "Propose a time for a 15-minute call. We’ll confirm by email." : "Proposez un créneau pour un appel de 15 minutes. Nous vous le confirmerons par e-mail."}
+              {arabic ? "اقترح موعدًا لمكالمة مدتها 15 دقيقة. سنؤكد الموعد بالبريد الإلكتروني." : english ? "Propose a time for a 15-minute call. We’ll confirm by email." : "Proposez un créneau pour un appel de 15 minutes. Nous vous le confirmerons par e-mail."}
             </p>
             <fieldset className="mt-4">
-              <legend className="mb-2 text-sm font-semibold">{english ? "Choose a day" : "Choisir un jour"}</legend>
+              <legend className="mb-2 text-sm font-semibold">{arabic ? "اختر يومًا" : english ? "Choose a day" : "Choisir un jour"}</legend>
               <div className="grid grid-cols-5 gap-1.5">
                 {days.map((date, index) => (
                   <label key={index} className="min-w-0 cursor-pointer">
@@ -158,24 +158,24 @@ export default function Footer() {
               </div>
             </fieldset>
             <label className="mt-4 block text-sm font-semibold">
-              {english ? "Time" : "Heure"} <span className="font-normal text-white/75">({timeZone})</span>
+              {arabic ? "الوقت" : english ? "Time" : "Heure"} <span className="font-normal text-white/75">({timeZone})</span>
               <input type="time" value={time} onChange={(event) => setTime(event.target.value)}
                 className="mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-white/25 bg-[#001822] px-3 text-white [color-scheme:dark] focus-visible:outline focus-visible:outline-[#f3c495]" />
             </label>
             {time && !validTime && (
-              <p role="status" className="mt-1 text-xs text-[#f3c495]">{english ? "Choose a time in the future." : "Choisissez une heure à venir."}</p>
+              <p role="status" className="mt-1 text-xs text-[#f3c495]">{arabic ? "اختر موعدًا لاحقًا." : english ? "Choose a time in the future." : "Choisissez une heure à venir."}</p>
             )}
             <label className="mt-3 block text-sm font-semibold">
-              {english ? "Project or topic (optional)" : "Projet ou sujet (facultatif)"}
+              {arabic ? "المشروع أو الموضوع (اختياري)" : english ? "Project or topic (optional)" : "Projet ou sujet (facultatif)"}
               <input type="text" value={topic} maxLength={200} onChange={(event) => setTopic(event.target.value)}
                 className="mt-1 block min-h-11 w-full rounded-lg border border-white/25 bg-[#001822] px-3 text-white focus-visible:outline focus-visible:outline-[#f3c495]" />
             </label>
             <a href={callLink} aria-disabled={!callLink}
               className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#f3c495] px-4 py-2 text-center font-semibold text-[#001822] hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-offset-4 aria-disabled:cursor-not-allowed aria-disabled:opacity-55">
-              {english ? "Send request by email" : "Envoyer la demande par e-mail"}
+              {arabic ? "إرسال الطلب بالبريد الإلكتروني" : english ? "Send request by email" : "Envoyer la demande par e-mail"}
             </a>
           </div>
-          <button type="button" ref={trigger} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={panelId} aria-label={english ? "CENIV Agent — call request" : "Agent CENIV — demande d’appel"} className="relative isolate grid h-14 w-14 place-items-center rounded-full border border-[#d4a373] bg-[#123946] shadow-lg hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-16 sm:w-16">
+          <button type="button" ref={trigger} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={panelId} aria-label={arabic ? "مساعد CENIV — طلب مكالمة" : english ? "CENIV Agent — call request" : "Agent CENIV — demande d’appel"} className="relative isolate grid h-14 w-14 place-items-center rounded-full border border-[#d4a373] bg-[#123946] shadow-lg hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-16 sm:w-16">
             <span aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10 rounded-full [--ceniv-grid-step:22px]" />
             <img src={chameleon} alt="" width={50} height={50} className="h-12 w-12 object-contain" />
           </button>

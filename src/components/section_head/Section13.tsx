@@ -31,13 +31,20 @@ import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 export default function Section13() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
+  const arabic = locale === "ar";
   const translations: Record<string, string> = {
   "Mentions Légales": "Legal notice",
   "Lire Ici": "Read more",
   "Contact Pro": "Business enquiries",
   "Politique Éditoriale": "Editorial policy"
 };
-  const translate = (value: string) => english ? translations[value] ?? value : value;
+  const arabicCopy: Record<string, string> = {
+    "Mentions Légales": "الإشعارات القانونية",
+    "Lire Ici": "اقرأ المزيد",
+    "Contact Pro": "التواصل المهني",
+    "Politique Éditoriale": "السياسة التحريرية",
+  };
+  const translate = (value: string) => arabic ? arabicCopy[value] ?? value : english ? translations[value] ?? value : value;
 
   return (
     <section className="relative isolate w-full lg:min-h-screen flex items-center justify-center md:overflow-hidden py-7 sm:py-8 lg:py-20">
@@ -56,7 +63,7 @@ export default function Section13() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7 }}
               >
-                {english ? "Legal and contact" : "Légalité & Contact"}
+                {arabic ? "القانون والتواصل" : english ? "Legal and contact" : "Légalité & Contact"}
               </motion.h2>
               <div className="text-wrapper w-full">
                 <motion.p
@@ -65,7 +72,7 @@ export default function Section13() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.1 }}
                 >
-                  {english ? "Find our contact details and policies." : "Les détails qui comptent."}
+                  {arabic ? "اطّلع على بيانات التواصل وسياساتنا." : english ? "Find our contact details and policies." : "Les détails qui comptent."}
                 </motion.p>
               </div>
             </div>
@@ -101,7 +108,7 @@ export default function Section13() {
                       <h4 className="item-title font-serif text-white text-xl md:text-2xl font-bold mb-4 text-center">
                         <span className="sr-only">{translate(card.title)}</span>
                         <span aria-hidden="true">
-                          {translate(card.title).split(" ").map((word, wordIndex, words) => (
+                          {arabic ? translate(card.title) : translate(card.title).split(" ").map((word, wordIndex, words) => (
                             <span key={wordIndex}>
                               {wordIndex > 0 && " "}
                               <span className="inline-block">
