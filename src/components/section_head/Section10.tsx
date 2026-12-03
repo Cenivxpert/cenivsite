@@ -26,6 +26,7 @@ import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 export default function Section10() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
+  const arabic = locale === "ar";
   const translations: Record<string, string> = {
   "Transparence Totale": "Editorial transparency",
   "Notre politique éditoriale garantit une information honnête et captivante. Pas de blabla inutile ici.": "Our editorial policy sets out how we cover and present the news.",
@@ -34,7 +35,15 @@ export default function Section10() {
   "Collaborons pour créer des campagnes publicitaires qui marquent les esprits et génèrent de l'impact.": "Work with us on campaigns that reach your audience.",
   "Nous contacter": "Contact us"
 };
-  const translate = (value: string) => english ? translations[value] ?? value : value;
+  const arabicCopy: Record<string, string> = {
+    "Transparence Totale": "الشفافية التحريرية",
+    "Notre politique éditoriale garantit une information honnête et captivante. Pas de blabla inutile ici.": "توضح سياستنا التحريرية طريقة تغطيتنا للأخبار وعرضها.",
+    "Notre Ligne": "سياستنا التحريرية",
+    "Partenariats Stratégiques": "الشراكات",
+    "Collaborons pour créer des campagnes publicitaires qui marquent les esprits et génèrent de l'impact.": "لنتعاون على حملات تصل إلى جمهوركم.",
+    "Nous contacter": "تواصل معنا",
+  };
+  const translate = (value: string) => arabic ? arabicCopy[value] ?? value : english ? translations[value] ?? value : value;
 
   return (
     <section className="relative isolate w-full flex items-center justify-center md:overflow-hidden">
