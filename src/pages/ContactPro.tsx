@@ -60,8 +60,9 @@ function ContactScenes({ frames, arabic, base, banner = false, mobileBanner = fa
           return (
             <svg key={frame} viewBox={banner ? "0 0 840 339" : crop}
               preserveAspectRatio={banner ? (arabic ? "xMinYMid meet" : "xMaxYMid meet") : "xMidYMid slice"}
-              focusable="false" className={`absolute inset-0 h-full w-full ${index ? "contact-scene-rotation" : ""}`}
-              style={index ? { animationDuration: `${frames.length * 7}s`, animationDelay: `${index * 7 - 7}s` } : undefined}
+              focusable="false" className="contact-scene-rotation absolute inset-0 h-full w-full"
+              style={{ animationDuration: `${frames.length * 7}s`, animationDelay: `${index === 0 ? 0 : (index - frames.length) * 7}s` }}
+              data-first-frame={index === 0}
               data-frames={frames.length}>
               {banner ? (
                 <svg x={arabic ? 0 : 458} width="382" height="339" viewBox={crop} overflow="hidden">
@@ -127,16 +128,17 @@ export default function ContactPro() {
         {/* Contacts Grid */}
         <main className="container mx-auto px-4 pb-8 sm:pb-10 lg:pb-20" data-scenes-paused={paused}>
           <style>{`
-            .contact-scene-rotation { opacity: 0; animation: contact-scene-pair linear infinite; }
+            .contact-scene-rotation { opacity: 0; animation: contact-scene-pair step-end infinite; }
+            .contact-scene-rotation[data-first-frame="true"] { opacity: 1; }
             .contact-scene-rotation[data-frames="4"] { animation-name: contact-scene-quartet; }
             [data-scenes-paused="true"] .contact-scene-rotation { animation-play-state: paused; }
             @keyframes contact-scene-pair {
-              0%, 48%, 100% { opacity: 0; }
-              55%, 93% { opacity: 1; }
+              0% { opacity: 1; }
+              50%, 100% { opacity: 0; }
             }
             @keyframes contact-scene-quartet {
-              0%, 23%, 53%, 100% { opacity: 0; }
-              30%, 46% { opacity: 1; }
+              0% { opacity: 1; }
+              25%, 100% { opacity: 0; }
             }
             @media (prefers-reduced-motion: reduce) { .contact-scene-rotation { animation: none; } }
           `}</style>
