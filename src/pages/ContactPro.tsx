@@ -37,11 +37,12 @@ const contacts = [
 export default function ContactPro() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === 'en';
+  const arabic = locale === "ar";
   return (
     <>
       <Helmet>
-        <title>{english ? "Business contact - CENIV" : "Contact Professionnel - CENIV"}</title>
-        <meta name="description" content={english ? "CENIV business contacts for partnerships and projects" : "Contacts professionnels CENIV - Partenariats, collaborations et projets"} />
+        <title>{arabic ? "التواصل المهني - CENIV" : english ? "Business contact - CENIV" : "Contact Professionnel - CENIV"}</title>
+        <meta name="description" content={arabic ? "تواصل مع CENIV بشأن الشراكات والمشاريع" : english ? "CENIV business contacts for partnerships and projects" : "Contacts professionnels CENIV - Partenariats, collaborations et projets"} />
       </Helmet>
 
       <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
@@ -54,7 +55,7 @@ export default function ContactPro() {
               className="inline-flex items-center gap-2 text-[#D4A373] hover:text-white transition-colors mb-8"
             >
               <FaArrowLeft />
-              {english ? "Back to home" : "Retour à l'accueil"}
+              {arabic ? "العودة إلى الرئيسية" : english ? "Back to home" : "Retour à l'accueil"}
             </Link>
             
             <motion.h1
@@ -63,7 +64,7 @@ export default function ContactPro() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
-              {english ? "Business contact" : "Contact Professionnel"}
+              {arabic ? "التواصل المهني" : english ? "Business contact" : "Contact Professionnel"}
             </motion.h1>
             
             <motion.p
@@ -72,7 +73,7 @@ export default function ContactPro() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
             >
-              {english ? "Work with us on creative and media projects" : "Collaborons ensemble sur vos projets créatifs et médiatiques"}
+              {arabic ? "تعاون معنا في مشاريع إبداعية وإعلامية" : english ? "Work with us on creative and media projects" : "Collaborons ensemble sur vos projets créatifs et médiatiques"}
             </motion.p>
           </div>
         </header>
@@ -97,7 +98,7 @@ export default function ContactPro() {
                     <div className="flex items-center gap-3">
                       <FaEnvelope className="text-[#D4A373]" />
                       <a href={`mailto:cenivxpert.mk96@outlook.com?subject=${encodeURIComponent(contact.department)}`} className="text-white hover:text-[#D4A373] transition-colors">
-                        {english ? "Email CENIV" : "Écrire à CENIV"}
+                        {arabic ? "راسل CENIV" : english ? "Email CENIV" : "Écrire à CENIV"}
                       </a>
                     </div>
                   </div>
@@ -112,23 +113,23 @@ export default function ContactPro() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.5 }}
             >
-              <h3 className="text-2xl font-bold text-[#D4A373] mb-6">{english ? "General information" : "Informations générales"}</h3>
+              <h3 className="text-2xl font-bold text-[#D4A373] mb-6">{arabic ? "معلومات عامة" : english ? "General information" : "Informations générales"}</h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>
                   <h4 className="text-xl font-semibold text-white mb-4 flex items-center gap-3">
                     <FaMapMarkerAlt className="text-[#D4A373]" />
-                    {english ? "Location" : "Adresse"}
+                    {arabic ? "الموقع" : english ? "Location" : "Adresse"}
                   </h4>
                   <p className="text-gray-300 leading-relaxed">
-                    {english ? "Marrakech, Morocco" : "Marrakech, Maroc"}
+                    {arabic ? "مراكش، المغرب" : english ? "Marrakech, Morocco" : "Marrakech, Maroc"}
                   </p>
                 </div>
                 
                 <div>
                   <h4 className="text-xl font-semibold text-white mb-4 flex items-center gap-3">
                     <FaLinkedin className="text-[#D4A373]" />
-                    {english ? "Professional networks" : "Réseaux professionnels"}
+                    {arabic ? "الشبكات المهنية" : english ? "Professional networks" : "Réseaux professionnels"}
                   </h4>
                   <div className="space-y-2">
                     <a 
@@ -144,11 +145,11 @@ export default function ContactPro() {
               </div>
               
               <div className="mt-8 pt-8 border-t border-[#586102]">
-                <h4 className="text-xl font-semibold text-white mb-4">{english ? "Opening hours" : "Horaires d'ouverture"}</h4>
+                <h4 className="text-xl font-semibold text-white mb-4">{arabic ? "ساعات العمل" : english ? "Opening hours" : "Horaires d'ouverture"}</h4>
                 <p className="text-gray-300">
-                  {english ? "Monday–Friday: 9 am–6 pm" : "Lundi - Vendredi : 9h00 - 18h00"}<br />
-                  {english ? "Saturday: 10 am–4 pm" : "Samedi : 10h00 - 16h00"}<br />
-                  {english ? "Sunday: Closed" : "Dimanche : Fermé"}
+                  {arabic ? "الاثنين إلى الجمعة: 9 صباحًا–6 مساءً" : english ? "Monday–Friday: 9 am–6 pm" : "Lundi - Vendredi : 9h00 - 18h00"}<br />
+                  {arabic ? "السبت: 10 صباحًا–4 مساءً" : english ? "Saturday: 10 am–4 pm" : "Samedi : 10h00 - 16h00"}<br />
+                  {arabic ? "الأحد: مغلق" : english ? "Sunday: Closed" : "Dimanche : Fermé"}
                 </p>
               </div>
             </motion.div>
