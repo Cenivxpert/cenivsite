@@ -9,13 +9,13 @@ import { useSiteLanguage } from "../hooks/useSiteLanguage";
 
 const archive = "/press/photos-video-hd/";
 const photos = [
-  ["Ceniv-&-Centrafric-Community.jpg", "CENIV et Centrafric Community", "CENIV and Centrafric Community"],
-  ["Ceniv-coding.jpg", "Poste de développement", "Development workstation"],
-  ["Studio-Ceniv-2-Goodies.jpg", "Matériel de tournage", "Filming equipment"],
+  ["Ceniv-&-Centrafric-Community.jpg", "CENIV et Centrafric Community", "CENIV and Centrafric Community", "CENIV ومجتمع أفريقيا الوسطى"],
+  ["Ceniv-coding.jpg", "Poste de développement", "Development workstation", "محطة تطوير الويب"],
+  ["Studio-Ceniv-2-Goodies.jpg", "Matériel de tournage", "Filming equipment", "معدات التصوير"],
 ];
 const videos = [
-  ["Studio-Ceniv-1-work.mp4", "En production au studio", "In production at the studio"],
-  ["Studio-Ceniv-2-Set.MP4", "Le plateau du studio", "The studio set"],
+  ["Studio-Ceniv-1-work.mp4", "En production au studio", "In production at the studio", "الإنتاج داخل الاستوديو"],
+  ["Studio-Ceniv-2-Set.MP4", "Le plateau du studio", "The studio set", "منصة التصوير"],
 ];
 
 export default function PhotosGallery() {
@@ -29,7 +29,7 @@ export default function PhotosGallery() {
   const featured = arabic ? "داخل استوديو CENIV" : english ? "Inside the CENIV studio" : "Dans le studio CENIV";
   const cover = archive + "Studio-Ceniv-1.jpg";
   const slides = filter === "photos"
-    ? [{ src: cover, alt: featured }, ...photos.map(([file, fr, en]) => ({ src: archive + file, alt: english ? en : fr }))]
+    ? [{ src: cover, alt: featured }, ...photos.map(([file, fr, en, ar]) => ({ src: archive + file, alt: arabic ? ar : english ? en : fr }))]
     : videos.map(([file]) => ({ type: "video" as const, sources: [{ src: archive + file, type: "video/mp4" }] }));
 
   return (
@@ -52,24 +52,24 @@ export default function PhotosGallery() {
           <div className="mb-4 mt-8 flex flex-wrap gap-2" role="group" aria-label={arabic ? "نوع الوسائط" : english ? "Media type" : "Type de média"}>
             {(["photos", "videos"] as const).map((value) => (
               <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)} className="min-h-11 rounded-full border border-white/30 px-4 text-sm font-semibold hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-pressed:border-[#9DE7B1] aria-pressed:bg-[#9DE7B1] aria-pressed:text-[#001822]">
-                {value === "photos" ? "Photos" : arabic ? "فيديو" : english ? "Videos" : "Vidéos"}
+                {value === "photos" ? (arabic ? "الصور" : "Photos") : arabic ? "فيديو" : english ? "Videos" : "Vidéos"}
               </button>
             ))}
           </div>
           <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-            {(filter === "photos" ? photos : videos).map(([file, fr, en], position) => (
+            {(filter === "photos" ? photos : videos).map(([file, fr, en, ar], position) => (
               <li key={file}>
                 <button type="button" onClick={() => setIndex(filter === "photos" ? position + 1 : position)} className="group h-full w-full overflow-hidden rounded-xl border border-white/15 bg-[#082630] text-left hover:border-[#f3c495] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                   {filter === "photos"
                     ? <img src={archive + file} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
                     : <span aria-hidden="true" className="grid aspect-[4/3] place-items-center bg-gradient-to-br from-[#143d47] to-[#132037] text-3xl text-[#9DE7B1]">▶</span>}
-                  <span className="block px-3 py-3 text-sm font-semibold group-hover:text-[#f3c495]">{english ? en : fr}</span>
+                  <span className="block px-3 py-3 text-sm font-semibold group-hover:text-[#f3c495]">{arabic ? ar : english ? en : fr}</span>
                 </button>
               </li>
             ))}
           </ul>
         </div>
-        <Lightbox open={index >= 0} close={() => setIndex(-1)} index={Math.max(index, 0)} slides={slides} plugins={[Video]} labels={english ? undefined : { Close: "Fermer", Next: "Suivant", Previous: "Précédent" }} />
+        <Lightbox open={index >= 0} close={() => setIndex(-1)} index={Math.max(index, 0)} slides={slides} plugins={[Video]} labels={arabic ? { Close: "إغلاق", Next: "التالي", Previous: "السابق" } : english ? undefined : { Close: "Fermer", Next: "Suivant", Previous: "Précédent" }} />
       </main>
       <Footer />
     </>
