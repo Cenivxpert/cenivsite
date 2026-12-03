@@ -4,7 +4,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { useSiteLanguage } from "../hooks/useSiteLanguage";
 
-const pressEmail = "cenivxpert.mk96@outlook.com";
+const pressEmail = "contact@cenivxpert.com";
 
 export default function PressKit() {
   const { locale, localizedPath } = useSiteLanguage();

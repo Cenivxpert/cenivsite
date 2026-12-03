@@ -62,7 +62,7 @@ export default function Section17() {
         from_email: formData.email,
         subject: 'Demande de contact - Parlons Affaires',
         message: `Nouvelle demande de contact rapide via la section "Parlons Affaires".\n\nNom: ${formData.name}\nEmail: ${formData.email}`,
-        to_email: 'cenivxpert.mk96@outlook.com',
+        to_email: 'contact@cenivxpert.com',
       };
 
       // Envoyer l'email via EmailJS
@@ -191,7 +191,7 @@ export default function Section17() {
                     {submitStatus === 'unavailable' && (
                       <p role="status" className="text-sm text-white">
                         {arabic ? "النموذج غير متاح مؤقتًا. راسلنا على " : english ? "The form is temporarily unavailable. Email us at " : "Le formulaire est temporairement indisponible. Écris-nous à "}
-                        <a className="underline" href="mailto:cenivxpert.mk96@outlook.com"><EmailAddress address="cenivxpert.mk96@outlook.com" /></a>.
+                        <a className="underline" href="mailto:contact@cenivxpert.com"><EmailAddress address="contact@cenivxpert.com" /></a>.
                       </p>
                     )}
                     {submitStatus === 'error' && (

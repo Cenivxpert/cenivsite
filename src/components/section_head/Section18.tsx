@@ -5,7 +5,7 @@ import SocialLinks from "../SocialLinks";
 
 const contacts = [
   "+212 601 058 129",
-  "cenivxpert.mk96@outlook.com",
+  "contact@cenivxpert.com",
   "Marrakech, Maroc",
 ];
 

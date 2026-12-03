@@ -77,7 +77,7 @@ export default function MentionsLegales() {
                   {arabic ? "منصة إعلامية وإبداعية" : english ? "Media and creative organisation" : "Entité média et créative"}<br />
                   {arabic ? "المقر: مراكش، المغرب" : english ? "Registered office: Marrakech, Morocco" : "Siège social : Marrakech, Maroc"}<br />
                   {arabic ? "الهاتف:" : english ? "Phone:" : "Téléphone :"} <a dir="ltr" href="tel:+212601058129">+212 601 058 129</a><br />
-                  {arabic ? "البريد الإلكتروني:" : english ? "Email:" : "Email :"} <bdi dir="ltr">contact@ceniv.com</bdi>
+                  {arabic ? "البريد الإلكتروني:" : english ? "Email:" : "Email :"} <bdi dir="ltr">contact@cenivxpert.com</bdi>
                 </p>
                 </section>
 
@@ -123,7 +123,7 @@ export default function MentionsLegales() {
                   <h3 id={`${sections[6].id}-title`} className="mb-2 font-serif text-xl font-bold text-white">{sections[6].label}</h3>
                   <p className="max-w-[68ch] leading-relaxed text-white/90">
                   {arabic ? "للاستفسارات حول هذه الإشعارات القانونية، تواصل مع:" : english ? "For questions about this legal notice, contact:" : "Pour toute question concernant ces mentions légales, vous pouvez nous contacter à :"}<br />
-                  <strong><bdi dir="ltr">contact@ceniv.com</bdi></strong>
+                  <strong><bdi dir="ltr">contact@cenivxpert.com</bdi></strong>
                 </p>
                 </section>
               </div>

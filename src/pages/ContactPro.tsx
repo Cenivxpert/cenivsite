@@ -167,7 +167,7 @@ export default function ContactPro() {
                   <h4 className="text-xl font-semibold text-white mb-4 max-w-[75%]">{contact.name}</h4>
                   <p className="text-white/90 mb-6 max-w-[75%]">{contact.description}</p>
                   
-                  <a href={`mailto:cenivxpert.mk96@outlook.com?subject=${encodeURIComponent(contact.department)}`}
+                  <a href={`mailto:contact@cenivxpert.com?subject=${encodeURIComponent(contact.department)}`}
                     className="mt-auto inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-white/35 bg-[#001822]/45 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-transparent hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                     <FaEnvelope aria-hidden="true" className="shrink-0" />
                     {action[locale]}
