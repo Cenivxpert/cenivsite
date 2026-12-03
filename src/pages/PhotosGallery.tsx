@@ -21,11 +21,12 @@ const videos = [
 export default function PhotosGallery() {
   const { locale } = useSiteLanguage();
   const english = locale === "en";
+  const arabic = locale === "ar";
   const [filter, setFilter] = useState<"photos" | "videos">("photos");
   const [index, setIndex] = useState(-1);
-  const title = english ? "Media gallery" : "Galerie photo et vidéo";
-  const description = english ? "Explore CENIV’s studio, creative work and community in photos and videos." : "Découvrez le studio, les créations et la communauté CENIV en photos et en vidéos.";
-  const featured = english ? "Inside the CENIV studio" : "Dans le studio CENIV";
+  const title = arabic ? "معرض الصور والفيديو" : english ? "Media gallery" : "Galerie photo et vidéo";
+  const description = arabic ? "اكتشف استوديو CENIV وأعمالها الإبداعية ومجتمعها بالصور والفيديو." : english ? "Explore CENIV’s studio, creative work and community in photos and videos." : "Découvrez le studio, les créations et la communauté CENIV en photos et en vidéos.";
+  const featured = arabic ? "داخل استوديو CENIV" : english ? "Inside the CENIV studio" : "Dans le studio CENIV";
   const cover = archive + "Studio-Ceniv-1.jpg";
   const slides = filter === "photos"
     ? [{ src: cover, alt: featured }, ...photos.map(([file, fr, en]) => ({ src: archive + file, alt: english ? en : fr }))]
@@ -48,10 +49,10 @@ export default function PhotosGallery() {
             <img src={cover} alt="" className="aspect-[16/10] w-full object-cover md:aspect-[21/9]" />
             <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#001822] to-transparent px-4 pb-4 pt-10 font-serif text-xl font-bold sm:px-6 sm:pb-6 sm:text-3xl">{featured}</span>
           </button>
-          <div className="mb-4 mt-8 flex flex-wrap gap-2" role="group" aria-label={english ? "Media type" : "Type de média"}>
+          <div className="mb-4 mt-8 flex flex-wrap gap-2" role="group" aria-label={arabic ? "نوع الوسائط" : english ? "Media type" : "Type de média"}>
             {(["photos", "videos"] as const).map((value) => (
               <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)} className="min-h-11 rounded-full border border-white/30 px-4 text-sm font-semibold hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-pressed:border-[#9DE7B1] aria-pressed:bg-[#9DE7B1] aria-pressed:text-[#001822]">
-                {value === "photos" ? "Photos" : english ? "Videos" : "Vidéos"}
+                {value === "photos" ? "Photos" : arabic ? "فيديو" : english ? "Videos" : "Vidéos"}
               </button>
             ))}
           </div>
