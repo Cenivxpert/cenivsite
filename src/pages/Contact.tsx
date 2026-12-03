@@ -256,10 +256,16 @@ export default function Contact() {
       <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
         <div className="container mx-auto px-4 pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-24 lg:pb-20">
           
-          <header className="relative isolate mx-auto mb-8 max-w-7xl overflow-hidden rounded-3xl border border-white/15 px-5 py-8 sm:px-8 lg:mb-12 lg:px-12 lg:py-12">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_0%,#1b9d9633,transparent_60%),radial-gradient(ellipse_at_95%_70%,#f2746430,transparent_55%)]" />
+          <header className="relative isolate mx-auto mb-8 max-w-7xl overflow-hidden rounded-3xl border border-white/15 bg-[#001822] px-5 pb-7 pt-36 sm:px-8 md:py-10 lg:mb-12 lg:px-12 lg:py-12">
+            <img src="/assets/image/contact-hero.svg" alt="" width="1440" height="655"
+              className="pointer-events-none absolute inset-x-0 top-0 -z-20 h-48 w-full object-cover object-[75%_38%] md:inset-x-auto md:end-0 md:h-full md:w-[66%]" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,#00182210_0%,#00182250_24%,#001822_61%)] md:bg-none"
+              />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 hidden md:block" style={{
+              backgroundImage: `linear-gradient(to ${arabic ? "left" : "right"}, #001822 14%, #001822f5 32%, #001822b8 51%, #00182212 79%), linear-gradient(to top, #00182260, transparent 55%)`,
+            }} />
             <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">Contact</h1>
-            <p className="mt-3 max-w-[55ch] leading-relaxed text-white/90 sm:text-lg">
+            <p className="mt-3 max-w-[55ch] leading-relaxed text-white/90 sm:text-lg md:max-w-[55%]">
               {arabic ? "حدّثنا عن مشروعك في التصميم أو التواصل الرقمي أو إنتاج المحتوى." : english ? "Tell us about your design, digital communications or media project." : "Parlons de votre projet de design, de communication digitale ou de création de contenu."}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
