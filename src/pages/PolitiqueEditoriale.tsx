@@ -188,7 +188,7 @@ export default function PolitiqueEditoriale() {
                   {arabic ? "للاستفسارات التحريرية أو الإبلاغ عن محتوى، تواصل معنا:" : english ? "Contact us with editorial questions or to report content:" : "Pour toute question concernant notre politique éditoriale ou pour signaler un contenu :"}
                 </p>
                 <p>
-                  <strong>Email :</strong> <a href="mailto:editorial@ceniv.com" className="text-[#D4A373] hover:text-white transition-colors"><EmailAddress address="editorial@ceniv.com" /></a>
+                  <strong>{arabic ? "البريد الإلكتروني:" : "Email :"}</strong> <a href="mailto:editorial@ceniv.com" className="text-[#D4A373] hover:text-white transition-colors"><EmailAddress address="editorial@ceniv.com" /></a>
                 </p>
                 <p className="text-sm text-gray-400 mt-6">
                   {arabic ? "قد تخضع هذه السياسة التحريرية للتحديث." : english ? "This editorial policy may change." : "Cette politique éditoriale peut évoluer."}
