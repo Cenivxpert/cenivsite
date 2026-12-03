@@ -268,7 +268,7 @@ export default function Contact() {
                 {arabic ? "إرسال بريد إلكتروني" : english ? "Send an email" : "Envoyer un e-mail"}
               </a>
               <span className="min-w-0 text-sm text-[#f3c495]"><EmailAddress address={contactInfo.email} /></span>
-              <Link to={localizedPath("/contact-pro")} className="inline-flex min-h-11 items-center rounded text-sm underline underline-offset-4 hover:text-[#f3c495] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+              <Link to={localizedPath("/contact-pro")} className="inline-flex min-h-11 items-center rounded-full border border-white/40 bg-[#001822]/45 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-transparent hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                 {arabic ? "التواصل المهني" : english ? "Business contact" : "Contact pro"}
               </Link>
             </div>
