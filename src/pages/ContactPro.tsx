@@ -41,6 +41,13 @@ const contacts = [
   }
 ];
 
+const contactActions = [
+  { fr: "Proposer un partenariat", en: "Propose a partnership", ar: "اقتراح شراكة", base: "#082630", accent: "#46bdb1" },
+  { fr: "Parler d’un projet vidéo", en: "Discuss a video project", ar: "مناقشة مشروع فيديو", base: "#2a161e", accent: "#d34768" },
+  { fr: "Demander un devis design", en: "Request a design quote", ar: "طلب عرض سعر للتصميم", base: "#102433", accent: "#379ccc" },
+  { fr: "Contacter la rédaction", en: "Contact the newsroom", ar: "التواصل مع فريق التحرير", base: "#271e11", accent: "#c48a27" },
+];
+
 export default function ContactPro() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === 'en';
@@ -61,7 +68,7 @@ export default function ContactPro() {
               state={{ restoreHomeScroll: true }}
               className="inline-flex items-center gap-2 text-[#D4A373] hover:text-white transition-colors mb-8"
             >
-              <FaArrowLeft />
+              <FaArrowLeft aria-hidden="true" className={arabic ? "rotate-180" : undefined} />
               {arabic ? "العودة إلى الرئيسية" : english ? "Back to home" : "Retour à l'accueil"}
             </Link>
             
@@ -88,29 +95,30 @@ export default function ContactPro() {
         {/* Contacts Grid */}
         <main className="container mx-auto px-4 pb-8 sm:pb-10 lg:pb-20">
           <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-              {(arabic ? arabicContacts : english ? englishContacts : contacts).map((contact, idx) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-10">
+              {(arabic ? arabicContacts : english ? englishContacts : contacts).map((contact, idx) => {
+                const action = contactActions[idx];
+                return (
                 <motion.div
-                  key={idx}
-                  className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8 hover:border-[#D4A373] transition-colors duration-300"
+                  key={contact.department}
+                  className="flex min-w-0 flex-col items-start rounded-2xl border p-5 sm:p-8"
+                  style={{ borderColor: `${action.accent}80`, backgroundColor: action.base, backgroundImage: `radial-gradient(ellipse at top right, ${action.accent}45, transparent 75%)` }}
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.1 * idx }}
                 >
-                  <h3 className="text-2xl font-bold text-[#D4A373] mb-2">{contact.department}</h3>
+                  <h3 className="mb-2 font-serif text-2xl font-bold text-white">{contact.department}</h3>
                   <h4 className="text-xl font-semibold text-white mb-4">{contact.name}</h4>
                   <p className="text-gray-300 mb-6">{contact.description}</p>
                   
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3">
-                      <FaEnvelope className="text-[#D4A373]" />
-                      <a href={`mailto:cenivxpert.mk96@outlook.com?subject=${encodeURIComponent(contact.department)}`} className="text-white hover:text-[#D4A373] transition-colors">
-                        {arabic ? "راسل CENIV" : english ? "Email CENIV" : "Écrire à CENIV"}
-                      </a>
-                    </div>
-                  </div>
+                  <a href={`mailto:cenivxpert.mk96@outlook.com?subject=${encodeURIComponent(contact.department)}`}
+                    className="mt-auto inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-white/35 bg-[#001822]/45 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-transparent hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                    <FaEnvelope aria-hidden="true" className="shrink-0" />
+                    {action[locale]}
+                  </a>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Informations générales */}
