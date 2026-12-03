@@ -3,6 +3,6 @@
     { "source": "/communiques", "destination": "/press", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/" }
+    { "source": "/((?!api/).*)", "destination": "/" }
   ]
 }
