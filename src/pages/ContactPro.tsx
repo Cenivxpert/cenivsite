@@ -73,7 +73,7 @@ function ContactScenes({ frames, arabic, base, banner = false, mobileBanner = fa
           );
         })}
       </div>
-      <div className="absolute inset-0" style={{
+      <div className="absolute inset-0 z-[3]" style={{
         backgroundImage: mobileBanner ? `linear-gradient(to top, ${base}, transparent 50%)` : `linear-gradient(to ${arabic ? "left" : "right"}, ${base} 0%, ${base}fa 29%, ${base}da 51%, ${base}50 76%, ${base}20 100%), linear-gradient(to top, ${base}aa, transparent 45%)`,
       }} />
     </div>
@@ -128,17 +128,23 @@ export default function ContactPro() {
         {/* Contacts Grid */}
         <main className="container mx-auto px-4 pb-8 sm:pb-10 lg:pb-20" data-scenes-paused={paused}>
           <style>{`
-            .contact-scene-rotation { opacity: 0; animation: contact-scene-pair step-end infinite; }
+            .contact-scene-rotation { opacity: 0; animation: contact-scene-pair linear infinite; }
             .contact-scene-rotation[data-first-frame="true"] { opacity: 1; }
             .contact-scene-rotation[data-frames="4"] { animation-name: contact-scene-quartet; }
             [data-scenes-paused="true"] .contact-scene-rotation { animation-play-state: paused; }
             @keyframes contact-scene-pair {
-              0% { opacity: 1; }
-              50%, 100% { opacity: 0; }
+              0% { opacity: 0; z-index: 2; }
+              4% { opacity: 1; z-index: 2; }
+              50% { opacity: 1; z-index: 1; }
+              54% { opacity: 1; z-index: 1; animation-timing-function: step-end; }
+              54.01%, 100% { opacity: 0; z-index: 0; }
             }
             @keyframes contact-scene-quartet {
-              0% { opacity: 1; }
-              25%, 100% { opacity: 0; }
+              0% { opacity: 0; z-index: 2; }
+              2% { opacity: 1; z-index: 2; }
+              25% { opacity: 1; z-index: 1; }
+              27% { opacity: 1; z-index: 1; animation-timing-function: step-end; }
+              27.01%, 100% { opacity: 0; z-index: 0; }
             }
             @media (prefers-reduced-motion: reduce) { .contact-scene-rotation { animation: none; } }
           `}</style>
