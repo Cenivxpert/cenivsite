@@ -295,12 +295,16 @@ export default function Contact() {
                       type="text"
                       id="name"
                       name="name"
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? "name-error" : undefined}
+                      autoComplete="name"
                       value={formData.name}
                       onChange={handleInputChange}
                       required
                       className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:border-[#D4A373] focus:outline-none focus:ring-2 focus:ring-[#D4A373]/50 transition-all"
                       placeholder={translate("Votre nom")}
                     />
+                      {errors.name && <p id="name-error" className="mt-2 text-sm text-red-200">{translate(errors.name)}</p>}
                   </div>
                   
                   <div>
@@ -311,12 +315,17 @@ export default function Contact() {
                       type="email"
                       id="email"
                       name="email"
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? "email-error" : undefined}
+                      dir="ltr"
+                      autoComplete="email"
                       value={formData.email}
                       onChange={handleInputChange}
                       required
                       className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:border-[#D4A373] focus:outline-none focus:ring-2 focus:ring-[#D4A373]/50 transition-all"
                       placeholder={translate("votre@email.com")}
                     />
+                      {errors.email && <p id="email-error" className="mt-2 text-sm text-red-200">{translate(errors.email)}</p>}
                   </div>
                 </div>
 
@@ -327,6 +336,8 @@ export default function Contact() {
                   <select
                     id="subject"
                     name="subject"
+                    aria-invalid={Boolean(errors.subject)}
+                    aria-describedby={errors.subject ? "subject-error" : undefined}
                     value={formData.subject}
                     onChange={handleInputChange}
                     required
@@ -340,6 +351,7 @@ export default function Contact() {
                     <option value="partenariat" className="bg-[#001822]">{translate("Partenariat")}</option>
                     <option value="autre" className="bg-[#001822]">{translate("Autre")}</option>
                   </select>
+                    {errors.subject && <p id="subject-error" className="mt-2 text-sm text-red-200">{translate(errors.subject)}</p>}
                 </div>
 
                 <div>
@@ -349,6 +361,8 @@ export default function Contact() {
                   <textarea
                     id="message"
                     name="message"
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? "message-error" : undefined}
                     value={formData.message}
                     onChange={handleInputChange}
                     required
@@ -356,6 +370,7 @@ export default function Contact() {
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:border-[#D4A373] focus:outline-none focus:ring-2 focus:ring-[#D4A373]/50 transition-all resize-none"
                     placeholder={translate("Décrivez votre projet en détail...")}
                   />
+                    {errors.message && <p id="message-error" className="mt-2 text-sm text-red-200">{translate(errors.message)}</p>}
                 </div>
 
                 <button
@@ -396,6 +411,7 @@ export default function Contact() {
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
+                    role="alert"
                     className="bg-red-500/20 border border-red-500/50 rounded-xl p-4 text-red-300"
                   >
                     {translate("❌ Une erreur s'est produite. Veuillez réessayer ou nous contacter directement.")}
