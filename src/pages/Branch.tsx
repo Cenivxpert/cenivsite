@@ -149,6 +149,44 @@ const branches = [
 
 // Styles supprimés - remplacés par Tailwind CSS
 
+const arabicDetails: Record<string, string> = {
+  "Podcasts (Audio & Video)": "بودكاست صوتي ومرئي",
+  "In-depth conversations about entrepreneurship, creativity and society.": "حوارات معمّقة عن ريادة الأعمال والإبداع والمجتمع.",
+  "West & Central African News in 1 Minute (Shorts)": "أخبار غرب ووسط أفريقيا في دقيقة",
+  "Quick updates on regional news.": "موجز سريع لأخبار المنطقة.",
+  "Vibes (Videos)": "فيديوهات من أجواء CENIV",
+  "Upbeat videos that share the spirit of CENIV and its projects.": "فيديوهات تعكس أجواء CENIV ومشاريعها.",
+  "Practical tips and advice.": "نصائح وإرشادات عملية.",
+  "Diaspora communities, students and professionals": "الجاليات الأفريقية والطلاب والمهنيون",
+  "YouTube Shorts and full-length videos": "مقاطع يوتيوب قصيرة وفيديوهات كاملة",
+  "Our work, short tutorials, a look at our creative process, cultural inspiration and conversations with our audience.": "أعمالنا ودروس قصيرة ولمحات عن عملية التصميم وإلهام ثقافي وحوار مع الجمهور.",
+  "Graphic design": "تصميم جرافيكي",
+  "Branding": "بناء الهوية",
+  "Web design": "تصميم المواقع",
+  "Social media page management": "إدارة صفحات التواصل الاجتماعي",
+  "Anyone looking to create a brand or start a business.": "كل من يرغب في إنشاء علامة تجارية أو إطلاق مشروع.",
+  "West and Central African news": "أخبار غرب ووسط أفريقيا",
+  "Local, international and community news with photos, video clips, clear summaries and links to learn more.": "أخبار محلية ودولية ومجتمعية مع صور ومقاطع فيديو وملخصات وروابط للمزيد.",
+  "Anyone interested in news from the region and its diaspora.": "المهتمون بأخبار المنطقة وجالياتها.",
+  "Company updates, products and services, and opportunities to connect with CENIV professionally.": "أخبار CENIV ومنتجاتها وخدماتها وفرص التواصل المهني معها.",
+  "Visual stories, behind-the-scenes content, company culture, selected projects and creative inspiration.": "قصص بصرية وكواليس وثقافة الفريق ومشاريع مختارة وإلهام إبداعي.",
+  "Professionals, clients, partners and the creative community": "المهنيون والعملاء والشركاء والمجتمع الإبداعي",
+  "CENIV Tips (Shorts)": "نصائح CENIV في مقاطع قصيرة",
+  "Read the news": "اقرأ الأخبار",
+  "Browse the guides": "تصفّح الأدلة",
+  "Watch the videos": "شاهد الفيديوهات",
+  "View the designs": "شاهد الأعمال",
+  "Open Pulse": "افتح Pulse"
+};
+
+const arabicDescriptions: Record<string, string> = {
+  "Ceniv News": "أخبار الجاليات الأفريقية وبلدانها الأصلية.",
+  "Ceniv Édition": "أدلّة رقمية للسفر واكتشاف الوجهات.",
+  "CENIV TV": "فيديوهات وقصص عن الجاليات الأفريقية.",
+  "Ceniv Albeta Design": "تصميم بصري وهوية إبداعية.",
+  "Ceniv Pulse": "مساعد لإدارة شبكات التواصل وتحليل الأداء.",
+};
+
 const activityThemes = [
   { name: "Ceniv Blog", actionFr: "", actionEn: "", background: "#13142e", accent: "#7c4fe0", frame: "#201b42" },
   { name: "Ceniv News", actionFr: "Lire les actualités", actionEn: "Read the news", background: "#271e11", accent: "#c48a27", frame: "#352616" },
@@ -188,13 +226,15 @@ export default function Branch() {
   const english = locale === "en";
   const arabic = locale === "ar";
   const translate = (value: string | { fr: string; en: string }) =>
-    typeof value === "string" ? value : english ? value.en : value.fr;
+    typeof value === "string"
+      ? arabic ? arabicDetails[value] ?? value : value
+      : arabic ? arabicDetails[value.en] ?? value.fr : english ? value.en : value.fr;
 
   return (
     <>
       <Helmet>
         <title>{arabic ? "الأنشطة" : english ? "Activities" : "Activités"} | CENIV</title>
-        <meta name="description" content="Découvrez les différentes branches et pages de CENIV, chacune dédiée à un aspect unique de notre écosystème média et créatif." />
+        <meta name="description" content={arabic ? "تعرّف على أنشطة CENIV الإعلامية والإبداعية." : english ? "Explore CENIV’s media and creative activities." : "Découvrez les activités médias et créatives de CENIV."} />
         <meta name="keywords" content="CENIV, branches, pages, médias, design, communication, diaspora" />
       </Helmet>
       <Navbar />  
@@ -246,12 +286,12 @@ export default function Branch() {
                         ? arabic ? "موارد للجاليات الأفريقية حول الدراسة والعمل وريادة الأعمال." : english
                           ? "Resources for the African diaspora on studying, working and starting a business."
                           : "Des ressources pour la diaspora africaine sur les études, l’emploi et la création d’activité."
-                        : english ? activity.en : activity.fr}
+                        : arabic ? arabicDescriptions[name] ?? activity.fr : english ? activity.en : activity.fr}
                     </p>
                     {activity.url ? (
                       <a className="mt-5 inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#15172e] shadow-md hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href={activity.url}>
                         <span aria-hidden="true" className="inline-grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#9DE7B1]/[0.35] text-base leading-none text-[#16452A] transition-colors duration-200 group-data-[in-view=true]/activity:bg-[#9DE7B1] group-hover/activity:bg-[#9DE7B1] group-focus-within/activity:bg-[#9DE7B1] group-active/activity:bg-[#9DE7B1] motion-reduce:transition-none">↗</span>
-                        {english ? actionEn : actionFr}
+                        {arabic ? arabicDetails[actionEn] ?? actionFr : english ? actionEn : actionFr}
                       </a>
                     ) : (
                       <span className="mt-5 inline-flex rounded-full border border-[#FF8000]/25 bg-[#FF8000]/10 px-3 py-1.5 text-sm text-white transition-colors duration-200 group-data-[in-view=true]/activity:border-[#FF8000] group-data-[in-view=true]/activity:bg-[#FF8000] group-data-[in-view=true]/activity:text-[#24140A] group-hover/activity:border-[#FF8000] group-hover/activity:bg-[#FF8000] group-hover/activity:text-[#24140A] group-active/activity:border-[#FF8000] group-active/activity:bg-[#FF8000] group-active/activity:text-[#24140A] motion-reduce:transition-none">
@@ -312,7 +352,7 @@ export default function Branch() {
                           ))}
                         </div>
                       )}
-                      <div lang={english ? "en" : "fr"}>
+                      <div lang={locale}>
                     {branch.platforms.map((platform) => (
                       <div key={platform.name} className="mb-6">
                         <h3 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
@@ -343,13 +383,13 @@ export default function Branch() {
                       {branch.live && (
                         <div className="flex items-center gap-2 text-red-400 font-semibold">
                           <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
-                          {english ? "Live streaming available" : "Live disponible"}
+                          {arabic ? "البث المباشر متاح" : english ? "Live streaming available" : "Live disponible"}
                         </div>
                       )}
 
                       {branch.services && (
                         <div className="bg-blue-500/10 rounded-xl p-4">
-                          <h4 className="font-bold text-blue-300 mb-2">Services</h4>
+                          <h4 className="font-bold text-blue-300 mb-2">{arabic ? "الخدمات" : "Services"}</h4>
                           <div className="flex flex-wrap gap-2">
                             {branch.services.map((service) => (
                               <span
@@ -366,7 +406,7 @@ export default function Branch() {
 
                       {branch.features && (
                         <div className="bg-green-500/10 rounded-xl p-4">
-                          <h4 className="font-bold text-green-300 mb-2">{english ? "Formats" : "Fonctionnalités"}</h4>
+                          <h4 className="font-bold text-green-300 mb-2">{arabic ? "الصيغ" : english ? "Formats" : "Fonctionnalités"}</h4>
                           <ul className="space-y-1">
                             {branch.features.map((feature) => (
                               <li key={translate(feature)} className="text-green-200 text-sm flex items-center gap-2">
@@ -380,7 +420,7 @@ export default function Branch() {
 
                       {branch.audience && (
                         <div className="bg-purple-500/10 rounded-xl p-4">
-                          <h4 className="font-bold text-purple-300 mb-2">{english ? "Audience" : "Public cible"}</h4>
+                          <h4 className="font-bold text-purple-300 mb-2">{arabic ? "الجمهور" : english ? "Audience" : "Public cible"}</h4>
                           <p className="text-purple-200 text-sm italic">{translate(branch.audience)}</p>
                         </div>
                       )}
