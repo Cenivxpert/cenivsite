@@ -83,12 +83,12 @@ export default function MentionsLegales() {
                   {arabic ? "تحترم CENIV سرية المعلومات التي يقدّمها المستخدمون. تُستخدم البيانات المجمّعة للخدمات المقدّمة فقط ولا تُشارك مع أطراف ثالثة." : english ? "CENIV respects the confidentiality of information users provide. Collected data is used only for the services offered and is never shared with third parties." : "CENIV s'engage à respecter la confidentialité des informations fournies par les utilisateurs. Les données collectées sont utilisées uniquement dans le cadre des services proposés et ne sont jamais transmises à des tiers."}
                 </p>
 
-                <h3 className="text-xl font-semibold text-white mb-4">Cookies</h3>
+                <h3 className="text-xl font-semibold text-white mb-4">{arabic ? "ملفات تعريف الارتباط" : "Cookies"}</h3>
                 <p className="mb-6 leading-relaxed">
                   {arabic ? "يستخدم الموقع ملفات تعريف الارتباط لتحسين تجربة المستخدم وتحليل الزيارات. يمكن تعطيلها في إعدادات المتصفح." : english ? "This site uses cookies to improve the user experience and analyse traffic. You can disable cookies in your browser settings." : "Ce site utilise des cookies pour améliorer l'expérience utilisateur et analyser le trafic. Vous pouvez désactiver les cookies dans les paramètres de votre navigateur."}
                 </p>
 
-                <h3 className="text-xl font-semibold text-white mb-4">Contact</h3>
+                <h3 className="text-xl font-semibold text-white mb-4">{arabic ? "التواصل" : "Contact"}</h3>
                 <p className="mb-0 leading-relaxed">
                   {arabic ? "للاستفسارات حول هذه الإشعارات القانونية، تواصل مع:" : english ? "For questions about this legal notice, contact:" : "Pour toute question concernant ces mentions légales, vous pouvez nous contacter à :"}<br />
                   <strong>contact@ceniv.com</strong>
