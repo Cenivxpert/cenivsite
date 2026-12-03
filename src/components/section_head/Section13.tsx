@@ -31,6 +31,7 @@ import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 export default function Section13() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
+  const arabic = locale === "ar";
   const translations: Record<string, string> = {
   "Mentions Légales": "Legal notice",
   "Lire Ici": "Read more",
@@ -56,7 +57,7 @@ export default function Section13() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7 }}
               >
-                {english ? "Legal and contact" : "Légalité & Contact"}
+                {arabic ? "القانون والتواصل" : english ? "Legal and contact" : "Légalité & Contact"}
               </motion.h2>
               <div className="text-wrapper w-full">
                 <motion.p
@@ -65,7 +66,7 @@ export default function Section13() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.1 }}
                 >
-                  {english ? "Find our contact details and policies." : "Les détails qui comptent."}
+                  {arabic ? "اطّلع على بيانات التواصل وسياساتنا." : english ? "Find our contact details and policies." : "Les détails qui comptent."}
                 </motion.p>
               </div>
             </div>
