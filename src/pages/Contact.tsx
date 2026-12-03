@@ -191,10 +191,10 @@ export default function Contact() {
     address: english ? "Marrakech, Morocco" : "Marrakech, Maroc",
     website: "https://cenivxpert.com",
     socials: [
-      { name: "CENIV | Design, Digital & Communication", platform: "LinkedIn", background: "#102433", accent: "#379ccc", url: "https://www.linkedin.com/company/ceniv-design-digital-communication", icon: "💼" },
-      { name: "Ceniv Official", platform: "Instagram", background: "#27192d", accent: "#cf629d", url: "https://www.instagram.com/ceniv_official/", icon: "📸" },
-      { name: "Ceniv Albeta Design", platform: "Facebook", background: "#102433", accent: "#379ccc", url: "https://www.facebook.com/CenivAlbetaDesign/", icon: "🎨" },
-      { name: "CENIV TV", platform: "YouTube", background: "#2a161e", accent: "#d34768", url: "https://www.youtube.com/@CENIV-Diaspora", icon: "▶️" },
+      { name: "CENIV | Design, Digital & Communication", background: "#102433", accent: "#379ccc", url: "https://www.linkedin.com/company/ceniv-design-digital-communication", icon: "💼" },
+      { name: "Ceniv Official", background: "#27192d", accent: "#cf629d", url: "https://www.instagram.com/ceniv_official/", icon: "📸" },
+      { name: "Ceniv Albeta Design", background: "#102433", accent: "#379ccc", url: "https://www.facebook.com/CenivAlbetaDesign/", icon: "🎨" },
+      { name: "CENIV TV", background: "#2a161e", accent: "#d34768", url: "https://www.youtube.com/@CENIV-Diaspora", icon: "▶️" },
     ]
   };
 
@@ -457,10 +457,7 @@ export default function Contact() {
                       style={{ borderColor: `${social.accent}80`, backgroundImage: `radial-gradient(ellipse at top right, ${social.accent}45, transparent 75%), linear-gradient(${social.background}b3, ${social.background}b3)` }}
                     >
                       <span aria-hidden="true" className="shrink-0 text-xl">{social.icon}</span>
-                      <span className="min-w-0">
-                        <span className="block font-semibold">{social.name}</span>
-                        <span className="block text-xs text-white/80">{social.platform}</span>
-                      </span>
+                      <span className="min-w-0 font-semibold">{social.name}</span>
                     </a>
                   ))}
                 </div>
