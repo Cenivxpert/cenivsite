@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import EmailAddress from "../components/EmailAddress";
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { useState } from 'react';
@@ -71,7 +72,7 @@ const englishCopy: Record<string, string> = {
 };
 
 export default function Contact() {
-  const { locale } = useSiteLanguage();
+  const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
   const translate = (text: string) => english ? englishCopy[text] ?? text : text;
   const [formData, setFormData] = useState<FormData>({
@@ -197,17 +198,6 @@ export default function Contact() {
     ]
   };
 
-  const services = english ? [
-    { name: "Graphic design", icon: "🎨", description: "Logos, visual identity and branding" },
-    { name: "Web design", icon: "💻", description: "Websites, applications and UI/UX" },
-    { name: "Communications", icon: "📢", description: "Strategy, social media and content" },
-    { name: "Video and audio", icon: "🎬", description: "Videos, podcasts and editing" },
-  ] : [
-    { name: "Design Graphique", icon: "🎨", description: "Logo, identité visuelle, branding" },
-    { name: "Web Design", icon: "💻", description: "Sites web, applications, UI/UX" },
-    { name: "Communication", icon: "📢", description: "Stratégie, réseaux sociaux, content" },
-    { name: "Audiovisuel", icon: "🎬", description: "Vidéos, podcasts, montage" }
-  ];
 
   return (
     <>
@@ -219,38 +209,25 @@ export default function Contact() {
       <Navbar />
 
       <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
-        <div className="container mx-auto px-4 pt-14 pb-8 sm:pt-16 sm:pb-10 lg:pt-24 lg:pb-20">
+        <div className="container mx-auto px-4 pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-24 lg:pb-20">
           
-          {/* Header Hero Section */}
-          <div className="text-center mb-10 lg:mb-16 animate-fade-in-up">
-            <div className="inline-flex items-center gap-3 mb-6 px-6 py-3 bg-white/5 backdrop-blur-lg rounded-full border border-white/10">
-              <span className="text-2xl">✉️</span>
-              <span className="text-[#D4A373] font-semibold">Contact</span>
-            </div>
-            <h1 className="text-5xl md:text-7xl font-bold py-2 lg:py-4 mb-4 lg:mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
-              {translate("Contactez-Nous")}
-            </h1>
-            <p className="text-base sm:text-lg lg:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
-              {english ? "Tell us about your design, digital communications or media project." : "Parlons de votre projet de design, de communication digitale ou de création de contenu."}
+          <header className="relative isolate mx-auto mb-8 max-w-7xl overflow-hidden rounded-3xl border border-white/15 px-5 py-8 sm:px-8 lg:mb-12 lg:px-12 lg:py-12">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_0%,#1b9d9633,transparent_60%),radial-gradient(ellipse_at_95%_70%,#f2746430,transparent_55%)]" />
+            <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">Contact</h1>
+            <p className="mt-3 max-w-[55ch] leading-relaxed text-white/90 sm:text-lg">
+              {english ? "Tell us about your design, digital communications or media project." : "Parlons de votre projet de design, de communication digitale ou de création de contenu."}
             </p>
-          </div>
-
-          {/* Services rapides */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10 lg:mb-16">
-            {services.map((service, index) => (
-              <motion.div
-                key={service.name}
-                className="bg-white/5 backdrop-blur-lg rounded-2xl p-6 border border-white/10 hover:border-[#D4A373]/50 transition-all duration-300 hover:scale-105"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-              >
-                <div className="text-4xl mb-4">{service.icon}</div>
-                <h3 className="text-xl font-bold text-[#D4A373] mb-2">{service.name}</h3>
-                <p className="text-gray-300 text-sm">{service.description}</p>
-              </motion.div>
-            ))}
-          </div>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a href={`mailto:${contactInfo.email}`} className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#15172e] hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                <span aria-hidden="true" className="inline-grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#9DE7B1] leading-none text-[#16452A]">↗</span>
+                {english ? "Send an email" : "Envoyer un e-mail"}
+              </a>
+              <span className="min-w-0 text-sm text-[#f3c495]"><EmailAddress address={contactInfo.email} /></span>
+              <Link to={localizedPath("/contact-pro")} className="inline-flex min-h-11 items-center rounded text-sm underline underline-offset-4 hover:text-[#f3c495] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                {english ? "Business contact" : "Contact pro"}
+              </Link>
+            </div>
+          </header>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-12 max-w-7xl mx-auto">
             {/* Formulaire de contact */}
@@ -512,24 +489,6 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* CSS personnalisé pour les animations */}
-        <style>{`
-          @keyframes fade-in-up {
-            from {
-              opacity: 0;
-              transform: translateY(30px);
-            }
-            to {
-              opacity: 1;
-              transform: translateY(0);
-            }
-          }
-          
-          .animate-fade-in-up {
-            animation: fade-in-up 0.8s ease-out forwards;
-            opacity: 0;
-          }
-        `}</style>
       </div>
 
       <Footer />
