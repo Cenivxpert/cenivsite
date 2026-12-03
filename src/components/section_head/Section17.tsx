@@ -214,7 +214,7 @@ export default function Section17() {
                             : 'bg-[#D4A373] text-[#1D2200] hover:bg-[#ba4b0bce]'
                         }`}
                       >
-                        {isSubmitting ? (english ? 'Sending…' : 'Envoi en cours…') : (english ? 'Send' : 'Envoyer')}
+                        {isSubmitting ? (arabic ? 'جارٍ الإرسال…' : english ? 'Sending…' : 'Envoi en cours…') : (arabic ? 'إرسال' : english ? 'Send' : 'Envoyer')}
                       </button>
                     </div>
                   </div>
