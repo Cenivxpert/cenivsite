@@ -190,6 +190,13 @@ export default function Navbar() {
           >
             {arabic ? "اتصل بنا" : english ? 'Contact' : 'Nous Joindre'}
           </Link>
+          <Link
+            to={localizedPath('/contact-pro')}
+            className="mt-2 flex min-h-11 items-center justify-center rounded-full border border-white/30 px-4 py-2 text-center text-white hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            onClick={() => setIsOpen(false)}
+          >
+            {arabic ? "التواصل المهني" : english ? 'Business contact' : 'Contact Pro'}
+          </Link>
         </motion.div>
       )}
     </nav>
