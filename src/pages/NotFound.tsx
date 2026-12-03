@@ -52,7 +52,7 @@ export default function NotFound() {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3 }}
       >
-        {english
+        {arabic ? "هذه الصفحة غير موجودة أو تم نقلها." : english
           ? "This page doesn’t exist or has been moved."
           : "Cette page n’existe pas ou a été déplacée."}
       </motion.p>
