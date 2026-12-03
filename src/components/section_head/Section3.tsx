@@ -9,6 +9,7 @@ import { useSiteLanguage } from "../../hooks/useSiteLanguage";
 export default function Section3() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
+  const arabic = locale === "ar";
   // Parallax dynamique
   const [bgPos, setBgPos] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
@@ -50,11 +51,11 @@ export default function Section3() {
             className="w-full"
           >
             <h2 className="font-serif text-white text-4xl md:text-5xl font-bold mb-6">
-              {english ? "Ready to create?" : "Prêt à Créer?"}
+              {arabic ? "مستعدون للإبداع؟" : english ? "Ready to create?" : "Prêt à Créer?"}
             </h2>
             <div className="text-wrapper">
               <p className="font-serif text-white text-base sm:text-lg lg:text-2xl mb-6">
-                {english ? "Have a project or want to collaborate? Let’s talk." : "Un projet ou une envie de collaborer ? Parlons-en."}
+                {arabic ? "هل لديك مشروع أو ترغب في التعاون؟ لنتحدث." : english ? "Have a project or want to collaborate? Let’s talk." : "Un projet ou une envie de collaborer ? Parlons-en."}
               </p>
             </div>
             <div className="mbr-section-btn mt-2">
@@ -62,7 +63,7 @@ export default function Section3() {
                 className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition"
                 to={localizedPath('/contact')}
               >
-                {english ? "Contact us" : "Contactez-nous"}
+                {arabic ? "تواصل معنا" : english ? "Contact us" : "Contactez-nous"}
               </Link>
             </div>
           </motion.div>
