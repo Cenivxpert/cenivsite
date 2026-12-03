@@ -3,7 +3,6 @@ import { useSiteLanguage } from '../hooks/useSiteLanguage';
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
-import emailjs from '@emailjs/browser';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { AnimatePresence } from "framer-motion";
@@ -144,27 +143,20 @@ export default function Contact() {
     setSubmitStatus('idle');
     
     try {
-      // Configuration EmailJS - À remplacer par vos vraies clés
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
-      if (!serviceId || !templateId || !publicKey || [serviceId, templateId, publicKey].some(value => value.startsWith('YOUR_'))) {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, kind: 'full', website: new FormData(e.currentTarget as HTMLFormElement).get('website') }),
+      });
+      if (response.status === 503) {
         setSubmitStatus('unavailable');
         return;
       }
+      if (!response.ok || !(await response.json()).ok) {
+        setSubmitStatus('error');
+        return;
+      }
 
-      // Préparer les données pour EmailJS
-      const templateParams = {
-        from_name: formData.name,
-        from_email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
-        to_email: 'cenivxpert.mk96@outlook.com', // Votre email CENIV
-      };
-
-      // Envoyer l'email via EmailJS
-      await emailjs.send(serviceId, templateId, templateParams, publicKey);
-      
       // Tracking Google Analytics (optionnel)
       if (typeof gtag !== 'undefined') {
         gtag('event', 'form_submit', {
@@ -263,6 +255,7 @@ export default function Contact() {
               <h2 className="text-3xl font-bold text-[#D4A373] mb-8">{translate("Écrivez-nous")}</h2>
               
               <form onSubmit={handleSubmit} className="space-y-6">
+              <input type="text" name="website" hidden tabIndex={-1} autoComplete="off" />
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="name" className="block text-white font-semibold mb-2">
