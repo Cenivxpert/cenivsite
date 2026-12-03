@@ -109,6 +109,7 @@ export default function Section11() {
   return (
     <section
       className="activity-gallery relative isolate w-full py-6 sm:py-8 lg:py-14"
+      dir="ltr"
       aria-label={arabic ? "معرض أنشطة CENIV" : english ? "Gallery of CENIV activities" : "Galerie des activités CENIV"}
       onPointerDown={startDrag}
       onPointerMove={moveDrag}
@@ -153,7 +154,7 @@ export default function Section11() {
                 >
                   <img src={`/activity-gallery/${slug}.webp`} alt="" draggable={false} width="1200" height={activity === "pulse" ? 900 : 675}
                     loading={index < 4 && !duplicate ? "eager" : "lazy"} decoding="async" />
-                  <span className="activity-gallery__text">
+                  <span dir={arabic ? "rtl" : "ltr"} className="activity-gallery__text">
                     <strong style={{ color }}>{name}</strong>
                     <span className="activity-gallery__caption" id={duplicate ? undefined : `activity-gallery-${slug}`}>
                       {caption}
