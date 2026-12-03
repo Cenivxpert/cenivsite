@@ -70,12 +70,56 @@ const englishCopy: Record<string, string> = {
   "Le message est requis": "Enter a message.",
   "Le message doit contenir au moins 10 caractères": "Enter at least 10 characters."
 };
+  const arabicCopy: Record<string, string> = {
+    "Contactez-Nous": "اتصل بنا",
+    "Écrivez-nous": "راسلنا",
+    "Nom complet *": "الاسم الكامل *",
+    "Email *": "البريد الإلكتروني *",
+    "Sujet *": "الموضوع *",
+    "Message *": "الرسالة *",
+    "Votre nom": "اسمك",
+    "votre@email.com": "you@example.com",
+    "Choisir un sujet": "اختر موضوعًا",
+    "Design & Branding": "التصميم والهوية البصرية",
+    "Développement Web": "تطوير الويب",
+    "Communication Digitale": "التواصل الرقمي",
+    "Audiovisuel & Média": "السمعي البصري والإعلام",
+    "Partenariat": "الشراكة",
+    "Autre": "أخرى",
+    "Décrivez votre projet en détail...": "أخبرنا عن مشروعك…",
+    "Envoi en cours...": "جارٍ الإرسال…",
+    "Envoyer le message": "إرسال الرسالة",
+    "✅ Message envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.": "✅ تم إرسال الرسالة. سنرد عليك في أقرب وقت.",
+    "❌ Une erreur s'est produite. Veuillez réessayer ou nous contacter directement.": "❌ تعذّر إرسال الرسالة. أعد المحاولة أو تواصل معنا مباشرة.",
+    "Message envoyé !": "تم إرسال الرسالة!",
+    "Merci de nous avoir contactés. Notre équipe vous répondra sous 24h.": "شكرًا لتواصلك معنا. سيرد فريقنا خلال 24 ساعة.",
+    "Nos Coordonnées": "بيانات التواصل",
+    "Téléphone": "الهاتف",
+    "Localisation": "الموقع",
+    "Site web": "الموقع الإلكتروني",
+    "Suivez-nous": "تابعنا",
+    "Disponibilités": "ساعات العمل",
+    "Lundi - Vendredi": "الاثنين–الجمعة",
+    "Samedi": "السبت",
+    "Dimanche": "الأحد",
+    "Fermé": "مغلق",
+    "💡 Réponse sous 24 h en semaine": "💡 نرد خلال 24 ساعة في أيام العمل",
+    "9h00 - 18h00": "09:00–18:00",
+    "10h00 - 16h00": "10:00–16:00",
+    "Le nom est requis": "أدخل اسمك.",
+    "Le nom doit contenir au moins 2 caractères": "أدخل حرفين على الأقل.",
+    "L'email est requis": "أدخل بريدك الإلكتروني.",
+    "Format d'email invalide": "أدخل بريدًا إلكترونيًا صالحًا.",
+    "Le sujet est requis": "اختر موضوعًا.",
+    "Le message est requis": "أدخل رسالة.",
+    "Le message doit contenir au moins 10 caractères": "أدخل عشرة أحرف على الأقل.",
+  };
 
 export default function Contact() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
   const arabic = locale === "ar";
-  const translate = (text: string) => english ? englishCopy[text] ?? text : text;
+  const translate = (text: string) => arabic ? arabicCopy[text] ?? text : english ? englishCopy[text] ?? text : text;
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
