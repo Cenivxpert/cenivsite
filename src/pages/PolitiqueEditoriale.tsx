@@ -128,20 +128,20 @@ export default function PolitiqueEditoriale() {
                 <div>
                   <h3 className="text-xl font-semibold text-[#D4A373] mb-3">{arabic ? "كيف نصنع المحتوى" : english ? "How we create content" : "Processus de Création"}</h3>
                   <ul className="space-y-2 text-gray-300">
-                    <li>{english ? "• Research and document each topic" : "• Recherche approfondie et documentation des sujets traités"}</li>
-                    <li>{english ? "• Check sources and verify information" : "• Vérification des sources et validation des informations"}</li>
-                    <li>{english ? "• Review and edit with our team" : "• Révision et édition par notre équipe qualifiée"}</li>
-                    <li>{english ? "• Check and approve before publication" : "• Test et validation avant publication"}</li>
+                    <li>{arabic ? "• البحث في كل موضوع وتوثيقه" : english ? "• Research and document each topic" : "• Recherche approfondie et documentation des sujets traités"}</li>
+                    <li>{arabic ? "• التحقق من المصادر والمعلومات" : english ? "• Check sources and verify information" : "• Vérification des sources et validation des informations"}</li>
+                    <li>{arabic ? "• المراجعة والتحرير مع الفريق" : english ? "• Review and edit with our team" : "• Révision et édition par notre équipe qualifiée"}</li>
+                    <li>{arabic ? "• الفحص والموافقة قبل النشر" : english ? "• Check and approve before publication" : "• Test et validation avant publication"}</li>
                   </ul>
                 </div>
                 
                 <div>
                   <h3 className="text-xl font-semibold text-[#D4A373] mb-3">{arabic ? "معايير النشر" : english ? "Publishing criteria" : "Critères de Publication"}</h3>
                   <ul className="space-y-2 text-gray-300">
-                    <li>{english ? "• Relevance and value for readers" : "• Pertinence et valeur ajoutée pour notre audience"}</li>
-                    <li>{english ? "• Alignment with our values and editorial policy" : "• Conformité avec nos valeurs et notre ligne éditoriale"}</li>
-                    <li>{english ? "• Technical and visual quality" : "• Qualité technique et esthétique irréprochable"}</li>
-                    <li>{english ? "• Respect for copyright and intellectual property" : "• Respect des droits d'auteur et de la propriété intellectuelle"}</li>
+                    <li>{arabic ? "• الصلة باهتمامات القرّاء والقيمة المقدّمة لهم" : english ? "• Relevance and value for readers" : "• Pertinence et valeur ajoutée pour notre audience"}</li>
+                    <li>{arabic ? "• التوافق مع قيمنا وسياستنا التحريرية" : english ? "• Alignment with our values and editorial policy" : "• Conformité avec nos valeurs et notre ligne éditoriale"}</li>
+                    <li>{arabic ? "• الجودة التقنية والبصرية" : english ? "• Technical and visual quality" : "• Qualité technique et esthétique irréprochable"}</li>
+                    <li>{arabic ? "• احترام حقوق المؤلف والملكية الفكرية" : english ? "• Respect for copyright and intellectual property" : "• Respect des droits d'auteur et de la propriété intellectuelle"}</li>
                   </ul>
                 </div>
               </div>
