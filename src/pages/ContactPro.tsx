@@ -51,19 +51,26 @@ const contactActions = [
 
 const sceneSheet = "/assets/image/contact-pro-scenes.svg";
 
-function ContactScenes({ frames, arabic, base }: { frames: readonly number[]; arabic: boolean; base: string }) {
+function ContactScenes({ frames, arabic, base, banner = false }: { frames: readonly number[]; arabic: boolean; base: string; banner?: boolean }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
-      <div className="absolute inset-y-0 end-0 w-[78%] md:w-[68%]">
-        {frames.map((frame, index) => (
-          <svg key={frame} viewBox={`${(frame % 4) * 384 + 1} ${Math.round(Math.floor(frame / 4) * 1024 / 3) + 1} 382 339`}
-            preserveAspectRatio="xMidYMid slice" focusable="false"
-            className={`absolute inset-0 h-full w-full ${index ? "contact-scene-rotation" : ""}`}
-            style={index ? { animationDuration: `${frames.length * 7}s`, animationDelay: `${index * 7 - 7}s` } : undefined}
-            data-frames={frames.length}>
-            <image href={sceneSheet} width="1536" height="1024" />
-          </svg>
-        ))}
+      <div className={`absolute inset-y-0 end-0 ${banner ? "w-full" : "w-[78%] md:w-[68%]"}`}>
+        {frames.map((frame, index) => {
+          const crop = `${(frame % 4) * 384 + 1} ${Math.round(Math.floor(frame / 4) * 1024 / 3) + 1} 382 339`;
+          return (
+            <svg key={frame} viewBox={banner ? "0 0 840 339" : crop}
+              preserveAspectRatio={banner ? (arabic ? "xMinYMid meet" : "xMaxYMid meet") : "xMidYMid slice"}
+              focusable="false" className={`absolute inset-0 h-full w-full ${index ? "contact-scene-rotation" : ""}`}
+              style={index ? { animationDuration: `${frames.length * 7}s`, animationDelay: `${index * 7 - 7}s` } : undefined}
+              data-frames={frames.length}>
+              {banner ? (
+                <svg x={arabic ? 0 : 458} width="382" height="339" viewBox={crop} overflow="hidden">
+                  <image href={sceneSheet} width="1536" height="1024" />
+                </svg>
+              ) : <image href={sceneSheet} width="1536" height="1024" />}
+            </svg>
+          );
+        })}
       </div>
       <div className="absolute inset-0" style={{
         backgroundImage: `linear-gradient(to ${arabic ? "left" : "right"}, ${base} 0%, ${base}fa 29%, ${base}da 51%, ${base}50 76%, ${base}20 100%), linear-gradient(to top, ${base}aa, transparent 45%)`,
@@ -175,7 +182,7 @@ export default function ContactPro() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.5 }}
             >
-              <ContactScenes frames={[8, 9, 10, 11]} arabic={arabic} base="#001822" />
+              <ContactScenes frames={[8, 9, 10, 11]} arabic={arabic} base="#001822" banner />
               <div className="max-w-[85%] md:max-w-[65%]">
               <h3 className="text-2xl font-bold text-[#f3c495] mb-6">{arabic ? "معلومات عامة" : english ? "General information" : "Informations générales"}</h3>
               
