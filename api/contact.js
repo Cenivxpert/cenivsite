@@ -1,3 +1,5 @@
+import nodemailer from 'nodemailer';
+
 const allowedOrigins = new Set(['https://cenivxpert.com', 'https://www.cenivxpert.com', 'https://ceniv.vercel.app']);
 const recipient = 'contact@cenivxpert.com';
 
@@ -37,28 +39,31 @@ export async function POST(request) {
     return Response.json({ error: 'Invalid fields' }, { status: 400 });
   }
 
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  const from = process.env.CONTACT_FROM_EMAIL?.trim();
-  if (!apiKey || !from) return Response.json({ error: 'Unavailable' }, { status: 503 });
+  const password = process.env.CONTACT_SMTP_PASSWORD;
+  if (!password) return Response.json({ error: 'Unavailable' }, { status: 503 });
 
   const details = ['Nom : ' + name, 'Email : ' + email].join('\n');
+  const transport = nodemailer.createTransport({
+    host: 'smtp.hostinger.com',
+    port: 465,
+    secure: true,
+    auth: { user: recipient, pass: password },
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 10000,
+  });
+
   try {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from,
-        to: [recipient],
-        reply_to: email,
-        subject: kind === 'full' ? 'CENIV — ' + subject : 'CENIV — Parlons Affaires',
-        text: kind === 'full' ? details + '\n\n' + message : details,
-      }),
-      signal: AbortSignal.timeout(8000),
+    const result = await transport.sendMail({
+      from: { name: 'CENIV', address: recipient },
+      to: recipient,
+      replyTo: { address: email },
+      subject: kind === 'full' ? 'CENIV — ' + subject : 'CENIV — Parlons Affaires',
+      text: kind === 'full' ? details + '\n\n' + message : details,
     });
-    if (response.ok) return Response.json({ ok: true });
-    console.error('Contact email provider status', response.status);
+    if (result.accepted.includes(recipient)) return Response.json({ ok: true });
   } catch {
-    console.error('Contact email provider did not respond');
+    console.error('Hostinger rejected the contact email or did not respond');
   }
 
   return Response.json({ error: 'Delivery failed' }, { status: 502 });
