@@ -115,7 +115,7 @@ export default function Footer() {
         <div className="mt-5 lg:mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/20 pt-3 text-sm">
           <span>© {new Date().getFullYear()} CENIV</span>
           <span>{arabic ? "مراكش، المغرب" : english ? "Marrakech, Morocco" : "Marrakech, Maroc"}</span>
-          <LanguagePicker opensUp />
+          <LanguagePicker />
           <button type="button" className={`${linkStyle} md:ml-auto`} onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>
             {arabic ? "العودة إلى الأعلى ↑" : english ? "Back to top ↑" : "Retour en haut ↑"}
           </button>
