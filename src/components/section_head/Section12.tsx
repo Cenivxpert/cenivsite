@@ -89,7 +89,7 @@ export default function Section12() {
         </div>
       </div>
 
-      <nav aria-label={arabic ? "منصات CENIV الرسمية" : english ? "Official CENIV platforms" : "Plateformes officielles de CENIV"} className="ceniv-platforms relative mt-4 w-full overflow-x-auto border-y border-white/15 bg-[#082630] lg:mt-5">
+      <nav dir="ltr" aria-label={arabic ? "منصات CENIV الرسمية" : english ? "Official CENIV platforms" : "Plateformes officielles de CENIV"} className="ceniv-platforms relative mt-4 w-full overflow-x-auto border-y border-white/15 bg-[#082630] lg:mt-5">
         <div className="ceniv-platform-track flex w-max">
           {[false, true].map((duplicate) => (
             <ul key={String(duplicate)} aria-hidden={duplicate || undefined} className={`w-max min-w-[100vw] shrink-0 items-center justify-around gap-4 px-2 py-2 ${duplicate ? "ceniv-platform-copy hidden" : "flex"}`}>
