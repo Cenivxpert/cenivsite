@@ -31,6 +31,15 @@ const universeSlides = universeActions.flatMap(([name, actionFr, actionEn, backg
   activities.filter((activity) => activity.name === name).map((activity) => ({ ...activity, actionFr, actionEn, background, accent })),
 );
 
+const arabicUniverses: Record<string, { description: string; action: string }> = {
+  "Ceniv Blog": { description: "موارد للدراسة والعمل وريادة الأعمال.", action: "" },
+  "Ceniv News": { description: "أخبار الجاليات الأفريقية وبلدانها الأصلية.", action: "اقرأ الأخبار" },
+  "Ceniv Édition": { description: "أدلّة رقمية للسفر واكتشاف وجهات جديدة.", action: "تصفّح الأدلة" },
+  "CENIV TV": { description: "فيديوهات وقصص عن الجاليات الأفريقية.", action: "شاهد الفيديوهات" },
+  "Ceniv Albeta Design": { description: "تصميم بصري وهوية إبداعية.", action: "شاهد الأعمال" },
+  "Ceniv Pulse": { description: "مساعد لإدارة شبكات التواصل وتحليل الأداء.", action: "افتح Pulse" },
+};
+
 const MotionLink = motion.create(Link);
 
 export default function Header() {
@@ -168,11 +177,11 @@ export default function Header() {
                     <div className="min-w-0 text-white">
                       <div aria-hidden="true" className="mb-2 h-0.5 w-9 rounded-full" style={{ backgroundColor: slide.accent }} />
                       <h3 className="text-lg font-bold italic leading-tight sm:text-xl">{slide.name}</h3>
-                      <p className="mt-1 text-sm leading-snug text-white sm:text-base">{english ? slide.en : slide.fr}</p>
+                      <p className="mt-1 text-sm leading-snug text-white sm:text-base">{arabic ? arabicUniverses[slide.name]?.description ?? slide.fr : english ? slide.en : slide.fr}</p>
                       {slide.url ? (
                         <a tabIndex={index === currentIndex ? 0 : -1} href={slide.url} className="mt-1 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-white px-3 text-sm font-semibold text-[#15172e] hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                           <span aria-hidden="true" className="inline-grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#9DE7B1] text-base leading-none text-[#16452A]">↗</span>
-                          {english ? slide.actionEn : slide.actionFr}
+                          {arabic ? arabicUniverses[slide.name]?.action ?? slide.actionFr : english ? slide.actionEn : slide.actionFr}
                         </a>
                       ) : (
                         <span className="mt-2 inline-block text-xs font-semibold text-[#ffc17d]">
