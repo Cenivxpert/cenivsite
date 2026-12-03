@@ -15,6 +15,7 @@ const flags = {
 export default function LanguagePicker() {
   const { locale, languageUrl, changeLanguage } = useSiteLanguage();
   const [expanded, setExpanded] = useState(false);
+  const [selectedSide, setSelectedSide] = useState<"left" | "right" | null>(null);
   const activeButton = useRef<HTMLButtonElement>(null);
   const optionsId = useId();
   const alternatives = locales.filter(language => language !== locale);
@@ -32,11 +33,27 @@ export default function LanguagePicker() {
         activeButton.current?.focus();
       }}
     >
+      <style>{`
+        @keyframes ceniv-language-center-left {
+          from { translate: -2.9rem -.35rem; filter: grayscale(1); }
+          to { translate: 0 0; filter: grayscale(0); }
+        }
+        @keyframes ceniv-language-center-right {
+          from { translate: 2.9rem -.35rem; filter: grayscale(1); }
+          to { translate: 0 0; filter: grayscale(0); }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          [data-language-arrival="left"] { animation: ceniv-language-center-left 300ms ease-out; }
+          [data-language-arrival="right"] { animation: ceniv-language-center-right 300ms ease-out; }
+        }
+      `}</style>
       <button ref={activeButton} type="button" aria-expanded={expanded} aria-controls={optionsId}
         aria-label={`${labels[locale]} · ${names[locale]}`}
-        onClick={() => setExpanded(value => !value)}
-        className={`${bubble} z-20 -translate-x-1/2 -translate-y-1/2 border-white/50 shadow-[0_0_14px_#ffffff50] ${expanded ? "bg-[#39414a]" : flags[locale]}`}>
-        {locale === "ar" && !expanded && <span aria-hidden="true" className="absolute top-0.5 text-[10px] leading-none text-[#a7f3a3]">☆</span>}
+        data-language-arrival={!expanded ? selectedSide : undefined}
+        onAnimationEnd={() => setSelectedSide(null)}
+        onClick={() => { setSelectedSide(null); setExpanded(value => !value); }}
+        className={`${bubble} z-20 -translate-x-1/2 -translate-y-1/2 border-white/50 shadow-[0_0_14px_#ffffff50] ${flags[locale]}`}>
+        {locale === "ar" && <span aria-hidden="true" className="absolute top-0.5 text-[10px] leading-none text-[#a7f3a3]">☆</span>}
         <span className="rounded-full bg-[#07151deb] px-1.5 py-0.5 text-white">{locale.toUpperCase()}</span>
       </button>
       <div id={optionsId} aria-hidden={!expanded}>
@@ -44,6 +61,7 @@ export default function LanguagePicker() {
           <Link key={language} to={languageUrl(language)} lang={language} aria-label={names[language]} tabIndex={expanded ? 0 : -1}
             onClick={() => {
               changeLanguage(language);
+              setSelectedSide(side === 0 ? "left" : "right");
               setExpanded(false);
               activeButton.current?.focus();
             }}
