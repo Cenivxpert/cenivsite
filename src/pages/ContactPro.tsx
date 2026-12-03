@@ -4,6 +4,13 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FaArrowLeft, FaEnvelope, FaMapMarkerAlt, FaLinkedin } from 'react-icons/fa';
 
+const arabicContacts = [
+  { department: "الإدارة العامة", name: "فريق CENIV", description: "الشراكات والتعاون" },
+  { department: "CENIV TV", name: "الإنتاج السمعي البصري", description: "الفيديو والأفلام الوثائقية" },
+  { department: "Ceniv Albeta Design", name: "استوديو إبداعي", description: "الهوية البصرية والتصميم الجرافيكي" },
+  { department: "Ceniv News", name: "فريق التحرير", description: "التغطية الإعلامية والعلاقات الصحفية" },
+];
+
 const englishContacts = [
   { department: "Management", name: "CENIV team", description: "Partnerships and collaboration" },
   { department: "CENIV TV", name: "Video production", description: "Video projects and documentaries" },
@@ -82,7 +89,7 @@ export default function ContactPro() {
         <main className="container mx-auto px-4 pb-8 sm:pb-10 lg:pb-20">
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-              {(english ? englishContacts : contacts).map((contact, idx) => (
+              {(arabic ? arabicContacts : english ? englishContacts : contacts).map((contact, idx) => (
                 <motion.div
                   key={idx}
                   className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8 hover:border-[#D4A373] transition-colors duration-300"
