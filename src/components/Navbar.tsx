@@ -1,3 +1,4 @@
+import LanguagePicker from "./LanguagePicker";
 // src/components/Navbar.tsx
 
 import { useRef, useState } from 'react';
@@ -15,7 +16,7 @@ export default function Navbar() {
     menuButton.current?.focus();
   }
 
-  const { locale, changeLanguage, languageUrl, localizedPath } = useSiteLanguage();
+  const { locale, localizedPath } = useSiteLanguage();
   const english = locale === 'en';
   const arabic = locale === "ar";
   const mediaLinks = [
@@ -23,18 +24,7 @@ export default function Navbar() {
     { path: "/photos-gallery", label: arabic ? "معرض الصور" : english ? "Photo gallery" : "Galerie photo" },
   ];
   const mediaLabel = arabic ? "الصحافة والإعلام" : english ? "Press & media" : "Presse et médias";
-  const languagePicker = (
-    <div className="flex items-center gap-1 rounded-full border border-white/35 px-2 py-1 text-xs text-white" aria-label={arabic ? "اللغة" : english ? 'Language' : 'Langue'}>
-      {(['fr', 'en', 'ar'] as const).map(language => (
-        <Link key={language} to={languageUrl(language)} onClick={() => changeLanguage(language)}
-          lang={language} aria-label={language === 'ar' ? 'العربية' : language === 'fr' ? 'Français' : 'English'}
-          aria-current={locale === language ? 'true' : undefined}
-          className={locale === language ? 'rounded-full bg-white px-2 py-1 font-bold text-black' : 'rounded-full px-2 py-1 hover:bg-white/20'}>
-          {language.toUpperCase()}
-        </Link>
-      ))}
-    </div>
-  );
+
 
   return (
     <nav onKeyDown={(event) => {
@@ -123,11 +113,11 @@ export default function Navbar() {
           <Link to={localizedPath('/contact')} className="btn btn-primary bg-[#e48a1f] text-gray-900 px-5 py-2 rounded-full hover:bg-[#ba4b0bce] hover:scale-105 transition-all">
             {arabic ? "اتصل بنا" : english ? 'Contact' : 'Nous Joindre'}
           </Link>
-          {languagePicker}
+          <LanguagePicker />
         </motion.div>
         {/* Bouton Hamburger mobile */}
         <div className="lg:hidden flex items-center gap-3">
-          {languagePicker}
+          <LanguagePicker />
           <button
             className="w-10 h-10 flex flex-col items-center justify-center rounded-full bg-[#1a202c] text-white space-y-1 hover:scale-105 transition-all"
             ref={menuButton}
