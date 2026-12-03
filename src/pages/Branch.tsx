@@ -186,13 +186,14 @@ function ScrollActivityCard({ titleId, background, children }: React.PropsWithCh
 export default function Branch() {
   const { locale } = useSiteLanguage();
   const english = locale === "en";
+  const arabic = locale === "ar";
   const translate = (value: string | { fr: string; en: string }) =>
     typeof value === "string" ? value : english ? value.en : value.fr;
 
   return (
     <>
       <Helmet>
-        <title>{english ? "Activities" : "Activités"} | CENIV</title>
+        <title>{arabic ? "الأنشطة" : english ? "Activities" : "Activités"} | CENIV</title>
         <meta name="description" content="Découvrez les différentes branches et pages de CENIV, chacune dédiée à un aspect unique de notre écosystème média et créatif." />
         <meta name="keywords" content="CENIV, branches, pages, médias, design, communication, diaspora" />
       </Helmet>
@@ -204,14 +205,14 @@ export default function Branch() {
           {/* Header avec animation */}
           <div className="text-center mb-10 lg:mb-16 animate-fade-in-up">
             <h1 className="text-5xl md:text-7xl font-bold py-2 lg:py-4 mb-4 lg:mb-6 bg-gradient-to-r from-[#D4A373] via-white to-[#D4A373] bg-clip-text text-transparent">
-              {english ? "Our Activities" : "Nos activités"}
+              {arabic ? "أنشطتنا" : english ? "Our Activities" : "Nos activités"}
             </h1>
             <p className="text-base sm:text-lg lg:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              {english ? "Explore the six activities of CENIV." : "Découvrez les six activités de CENIV."}
+              {arabic ? "تعرّف على أنشطة CENIV الستة." : english ? "Explore the six activities of CENIV." : "Découvrez les six activités de CENIV."}
             </p>
           </div>
 
-          <nav aria-label={english ? "Jump to an activity" : "Accès direct aux activités"} className="mx-auto mb-7 flex max-w-4xl flex-wrap justify-center gap-2 sm:mb-9">
+          <nav aria-label={arabic ? "انتقل إلى نشاط" : english ? "Jump to an activity" : "Accès direct aux activités"} className="mx-auto mb-7 flex max-w-4xl flex-wrap justify-center gap-2 sm:mb-9">
             {activityThemes.map(({ name, accent }) => (
               <a key={name} href={`#${sectionId("activity", name)}-card`} className="inline-flex min-h-11 items-center gap-2 rounded-full border bg-[#001822] px-3 text-sm font-semibold text-white hover:bg-[#ba4b0bce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" style={{ borderColor: accent }}>
                 <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: accent }} />
@@ -242,7 +243,7 @@ export default function Branch() {
                     <h2 id={titleId} className="font-serif text-2xl font-bold italic text-white md:text-4xl">{activity.name}</h2>
                     <p className="mt-2 text-base leading-relaxed text-white/90 sm:text-lg">
                       {activity.name === "Ceniv Blog"
-                        ? english
+                        ? arabic ? "موارد للجاليات الأفريقية حول الدراسة والعمل وريادة الأعمال." : english
                           ? "Resources for the African diaspora on studying, working and starting a business."
                           : "Des ressources pour la diaspora africaine sur les études, l’emploi et la création d’activité."
                         : english ? activity.en : activity.fr}
@@ -254,7 +255,7 @@ export default function Branch() {
                       </a>
                     ) : (
                       <span className="mt-5 inline-flex rounded-full border border-[#FF8000]/25 bg-[#FF8000]/10 px-3 py-1.5 text-sm text-white transition-colors duration-200 group-data-[in-view=true]/activity:border-[#FF8000] group-data-[in-view=true]/activity:bg-[#FF8000] group-data-[in-view=true]/activity:text-[#24140A] group-hover/activity:border-[#FF8000] group-hover/activity:bg-[#FF8000] group-hover/activity:text-[#24140A] group-active/activity:border-[#FF8000] group-active/activity:bg-[#FF8000] group-active/activity:text-[#24140A] motion-reduce:transition-none">
-                        {english ? "In development" : "En préparation"}
+                        {arabic ? "قيد الإعداد" : english ? "In development" : "En préparation"}
                       </span>
                     )}
                     {detailsId && (
@@ -262,7 +263,7 @@ export default function Branch() {
                         const details = document.getElementById(detailsId);
                         if (details instanceof HTMLDetailsElement) details.open = true;
                       }} className="mt-2 inline-flex min-h-11 items-center rounded text-sm text-white/90 underline decoration-white/40 underline-offset-4 hover:text-[#f3c495] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-                        {english ? "Formats and channels" : "Formats et canaux"}
+                        {arabic ? "الصيغ والقنوات" : english ? "Formats and channels" : "Formats et canaux"}
                       </a>
                     )}
                   </div>
@@ -277,7 +278,7 @@ export default function Branch() {
 
           <section aria-labelledby="activity-details" className="mx-auto max-w-7xl">
             <h2 id="activity-details" className="mb-5 text-2xl font-bold text-[#D4A373] md:text-3xl">
-              {english ? "Formats and channels" : "Formats et canaux"}
+              {arabic ? "الصيغ والقنوات" : english ? "Formats and channels" : "Formats et canaux"}
             </h2>
             <div className="grid gap-3">
               {branches.map((branch) => {
