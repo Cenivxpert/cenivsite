@@ -1,42 +1,32 @@
-import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { useSiteLanguage } from "../hooks/useSiteLanguage";
 
-const languages = { fr: "Français", en: "English", ar: "العربية" } as const;
-const labels = { fr: "Changer de langue", en: "Change language", ar: "تغيير اللغة" };
+const names = { fr: "Français", en: "English", ar: "العربية" } as const;
+const labels = { fr: "Langue", en: "Language", ar: "اللغة" };
+const locales = ["fr", "en", "ar"] as const;
 
-export default function LanguagePicker({ opensUp = false }: { opensUp?: boolean }) {
+export default function LanguagePicker() {
   const { locale, languageUrl, changeLanguage } = useSiteLanguage();
-  const disclosure = useRef<HTMLDetailsElement>(null);
-  const summary = useRef<HTMLElement>(null);
+  const [left, right] = locales.filter(language => language !== locale);
 
   return (
-    <details ref={disclosure} className="relative z-30 w-fit" onKeyDown={(event) => {
-      if (event.key !== "Escape" || !disclosure.current?.open) return;
-      event.preventDefault();
-      event.stopPropagation();
-      disclosure.current.open = false;
-      summary.current?.focus();
-    }}>
-      <summary ref={summary} aria-label={`${labels[locale]} · ${languages[locale]}`} className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-full border border-white/30 px-3 text-xs font-bold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
-        {locale.toUpperCase()}
-        <span aria-hidden="true" className="text-white/75">⌄</span>
-      </summary>
-      <ul className={`absolute end-0 min-w-32 rounded-xl border border-white/20 bg-[#082630] p-1 shadow-xl ${opensUp ? "bottom-full mb-2" : "top-full mt-2"}`}>
-        {(Object.keys(languages) as Array<keyof typeof languages>).map(language => (
-          <li key={language}>
-            <Link to={languageUrl(language)} lang={language} dir={language === "ar" ? "rtl" : "ltr"} aria-current={locale === language ? "true" : undefined}
-              onClick={() => {
-                changeLanguage(language);
-                if (disclosure.current) disclosure.current.open = false;
-                summary.current?.focus();
-              }}
-              className="flex min-h-11 items-center rounded-lg px-3 text-sm text-white hover:bg-white/15 focus-visible:outline focus-visible:outline-2 aria-current:bg-white aria-current:text-[#001822]">
-              {languages[language]}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </details>
+    <nav aria-label={labels[locale]} dir="ltr" className="inline-flex shrink-0 items-center gap-0.5 pt-1">
+      {[left, locale, right].map(language => (
+        <Link
+          key={language}
+          to={languageUrl(language)}
+          lang={language}
+          aria-label={names[language]}
+          aria-current={language === locale ? "true" : undefined}
+          onClick={() => changeLanguage(language)}
+          className={`relative grid h-11 w-9 shrink-0 place-items-center rounded-full text-[10px] font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-11 sm:text-xs ${language === locale
+            ? "bg-[#f3c495] text-[#001822] shadow-[0_0_15px_#f3c49566]"
+            : "-translate-y-1.5 border border-white/25 bg-[#082630] text-white hover:border-[#f3c495] hover:text-[#f3c495]"
+          }`}
+        >
+          {language.toUpperCase()}
+        </Link>
+      ))}
+    </nav>
   );
 }
