@@ -90,7 +90,7 @@ export default function Navbar() {
               <summary className="flex cursor-pointer list-none items-center gap-2 whitespace-nowrap rounded px-3 py-2 text-white hover:bg-[#ba4b0bce] hover:underline decoration-black decoration-2 underline-offset-[6px] focus-visible:bg-[#ba4b0bce] focus-visible:underline focus-visible:outline [&::-webkit-details-marker]:hidden">
                 {mediaLabel} <span aria-hidden="true" className="group-open:rotate-180">⌄</span>
               </summary>
-              <ul className="absolute right-0 top-full mt-2 min-w-48 rounded-xl border border-white/20 bg-[#082630] p-2 shadow-xl">
+              <ul className="absolute end-0 top-full mt-2 min-w-48 rounded-xl border border-white/20 bg-[#082630] p-2 shadow-xl">
                 {mediaLinks.map(({ path, label }) => (
                   <li key={path}>
                     <Link to={localizedPath(path)} onClick={(event) => {
