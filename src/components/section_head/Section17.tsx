@@ -22,11 +22,13 @@ export default function Section17() {
     name: '',
     email: ''
   });
+  const [nameRequired, setNameRequired] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error' | 'unavailable'>('idle');
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    if (name === 'name' && value.trim()) setNameRequired(false);
     setFormData(prev => ({
       ...prev,
       [name]: value
@@ -36,9 +38,9 @@ export default function Section17() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Validation simple
-    if (!formData.name.trim() || !formData.email.trim()) {
-      setSubmitStatus('error');
+    if (!formData.name.trim()) {
+      setNameRequired(true);
+      setSubmitStatus('idle');
       return;
     }
 
@@ -91,7 +93,7 @@ export default function Section17() {
               <div className="image-wrapper absolute inset-0 w-full h-full">
                 <img
                   src="/assets/image/parlonsaffaire.jpg"
-                  alt="Mobirise"
+                  alt=""
                   className="w-full h-full object-cover absolute top-0 left-0"
                   style={{ zIndex: 0 }}
                 />
@@ -143,6 +145,9 @@ export default function Section17() {
                         type="text"
                         id="section17-name"
                         name="name"
+                        maxLength={120}
+                        aria-invalid={nameRequired}
+                        aria-describedby={nameRequired ? "section17-name-error" : undefined}
                         value={formData.name}
                         onChange={handleInputChange}
                         placeholder={arabic ? "الاسم" : english ? "Name" : "Nom"}
@@ -151,6 +156,11 @@ export default function Section17() {
                         required
                         aria-label={arabic ? "الاسم الكامل" : english ? "Full name" : "Nom complet"}
                       />
+                      {nameRequired && (
+                        <p id="section17-name-error" role="alert" className="mt-2 text-sm text-red-200">
+                          {arabic ? "أدخل اسمك." : english ? "Enter your name." : "Saisissez votre nom."}
+                        </p>
+                      )}
                     </div>
                     <div className="form-group mb-3 w-full">
                       <label htmlFor="section17-email" className="sr-only">
@@ -160,6 +170,8 @@ export default function Section17() {
                         type="email"
                         id="section17-email"
                         name="email"
+                        dir="ltr"
+                        maxLength={254}
                         value={formData.email}
                         onChange={handleInputChange}
                         placeholder={arabic ? "البريد الإلكتروني" : "Email"}
@@ -175,6 +187,7 @@ export default function Section17() {
                       <motion.div
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
+                        role="status"
                         className="bg-green-500/20 border border-green-400/30 rounded-lg p-4 text-green-200 text-center"
                       >
                         {arabic ? "✅ تم إرسال الرسالة. سنتواصل معك قريبًا." : english ? "✅ Message sent. We’ll be in touch soon." : "✅ Message envoyé avec succès ! Nous vous contacterons bientôt."}
@@ -191,6 +204,7 @@ export default function Section17() {
                       <motion.div
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
+                        role="alert"
                         className="bg-red-500/20 border border-red-400/30 rounded-lg p-4 text-red-200 text-center"
                       >
                         {arabic ? "❌ تعذّر إرسال الرسالة. يُرجى المحاولة مجددًا." : english ? "❌ Your message could not be sent. Please try again." : "❌ Erreur lors de l'envoi. Veuillez réessayer."}
