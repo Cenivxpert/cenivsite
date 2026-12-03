@@ -74,7 +74,7 @@ export default function Footer() {
     ? `Hello CENIV,\n\nI’d like to request a 15-minute call.\n\nProposed date: ${dateLabel.format(day)}\nTime: ${time} (${timeZone})\nProject or topic: ${topic.trim()}\n\nPlease let me know if this time works for you.\n\nThank you!`
     : `Bonjour CENIV,\n\nJe souhaite proposer un appel de 15 minutes.\n\nDate proposée : ${dateLabel.format(day)}\nHeure : ${time} (${timeZone})\nProjet ou sujet : ${topic.trim()}\n\nPouvez-vous me confirmer si ce créneau vous convient ?\n\nMerci !`;
   const callLink = validTime
-    ? `mailto:cenivxpert.mk96@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`
+    ? `mailto:contact@cenivxpert.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`
     : undefined;
 
   return (

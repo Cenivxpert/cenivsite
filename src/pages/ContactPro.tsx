@@ -96,7 +96,7 @@ export default function ContactPro() {
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
                       <FaEnvelope className="text-[#D4A373]" />
-                      <a href={`mailto:cenivxpert.mk96@outlook.com?subject=${encodeURIComponent(contact.department)}`} className="text-white hover:text-[#D4A373] transition-colors">
+                      <a href={`mailto:contact@cenivxpert.com?subject=${encodeURIComponent(contact.department)}`} className="text-white hover:text-[#D4A373] transition-colors">
                         {english ? "Email CENIV" : "Écrire à CENIV"}
                       </a>
                     </div>

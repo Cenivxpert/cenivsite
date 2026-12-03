@@ -190,7 +190,7 @@ export default function Section17() {
                     {submitStatus === 'unavailable' && (
                       <p role="status" className="text-sm text-white">
                         {english ? "The form is temporarily unavailable. Email us at " : "Le formulaire est temporairement indisponible. Écris-nous à "}
-                        <a className="underline" href="mailto:cenivxpert.mk96@outlook.com"><EmailAddress address="cenivxpert.mk96@outlook.com" /></a>.
+                        <a className="underline" href="mailto:contact@cenivxpert.com"><EmailAddress address="contact@cenivxpert.com" /></a>.
                       </p>
                     )}
                     {submitStatus === 'error' && (

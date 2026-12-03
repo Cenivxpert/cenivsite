@@ -116,7 +116,7 @@ const englishResourcePaths: Record<string, string> = {
 };
 
 const contactInfo = {
-  email: "cenivxpert.mk96@outlook.com",
+  email: "contact@cenivxpert.com",
   phone: "+212 601 058 129",
   address: "Marrakech, Maroc",
   website: "https://cenivxpert.com/",
