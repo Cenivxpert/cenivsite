@@ -3,7 +3,6 @@
 import EmailAddress from "../EmailAddress";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import emailjs from '@emailjs/browser';
 
 // Déclaration TypeScript pour Google Analytics
 declare const gtag: (command: string, action: string, parameters?: Record<string, unknown>) => void;
@@ -47,27 +46,20 @@ export default function Section17() {
     setSubmitStatus('idle');
     
     try {
-      // Configuration EmailJS - même que dans Contact.tsx
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
-      if (!serviceId || !templateId || !publicKey || [serviceId, templateId, publicKey].some(value => value.startsWith('YOUR_'))) {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, kind: 'quick', website: new FormData(e.currentTarget as HTMLFormElement).get('website') }),
+      });
+      if (response.status === 503) {
         setSubmitStatus('unavailable');
         return;
       }
+      if (!response.ok || !(await response.json()).ok) {
+        setSubmitStatus('error');
+        return;
+      }
 
-      // Préparer les données pour EmailJS
-      const templateParams = {
-        from_name: formData.name,
-        from_email: formData.email,
-        subject: 'Demande de contact - Parlons Affaires',
-        message: `Nouvelle demande de contact rapide via la section "Parlons Affaires".\n\nNom: ${formData.name}\nEmail: ${formData.email}`,
-        to_email: 'contact@cenivxpert.com',
-      };
-
-      // Envoyer l'email via EmailJS
-      await emailjs.send(serviceId, templateId, templateParams, publicKey);
-      
       // Tracking Google Analytics (optionnel)
       if (typeof gtag !== 'undefined') {
         gtag('event', 'form_submit', {
@@ -141,6 +133,7 @@ export default function Section17() {
                   className="form-wrapper w-full mt-6"
                   autoComplete="off"
                 >
+                  <input type="text" name="website" hidden tabIndex={-1} autoComplete="off" />
                   <div className="dragArea row flex flex-col gap-4">
                     <div className="form-group mb-3 w-full">
                       <label htmlFor="section17-name" className="sr-only">
