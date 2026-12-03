@@ -169,7 +169,7 @@ export default function Section17() {
                         name="email"
                         value={formData.email}
                         onChange={handleInputChange}
-                        placeholder="Email"
+                        placeholder={arabic ? "البريد الإلكتروني" : "Email"}
                         className="form-control w-full px-4 py-3 rounded-lg border border-white bg-transparent text-white text-lg placeholder:text-white/70 focus:border-[#D4A373] transition"
                         autoComplete="email"
                         required
