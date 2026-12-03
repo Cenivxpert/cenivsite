@@ -48,7 +48,8 @@ const slides = [
 export default function Section7() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
-  const [emblaRef, emblaApi] = useEmblaCarousel({ 
+  const arabic = locale === "ar";
+  const [emblaRef, emblaApi] = useEmblaCarousel({ direction: arabic ? "rtl" : "ltr", 
     loop: true,
     align: "center"
   });
@@ -146,7 +147,7 @@ export default function Section7() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
-              {english ? "CENIV is more than a media platform" : "CENIV, plus qu’un média"}
+              {arabic ? "CENIV أكثر من مجرد منصة إعلامية" : english ? "CENIV is more than a media platform" : "CENIV, plus qu’un média"}
             </motion.h2>
             <div className="text-wrapper w-full flex justify-center">
               <motion.p
@@ -163,7 +164,7 @@ export default function Section7() {
           </div>
           {/* Slider */}
           <div className="slider-wrapper w-full max-w-6xl mx-auto">
-            <div className="embla relative" ref={emblaRef}>
+            <div className="embla relative" ref={emblaRef} dir={arabic ? "rtl" : "ltr"}>
               <div className="embla__container flex">
                 {slides.map((slide, idx) => (
                   <div
@@ -202,14 +203,14 @@ export default function Section7() {
                 <button
                   className="xl:absolute xl:-left-48 xl:-bottom-32 w-14 h-14 bg-[#1D2200] text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition-all hover:scale-110 hover:bg-[#2a3300] z-10"
                   onClick={scrollPrev}
-                  aria-label={english ? "Previous" : "Précédent"}
+                  aria-label={arabic ? "السابق" : english ? "Previous" : "Précédent"}
                 >
                   ‹
                 </button>
                 <button
                   className="xl:absolute xl:-right-48 xl:-bottom-32 w-14 h-14 bg-[#1D2200] text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition-all hover:scale-110 hover:bg-[#2a3300] z-10"
                   onClick={scrollNext}
-                  aria-label={english ? "Next" : "Suivant"}
+                  aria-label={arabic ? "التالي" : english ? "Next" : "Suivant"}
                 >
                   ›
                 </button>
@@ -227,7 +228,7 @@ export default function Section7() {
                       : 'bg-white/30 hover:bg-white/50'
                   }`}
                   onClick={() => emblaApi?.scrollTo(idx)}
-                  aria-label={`${english ? "Go to slide" : "Aller à la diapositive"} ${idx + 1}`}
+                  aria-label={`${arabic ? "انتقل إلى الشريحة" : english ? "Go to slide" : "Aller à la diapositive"} ${idx + 1}`}
                 />
               ))}
             </div>
@@ -238,7 +239,7 @@ export default function Section7() {
               className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition mt-2 lg:mt-24 inline-block"
               to={localizedPath("/branch")}
             >
-              {english ? "Explore our activities" : "Découvrir les activités"}
+              {arabic ? "اكتشف أنشطتنا" : english ? "Explore our activities" : "Découvrir les activités"}
             </Link>
           </div>
         </div>
