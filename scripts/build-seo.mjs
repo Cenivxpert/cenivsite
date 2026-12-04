@@ -47,4 +47,6 @@ ${entries.join('\n')}
 `);
 
 // Let the localized Vercel rewrites handle the root URL before the SPA fallback.
-await rename('dist/index.html', 'dist/_spa.html');
+if (process.argv.includes('--vercel')) {
+  await rename('dist/index.html', 'dist/_spa.html');
+}
