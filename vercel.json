@@ -1,8 +1,78 @@
 {
   "redirects": [
-    { "source": "/communiques", "destination": "/press", "permanent": false }
+    {
+      "source": "/communiques",
+      "destination": "/press",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/" }
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/_seo/home-en.html"
+    },
+    {
+      "source": "/:page(about|branch|press|contact|photos-gallery|mentions-legales|politique-editoriale)",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/_seo/:page-en.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ar"
+        }
+      ],
+      "destination": "/_seo/home-ar.html"
+    },
+    {
+      "source": "/:page(about|branch|press|contact|photos-gallery|mentions-legales|politique-editoriale)",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ar"
+        }
+      ],
+      "destination": "/_seo/:page-ar.html"
+    },
+    {
+      "source": "/",
+      "destination": "/_seo/home-fr.html"
+    },
+    {
+      "source": "/:page(about|branch|press|contact|photos-gallery|mentions-legales|politique-editoriale)",
+      "destination": "/_seo/:page-fr.html"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/_seo/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }
