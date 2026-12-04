@@ -72,7 +72,7 @@
     },
     {
       "source": "/((?!api/).*)",
-      "destination": "/"
+      "destination": "/_spa.html"
     }
   ],
   "headers": [
