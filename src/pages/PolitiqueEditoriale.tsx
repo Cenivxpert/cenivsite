@@ -10,6 +10,7 @@ export default function PolitiqueEditoriale() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === 'en';
   const arabic = locale === "ar";
+  const editorialSubject = arabic ? "استفسار تحريري — CENIV" : english ? "Editorial enquiry — CENIV" : "Demande éditoriale — CENIV";
   const sections = [
     { id: "mission", title: arabic ? "رسالتنا" : english ? "Our mission" : "Notre Mission" },
     { id: "editorial-principles", title: arabic ? "المبادئ التحريرية" : english ? "Editorial principles" : "Principes éditoriaux" },
@@ -224,7 +225,7 @@ export default function PolitiqueEditoriale() {
                   {arabic ? "للاستفسارات التحريرية أو الإبلاغ عن محتوى، تواصل معنا:" : english ? "Contact us with editorial questions or to report content:" : "Pour toute question concernant notre politique éditoriale ou pour signaler un contenu :"}
                 </p>
                 <p>
-                  <strong>{arabic ? "البريد الإلكتروني:" : "Email :"}</strong> <a href="mailto:editorial@ceniv.com" className="text-[#D4A373] hover:text-white transition-colors"><EmailAddress address="editorial@ceniv.com" /></a>
+                  <strong>{arabic ? "البريد الإلكتروني:" : "Email :"}</strong> <a href={`mailto:contact@cenivxpert.com?subject=${encodeURIComponent(editorialSubject)}`} className="text-[#D4A373] hover:text-white transition-colors"><EmailAddress address="contact@cenivxpert.com" /></a>
                 </p>
                 <p className="text-sm text-gray-400 mt-6">
                   {arabic ? "قد تخضع هذه السياسة التحريرية للتحديث." : english ? "This editorial policy may change." : "Cette politique éditoriale peut évoluer."}
