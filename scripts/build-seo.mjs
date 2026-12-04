@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 
 const origin = 'https://cenivxpert.com';
 const image = origin + '/assets/share/ceniv-plus-qu-un-media.jpg';
@@ -45,3 +45,6 @@ await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${entries.join('\n')}
 </urlset>
 `);
+
+// Let the localized Vercel rewrites handle the root URL before the SPA fallback.
+await rename('dist/index.html', 'dist/_spa.html');
