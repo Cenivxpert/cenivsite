@@ -1,4 +1,5 @@
 import { useSiteLanguage } from '../hooks/useSiteLanguage';
+import LanguagePicker from "../components/LanguagePicker";
 import EmailAddress from "../components/EmailAddress";
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
@@ -9,6 +10,14 @@ export default function PolitiqueEditoriale() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === 'en';
   const arabic = locale === "ar";
+  const sections = [
+    { id: "mission", title: arabic ? "رسالتنا" : english ? "Our mission" : "Notre Mission" },
+    { id: "editorial-principles", title: arabic ? "المبادئ التحريرية" : english ? "Editorial principles" : "Principes éditoriaux" },
+    { id: "content-standards", title: arabic ? "معايير المحتوى" : english ? "Content standards" : "Standards de Contenu" },
+    { id: "editorial-team", title: arabic ? "الفريق والحوكمة" : english ? "Team and governance" : "Équipe et gouvernance" },
+    { id: "editorial-contact", title: arabic ? "التواصل مع فريق التحرير" : english ? "Editorial contact" : "Contact Éditorial" },
+  ];
+
   return (
     <>
       <Helmet>
@@ -18,19 +27,22 @@ export default function PolitiqueEditoriale() {
 
       <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
         {/* Header */}
-        <header className="relative pt-12 pb-8 sm:pt-14 sm:pb-10 lg:py-20">
-          <div className="container mx-auto px-4">
-            <Link 
+        <header className="relative pt-12 pb-8 sm:pt-14 lg:pb-12">
+          <div className="mx-auto max-w-4xl px-4">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <Link 
               to={localizedPath("/")}
               state={{ restoreHomeScroll: true }}
-              className="inline-flex items-center gap-2 text-[#D4A373] hover:text-white transition-colors mb-8"
+              className="inline-flex min-h-11 items-center gap-2 rounded text-[#D4A373] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
             >
-              <FaArrowLeft />
+              <FaArrowLeft aria-hidden="true" className="rtl:rotate-180" />
               {arabic ? "العودة إلى الرئيسية" : english ? "Back to home" : "Retour à l'accueil"}
-            </Link>
+              </Link>
+              <LanguagePicker />
+            </div>
             
             <motion.h1
-              className="text-4xl md:text-6xl font-serif font-bold text-center mb-6"
+              className="mb-4 font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
@@ -39,7 +51,7 @@ export default function PolitiqueEditoriale() {
             </motion.h1>
             
             <motion.p
-              className="text-xl text-center max-w-2xl mx-auto"
+              className="max-w-2xl text-base leading-relaxed text-white/90 sm:text-xl"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
@@ -50,19 +62,31 @@ export default function PolitiqueEditoriale() {
         </header>
 
         {/* Content */}
-        <main className="container mx-auto px-4 pb-8 sm:pb-10 lg:pb-20">
-          <div className="max-w-4xl mx-auto space-y-12">
+        <main lang={locale} className="mx-auto max-w-4xl px-4 pb-8 sm:pb-10 lg:pb-20">
+          <nav aria-label={arabic ? "محتويات الصفحة" : english ? "On this page" : "Sur cette page"} className="mb-6">
+            <ul className="flex flex-wrap gap-2">
+              {sections.map(({ id, title }) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full px-3 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="space-y-5 sm:space-y-7">
 
             {/* Mission */}
             <motion.section
-              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8"
+              id={sections[0].id}
+              aria-labelledby={`${sections[0].id}-title`}
+              tabIndex={-1}
+              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] scroll-mt-6 rounded-2xl p-4 sm:p-7"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
               <div className="flex items-center gap-2 sm:gap-4 mb-6">
-                <FaEdit className="text-3xl text-[#D4A373]" />
-                <h2 className="text-3xl font-bold text-white">{arabic ? "رسالتنا" : english ? "Our mission" : "Notre Mission"}</h2>
+                <FaEdit aria-hidden="true" className="shrink-0 text-2xl sm:text-3xl text-[#D4A373]" />
+                <h2 id={`${sections[0].id}-title`} className="text-2xl font-bold text-white sm:text-3xl">{sections[0].title}</h2>
               </div>
               <div className="space-y-4 text-gray-300 leading-relaxed">
                 <p>
@@ -76,14 +100,17 @@ export default function PolitiqueEditoriale() {
 
             {/* Principes éditoriaux */}
             <motion.section
-              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8"
+              id={sections[1].id}
+              aria-labelledby={`${sections[1].id}-title`}
+              tabIndex={-1}
+              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] scroll-mt-6 rounded-2xl p-4 sm:p-7"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
             >
               <div className="flex items-center gap-2 sm:gap-4 mb-6">
-                <FaBalanceScale className="text-3xl text-[#D4A373]" />
-                <h2 className="text-3xl font-bold text-white">{arabic ? "المبادئ التحريرية" : english ? "Editorial principles" : "Principes éditoriaux"}</h2>
+                <FaBalanceScale aria-hidden="true" className="shrink-0 text-2xl sm:text-3xl text-[#D4A373]" />
+                <h2 id={`${sections[1].id}-title`} className="text-2xl font-bold text-white sm:text-3xl">{sections[1].title}</h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
@@ -115,33 +142,36 @@ export default function PolitiqueEditoriale() {
 
             {/* Standards de contenu */}
             <motion.section
-              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8"
+              id={sections[2].id}
+              aria-labelledby={`${sections[2].id}-title`}
+              tabIndex={-1}
+              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] scroll-mt-6 rounded-2xl p-4 sm:p-7"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
             >
               <div className="flex items-center gap-2 sm:gap-4 mb-6">
-                <FaShieldAlt className="text-3xl text-[#D4A373]" />
-                <h2 className="text-3xl font-bold text-white">{arabic ? "معايير المحتوى" : english ? "Content standards" : "Standards de Contenu"}</h2>
+                <FaShieldAlt aria-hidden="true" className="shrink-0 text-2xl sm:text-3xl text-[#D4A373]" />
+                <h2 id={`${sections[2].id}-title`} className="text-2xl font-bold text-white sm:text-3xl">{sections[2].title}</h2>
               </div>
               <div className="space-y-6">
                 <div>
                   <h3 className="text-xl font-semibold text-[#D4A373] mb-3">{arabic ? "كيف نصنع المحتوى" : english ? "How we create content" : "Processus de Création"}</h3>
-                  <ul className="space-y-2 text-gray-300">
-                    <li>{arabic ? "• البحث في كل موضوع وتوثيقه" : english ? "• Research and document each topic" : "• Recherche approfondie et documentation des sujets traités"}</li>
-                    <li>{arabic ? "• التحقق من المصادر والمعلومات" : english ? "• Check sources and verify information" : "• Vérification des sources et validation des informations"}</li>
-                    <li>{arabic ? "• المراجعة والتحرير مع الفريق" : english ? "• Review and edit with our team" : "• Révision et édition par notre équipe qualifiée"}</li>
-                    <li>{arabic ? "• الفحص والموافقة قبل النشر" : english ? "• Check and approve before publication" : "• Test et validation avant publication"}</li>
+                  <ul className="list-disc space-y-2 ps-5 text-gray-300">
+                    <li>{arabic ? "البحث في كل موضوع وتوثيقه" : english ? "Research and document each topic" : "Recherche approfondie et documentation des sujets traités"}</li>
+                    <li>{arabic ? "التحقق من المصادر والمعلومات" : english ? "Check sources and verify information" : "Vérification des sources et validation des informations"}</li>
+                    <li>{arabic ? "المراجعة والتحرير مع الفريق" : english ? "Review and edit with our team" : "Révision et édition par notre équipe qualifiée"}</li>
+                    <li>{arabic ? "الفحص والموافقة قبل النشر" : english ? "Check and approve before publication" : "Test et validation avant publication"}</li>
                   </ul>
                 </div>
                 
                 <div>
                   <h3 className="text-xl font-semibold text-[#D4A373] mb-3">{arabic ? "معايير النشر" : english ? "Publishing criteria" : "Critères de Publication"}</h3>
-                  <ul className="space-y-2 text-gray-300">
-                    <li>{arabic ? "• الصلة باهتمامات القرّاء والقيمة المقدّمة لهم" : english ? "• Relevance and value for readers" : "• Pertinence et valeur ajoutée pour notre audience"}</li>
-                    <li>{arabic ? "• التوافق مع قيمنا وسياستنا التحريرية" : english ? "• Alignment with our values and editorial policy" : "• Conformité avec nos valeurs et notre ligne éditoriale"}</li>
-                    <li>{arabic ? "• الجودة التقنية والبصرية" : english ? "• Technical and visual quality" : "• Qualité technique et esthétique irréprochable"}</li>
-                    <li>{arabic ? "• احترام حقوق المؤلف والملكية الفكرية" : english ? "• Respect for copyright and intellectual property" : "• Respect des droits d'auteur et de la propriété intellectuelle"}</li>
+                  <ul className="list-disc space-y-2 ps-5 text-gray-300">
+                    <li>{arabic ? "الصلة باهتمامات القرّاء والقيمة المقدّمة لهم" : english ? "Relevance and value for readers" : "Pertinence et valeur ajoutée pour notre audience"}</li>
+                    <li>{arabic ? "التوافق مع قيمنا وسياستنا التحريرية" : english ? "Alignment with our values and editorial policy" : "Conformité avec nos valeurs et notre ligne éditoriale"}</li>
+                    <li>{arabic ? "الجودة التقنية والبصرية" : english ? "Technical and visual quality" : "Qualité technique et esthétique irréprochable"}</li>
+                    <li>{arabic ? "احترام حقوق المؤلف والملكية الفكرية" : english ? "Respect for copyright and intellectual property" : "Respect des droits d'auteur et de la propriété intellectuelle"}</li>
                   </ul>
                 </div>
               </div>
@@ -149,14 +179,17 @@ export default function PolitiqueEditoriale() {
 
             {/* Équipe et gouvernance */}
             <motion.section
-              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8"
+              id={sections[3].id}
+              aria-labelledby={`${sections[3].id}-title`}
+              tabIndex={-1}
+              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] scroll-mt-6 rounded-2xl p-4 sm:p-7"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.3 }}
             >
               <div className="flex items-center gap-2 sm:gap-4 mb-6">
-                <FaUsers className="text-3xl text-[#D4A373]" />
-                <h2 className="text-3xl font-bold text-white">{arabic ? "الفريق والحوكمة" : english ? "Team and governance" : "Équipe et gouvernance"}</h2>
+                <FaUsers aria-hidden="true" className="shrink-0 text-2xl sm:text-3xl text-[#D4A373]" />
+                <h2 id={`${sections[3].id}-title`} className="text-2xl font-bold text-white sm:text-3xl">{sections[3].title}</h2>
               </div>
               <div className="space-y-6 text-gray-300">
                 <div>
@@ -177,12 +210,15 @@ export default function PolitiqueEditoriale() {
 
             {/* Contact éditorial */}
             <motion.section
-              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8"
+              id={sections[4].id}
+              aria-labelledby={`${sections[4].id}-title`}
+              tabIndex={-1}
+              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] scroll-mt-6 rounded-2xl p-4 sm:p-7"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.4 }}
             >
-              <h2 className="text-2xl font-bold text-[#D4A373] mb-4">{arabic ? "التواصل مع فريق التحرير" : english ? "Editorial contact" : "Contact Éditorial"}</h2>
+              <h2 id={`${sections[4].id}-title`} className="text-2xl font-bold text-[#D4A373] mb-4">{sections[4].title}</h2>
               <div className="text-gray-300 space-y-2">
                 <p>
                   {arabic ? "للاستفسارات التحريرية أو الإبلاغ عن محتوى، تواصل معنا:" : english ? "Contact us with editorial questions or to report content:" : "Pour toute question concernant notre politique éditoriale ou pour signaler un contenu :"}
