@@ -229,7 +229,7 @@ export default function Header() {
         </motion.p>
         <MotionLink
           to={localizedPath("/branch")}
-          className="inline-block bg-[#1834ebb5] text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition mb-8 lg:mb-16"
+          className="inline-block bg-[#D4A373] text-[#1D2200] px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition mb-8 lg:mb-16"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
