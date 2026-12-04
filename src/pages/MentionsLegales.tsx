@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FaArrowLeft } from 'react-icons/fa';
+import LanguagePicker from '../components/LanguagePicker';
 
 export default function MentionsLegales() {
   const { locale, localizedPath } = useSiteLanguage();
@@ -26,20 +27,23 @@ export default function MentionsLegales() {
 
       <div className="min-h-screen ceniv-page-grid bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-white">
         {/* Header */}
-        <header className="relative isolate overflow-hidden pt-12 pb-8 sm:pt-14 sm:pb-10 lg:py-20">
+        <header className="relative isolate overflow-hidden pt-12 pb-8 sm:pt-14 sm:pb-10 lg:pt-14 lg:pb-12">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_23%_0%,#37c7ba26,transparent_58%),radial-gradient(ellipse_at_78%_0%,#ff937c20,transparent_55%)]" />
-          <div className="container mx-auto px-4">
+          <div className="mx-auto max-w-4xl px-4">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <Link 
               to={localizedPath("/")}
               state={{ restoreHomeScroll: true }}
-              className="inline-flex items-center gap-2 text-[#D4A373] hover:text-white transition-colors mb-8"
+              className="inline-flex min-h-11 items-center gap-2 rounded text-[#D4A373] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
             >
-              <FaArrowLeft />
+              <FaArrowLeft aria-hidden="true" className="rtl:rotate-180" />
               {arabic ? "العودة إلى الرئيسية" : english ? "Back to home" : "Retour à l'accueil"}
             </Link>
-            
+            <LanguagePicker />
+            </div>
+
             <motion.h1
-              className="text-4xl md:text-6xl font-serif font-bold text-center"
+              className="font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
@@ -50,10 +54,10 @@ export default function MentionsLegales() {
         </header>
 
         {/* Content */}
-        <main className="container mx-auto px-4 pb-8 sm:pb-10 lg:pb-20">
-          <div className="max-w-4xl mx-auto">
+        <main lang={locale} className="mx-auto max-w-4xl px-4 pb-8 sm:pb-10 lg:pb-20">
+          <div>
             <motion.div
-              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-xl p-4 sm:p-8 md:p-12"
+              className="bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-2xl p-4 sm:p-7 lg:p-9"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
@@ -77,7 +81,7 @@ export default function MentionsLegales() {
                   {arabic ? "منصة إعلامية وإبداعية" : english ? "Media and creative organisation" : "Entité média et créative"}<br />
                   {arabic ? "المقر: مراكش، المغرب" : english ? "Registered office: Marrakech, Morocco" : "Siège social : Marrakech, Maroc"}<br />
                   {arabic ? "الهاتف:" : english ? "Phone:" : "Téléphone :"} <a dir="ltr" href="tel:+212601058129">+212 601 058 129</a><br />
-                  {arabic ? "البريد الإلكتروني:" : english ? "Email:" : "Email :"} <bdi dir="ltr">contact@cenivxpert.com</bdi>
+                  {arabic ? "البريد الإلكتروني:" : english ? "Email:" : "Email :"} <bdi dir="ltr"><a href="mailto:contact@cenivxpert.com" className="break-words rounded underline underline-offset-4 focus-visible:outline focus-visible:outline-2">contact@cenivxpert.com</a></bdi>
                 </p>
                 </section>
 
@@ -123,7 +127,7 @@ export default function MentionsLegales() {
                   <h3 id={`${sections[6].id}-title`} className="mb-2 font-serif text-xl font-bold text-white">{sections[6].label}</h3>
                   <p className="max-w-[68ch] leading-relaxed text-white/90">
                   {arabic ? "للاستفسارات حول هذه الإشعارات القانونية، تواصل مع:" : english ? "For questions about this legal notice, contact:" : "Pour toute question concernant ces mentions légales, vous pouvez nous contacter à :"}<br />
-                  <strong><bdi dir="ltr">contact@cenivxpert.com</bdi></strong>
+                  <strong><bdi dir="ltr"><a href="mailto:contact@cenivxpert.com" className="break-words rounded underline underline-offset-4 focus-visible:outline focus-visible:outline-2">contact@cenivxpert.com</a></bdi></strong>
                 </p>
                 </section>
               </div>

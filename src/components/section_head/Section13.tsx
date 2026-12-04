@@ -126,7 +126,7 @@ export default function Section13() {
                   </div>
                   <div className="mbr-section-btn flex justify-center mt-2 mb-4">
                     <Link
-                      className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-3 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition"
+                      className="btn btn-primary bg-[#e48a1f] text-gray-900 px-8 py-3 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition"
                       aria-label={`${translate(card.btn)} — ${translate(card.title)}`}
                       tabIndex={stacked && idx !== active ? -1 : undefined} to={localizedPath(card.link)}
                     >

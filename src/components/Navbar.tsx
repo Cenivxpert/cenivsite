@@ -19,6 +19,8 @@ export default function Navbar() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === 'en';
   const arabic = locale === "ar";
+  const proLabel = arabic ? "التواصل المهني" : "Contact Pro";
+  const proClass = "flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border border-white bg-white px-4 py-2 text-center font-semibold text-[#008000] transition-colors hover:bg-[#ba4b0bce] hover:text-white focus-visible:bg-[#ba4b0bce] focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
   const mediaLinks = [
     { path: "/press", label: arabic ? "الملف الصحفي" : english ? "Press kit" : "Dossier de presse" },
     { path: "/photos-gallery", label: arabic ? "معرض الصور" : english ? "Photo gallery" : "Galerie photo" },
@@ -53,7 +55,7 @@ export default function Navbar() {
           </Link>
         </motion.div>
         {/* Menu items desktop */}
-        <ul className="hidden lg:flex gap-1 lg:gap-6 items-center">
+        <ul className="hidden lg:flex gap-1 xl:gap-6 items-center">
           <motion.li
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -112,6 +114,9 @@ export default function Navbar() {
         >
           <Link to={localizedPath('/contact')} className="btn btn-primary bg-[#e48a1f] text-gray-900 px-5 py-2 rounded-full hover:bg-[#ba4b0bce] hover:scale-105 transition-all">
             {arabic ? "اتصل بنا" : english ? 'Contact' : 'Nous Joindre'}
+          </Link>
+          <Link to={localizedPath('/contact-pro')} className={proClass}>
+            {proLabel}
           </Link>
           <LanguagePicker />
         </motion.div>
@@ -192,10 +197,10 @@ export default function Navbar() {
           </Link>
           <Link
             to={localizedPath('/contact-pro')}
-            className="mt-2 flex min-h-11 items-center justify-center rounded-full border border-white bg-white px-4 py-2 text-center font-semibold text-[#008000] transition-colors hover:bg-[#ba4b0bce] hover:text-white focus-visible:bg-[#ba4b0bce] focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            className={`mt-2 ${proClass}`}
             onClick={() => setIsOpen(false)}
           >
-            {arabic ? "التواصل المهني" : english ? 'Business contact' : 'Contact Pro'}
+            {proLabel}
           </Link>
         </motion.div>
       )}
