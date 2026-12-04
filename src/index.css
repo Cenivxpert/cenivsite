@@ -99,3 +99,19 @@ body {
     background: #d4a37380;
   }
 }
+
+/* Shared colors for calls to action. The Contact Pro entry keeps its own colors. */
+#ceniv-page :is(
+  a:is(.btn, .rounded-full, .rounded-pill):not([aria-label]),
+  a.min-h-11:is(.rounded-full, .rounded-pill),
+  button:is(.btn, [type="submit"]),
+  button.min-h-11.rounded-full[aria-pressed]
+):not(a[href="/contact-pro"], a[href^="/contact-pro?"]) {
+  background-color: #e48a1f;
+  color: #111827;
+
+  &:is(:hover, :focus-visible):not(:disabled) {
+    background-color: #ba4b0bce;
+    color: white;
+  }
+}
