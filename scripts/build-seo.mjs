@@ -1,4 +1,4 @@
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 
 const origin = 'https://cenivxpert.com';
 const image = origin + '/assets/share/ceniv-plus-qu-un-media.jpg';
@@ -10,7 +10,7 @@ const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const url = (path, locale) => origin + path + (locale ? '?lang=' + locale : '');
 const alternates = (path) => [...locales.map((locale) => [locale, url(path, locale)]), ['x-default', url(path)]];
-const helmet = 'data-react-helmet="true"';
+const helmet = 'data-rh="true"';
 const entries = [];
 await mkdir('dist/_seo', { recursive: true });
 
@@ -48,5 +48,7 @@ ${entries.join('\n')}
 
 // Let the localized Vercel rewrites handle the root URL before the SPA fallback.
 if (process.argv.includes('--vercel')) {
-  await rename('dist/index.html', 'dist/_spa.html');
+  const fallback = template.replace(/^\s*<meta (?:name="(?:description|twitter:card)"|property="og:[^"]+")[^>]*>/gm, '');
+  await writeFile('dist/_spa.html', fallback);
+  await unlink('dist/index.html');
 }
