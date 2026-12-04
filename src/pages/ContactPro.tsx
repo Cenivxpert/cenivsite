@@ -51,12 +51,12 @@ const contactActions = [
 
 const sceneSheet = "/assets/image/contact-pro-scenes.svg";
 
-function ContactScenes({ frames, arabic, base, banner = false, panoramic = false }: { frames: readonly number[]; arabic: boolean; base: string; banner?: boolean; panoramic?: boolean }) {
+function ContactScenes({ frames, arabic, base, banner = false, landscape = false }: { frames: readonly number[]; arabic: boolean; base: string; banner?: boolean; landscape?: boolean }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
-      <div className={`absolute inset-y-0 end-0 ${banner ? "w-full" : "w-[78%] md:w-[68%]"}`}>
+      <div className={`absolute inset-y-0 ${landscape ? "right-0 w-[53%] lg:w-[48%]" : banner ? "end-0 w-full" : "end-0 w-[78%] md:w-[68%]"}`}>
         {frames.map((frame, index) => {
-          const crop = panoramic ? `0 ${index * 320} 960 320` : `${(frame % 4) * 384 + 1} ${Math.round(Math.floor(frame / 4) * 1024 / 3) + 1} 382 339`;
+          const crop = landscape ? `196 ${index * 320} 568 320` : `${(frame % 4) * 384 + 1} ${Math.round(Math.floor(frame / 4) * 1024 / 3) + 1} 382 339`;
           return (
             <svg key={frame} viewBox={crop}
               preserveAspectRatio="xMidYMid slice"
@@ -64,13 +64,13 @@ function ContactScenes({ frames, arabic, base, banner = false, panoramic = false
               style={{ animationDuration: `${frames.length * 7}s`, animationDelay: `${index === 0 ? 0 : (index - frames.length) * 7}s` }}
               data-first-frame={index === 0}
               data-frames={frames.length}>
-              <image href={panoramic ? "/assets/image/contact-pro-panoramas.svg" : sceneSheet} width={panoramic ? 960 : 1536} height={panoramic ? 1280 : 1024} />
+              <image href={landscape ? "/assets/image/contact-pro-panoramas.svg" : sceneSheet} width={landscape ? 960 : 1536} height={landscape ? 1280 : 1024} />
             </svg>
           );
         })}
       </div>
-      <div className="absolute inset-0 z-[3]" style={{
-        backgroundImage: banner ? `linear-gradient(to top, ${base}, transparent 50%)` : `linear-gradient(to ${arabic ? "left" : "right"}, ${base} 0%, ${base}fa 29%, ${base}da 51%, ${base}50 76%, ${base}20 100%), linear-gradient(to top, ${base}aa, transparent 45%)`,
+      <div className={`absolute inset-y-0 z-[3] ${landscape ? "right-0 w-[53%] lg:w-[48%]" : "inset-x-0"}`} style={{
+        backgroundImage: landscape ? `linear-gradient(to right, ${base} 0%, ${base}ed 16%, ${base}70 43%, ${base}12 76%), linear-gradient(to top, ${base}8c, transparent 60%)` : banner ? `linear-gradient(to top, ${base}, transparent 50%)` : `linear-gradient(to ${arabic ? "left" : "right"}, ${base} 0%, ${base}fa 29%, ${base}da 51%, ${base}50 76%, ${base}20 100%), linear-gradient(to top, ${base}aa, transparent 45%)`,
       }} />
     </div>
   );
@@ -191,13 +191,13 @@ export default function ContactPro() {
               <div className="relative isolate -mx-5 -mt-5 mb-5 h-44 overflow-hidden sm:-mx-8 sm:-mt-8 sm:h-56 md:hidden">
                 <ContactScenes frames={[8, 9, 10, 11]} arabic={arabic} base="#001822" banner />
               </div>
-              <div className="relative isolate -mx-8 -mt-8 mb-5 hidden aspect-[3/1] overflow-hidden md:block">
-                <ContactScenes frames={[8, 9, 10, 11]} arabic={arabic} base="#001822" banner panoramic />
+              <div className="absolute inset-0 -z-10 hidden md:block">
+                <ContactScenes frames={[8, 9, 10, 11]} arabic={arabic} base="#001822" landscape />
               </div>
-              <div>
+              <div className="md:ml-0 md:mr-auto md:w-[64%]">
               <h3 className="text-2xl font-bold text-[#f3c495] mb-6">{arabic ? "معلومات عامة" : english ? "General information" : "Informations générales"}</h3>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
                 <div>
                   <h4 className="text-xl font-semibold text-white mb-4 flex items-center gap-3">
                     <FaMapMarkerAlt className="text-[#D4A373]" />
