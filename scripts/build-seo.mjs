@@ -1,0 +1,47 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+
+const origin = 'https://cenivxpert.com';
+const image = origin + '/assets/share/ceniv-plus-qu-un-media.jpg';
+const locales = ['fr', 'en', 'ar'];
+const ogLocales = { fr: 'fr_FR', en: 'en_GB', ar: 'ar_MA' };
+const pages = JSON.parse(await readFile('src/seo-pages.json', 'utf8'));
+const template = await readFile('dist/index.html', 'utf8');
+const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const url = (path, locale) => origin + path + (locale ? '?lang=' + locale : '');
+const alternates = (path) => [...locales.map((locale) => [locale, url(path, locale)]), ['x-default', url(path)]];
+const helmet = 'data-react-helmet="true"';
+const entries = [];
+await mkdir('dist/_seo', { recursive: true });
+
+for (const [path, page] of Object.entries(pages)) {
+  for (const locale of locales) {
+    const { title, description } = page[locale];
+    const canonical = url(path, locale);
+    const links = alternates(path);
+    const head = [
+      `<title ${helmet}>${escape(title)}</title>`,
+      `<meta ${helmet} name="description" content="${escape(description)}">`,
+      `<link ${helmet} rel="canonical" href="${escape(canonical)}">`,
+      ...links.map(([lang, href]) => `<link ${helmet} rel="alternate" hreflang="${lang}" href="${escape(href)}">`),
+      ...Object.entries({
+        title, description, image, url: canonical, type: 'website', locale: ogLocales[locale],
+        'image:type': 'image/jpeg', 'image:width': '1200', 'image:height': '1200', site_name: 'CENIV',
+      }).map(([key, value]) => `<meta ${helmet} property="og:${key}" content="${escape(value)}">`),
+      `<meta ${helmet} name="twitter:card" content="summary_large_image">`,
+    ].join('\n    ');
+    const html = template
+      .replace(/<html lang="fr">/, `<html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}">`)
+      .replace(/^\s*<meta (?:name="(?:description|twitter:card)"|property="og:[^"]+")[^>]*>/gm, '')
+      .replace(/<title>[^<]*<\/title>/, head);
+    await writeFile(`dist/_seo/${path === '/' ? 'home' : path.slice(1)}-${locale}.html`, html);
+    entries.push(`  <url>\n    <loc>${escape(canonical)}</loc>\n${links.map(([lang,href]) =>
+      `    <xhtml:link rel="alternate" hreflang="${lang}" href="${escape(href)}"/>`).join('\n')}\n  </url>`);
+  }
+}
+
+await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.join('\n')}
+</urlset>
+`);
