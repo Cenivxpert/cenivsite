@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "ceniv.vercel.app"
+        }
+      ],
+      "destination": "https://cenivxpert.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/communiques",
       "destination": "/press",
       "permanent": false
@@ -74,5 +85,6 @@
         }
       ]
     }
-  ]
+  ],
+  "buildCommand": "npm run build"
 }
