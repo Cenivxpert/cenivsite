@@ -242,10 +242,10 @@ export default function Header() {
       <Section2 />
       <Section3 />
       <Section12 />
+      <ClientProjects />
       <Section7 />
       <Section10 />
       <Section11 />
-      <ClientProjects />
       <Section13 />
       <Section15 />
       <Section17 />

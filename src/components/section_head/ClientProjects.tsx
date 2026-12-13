@@ -63,6 +63,7 @@ export default function ClientProjects() {
   const [active, setActive] = useState(0);
   const [expanded, setExpanded] = useState(false);
   return <section className="client-projects" id="projets-clients" aria-labelledby="client-heading">
+    <div aria-hidden="true" className="ceniv-stage-grid pointer-events-none absolute inset-0 -z-10" />
     <div className="client-project-inner">
       <div className="client-heading">
         <h2 id="client-heading">{labels.heading}</h2>
