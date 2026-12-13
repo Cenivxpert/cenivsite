@@ -2,7 +2,6 @@
 
 import { useRef, useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
 import useEmblaCarousel from "embla-carousel-react";
 
 import { useSiteLanguage } from "../../hooks/useSiteLanguage";
@@ -56,7 +55,7 @@ const slides = [
 ];
 
 export default function Section7() {
-  const { locale, localizedPath } = useSiteLanguage();
+  const { locale } = useSiteLanguage();
   const english = locale === "en";
   const arabic = locale === "ar";
   const [emblaRef, emblaApi] = useEmblaCarousel({ direction: arabic ? "rtl" : "ltr", 
@@ -209,16 +208,16 @@ export default function Section7() {
                 ))}
               </div>
               
-              <div className="mt-4 hidden justify-center gap-4 lg:flex xl:contents">
+              <div className="mt-4 hidden justify-center gap-4 lg:flex">
                 <button
-                  className="xl:absolute xl:-left-48 xl:-bottom-32 w-14 h-14 bg-[#1D2200] text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition-all hover:scale-110 hover:bg-[#2a3300] z-10"
+                  className="w-14 h-14 bg-[#1D2200] text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition-all hover:scale-110 hover:bg-[#2a3300] z-10"
                   onClick={scrollPrev}
                   aria-label={arabic ? "السابق" : english ? "Previous" : "Précédent"}
                 >
                   ‹
                 </button>
                 <button
-                  className="xl:absolute xl:-right-48 xl:-bottom-32 w-14 h-14 bg-[#1D2200] text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition-all hover:scale-110 hover:bg-[#2a3300] z-10"
+                  className="w-14 h-14 bg-[#1D2200] text-white rounded-full flex items-center justify-center text-3xl shadow-lg transition-all hover:scale-110 hover:bg-[#2a3300] z-10"
                   onClick={scrollNext}
                   aria-label={arabic ? "التالي" : english ? "Next" : "Suivant"}
                 >
@@ -242,15 +241,6 @@ export default function Section7() {
                 />
               ))}
             </div>
-          </div>
-          {/* Button */}
-          <div className="mbr-section-btn text-center mt-5 lg:mt-10">
-            <Link
-              className="btn btn-primary bg-[#D4A373] text-[#1D2200] px-8 py-4 rounded-full font-semibold shadow-lg hover:bg-[#ba4b0bce] transition mt-2 lg:mt-24 inline-block"
-              to={localizedPath("/branch")}
-            >
-              {arabic ? "اكتشف أنشطتنا" : english ? "Explore our activities" : "Découvrir les activités"}
-            </Link>
           </div>
         </div>
       </div>
