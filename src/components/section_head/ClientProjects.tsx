@@ -4,6 +4,7 @@ import { useSiteLanguage } from '../../hooks/useSiteLanguage';
 import './ClientProjects.css';
 
 const assets = '/client-projects/rafia/';
+const rafiaPreviewUrl = 'https://rafia-preview.kerfusion.workers.dev/';
 const views = [
   { key: 'website', desktop: 'home-desktop.webp', mobile: 'home-mobile.webp' },
   { key: 'manager', desktop: 'manager-desktop.webp', mobile: 'manager-mobile.webp' },
@@ -21,7 +22,7 @@ const copy = {
     services: ['Conception UI/UX', 'Développement web', 'Digitalisation du service'],
     choose: 'Choisir un aperçu', desktop: 'Ordinateur', mobile: 'Mobile', discover: 'Découvrir le projet', close: 'Réduire le projet',
     note: 'Projet réalisé pour un établissement indépendant. Captures réelles ; données de démonstration dans le Manager. Domaine officiel et notifications en cours de finalisation.',
-    contact: 'Parlons de votre projet',
+    visit: 'Visiter le site (aperçu)', contact: 'Parlons de votre projet',
   },
   en: {
     heading: 'Client projects', intro: 'Digital solutions built around the real needs of our clients.',
@@ -33,7 +34,7 @@ const copy = {
     services: ['UI/UX design', 'Web development', 'Service digitalisation'],
     choose: 'Choose a preview', desktop: 'Desktop', mobile: 'Mobile', discover: 'Explore the project', close: 'Collapse project',
     note: 'Built for an independent restaurant. Actual screenshots; demonstration data in Manager. Official domain and notifications are being finalised.',
-    contact: 'Let’s discuss your project',
+    visit: 'Visit the website (preview)', contact: 'Let’s discuss your project',
   },
   ar: {
     heading: 'مشاريع العملاء', intro: 'حلول رقمية مصممة لتلبية الاحتياجات الحقيقية لعملائنا.',
@@ -45,7 +46,7 @@ const copy = {
     services: ['تصميم واجهة وتجربة المستخدم', 'تطوير الويب', 'رقمنة الخدمة'],
     choose: 'اختر معاينة', desktop: 'حاسوب', mobile: 'هاتف', discover: 'اكتشف المشروع', close: 'طي تفاصيل المشروع',
     note: 'مشروع لمطعم مستقل. لقطات فعلية وبيانات تجريبية في واجهة الإدارة. النطاق الرسمي والإشعارات قيد الاستكمال.',
-    contact: 'لنتحدث عن مشروعك',
+    visit: 'زيارة الموقع (معاينة)', contact: 'لنتحدث عن مشروعك',
   },
 };
 
@@ -94,9 +95,14 @@ export default function ClientProjects() {
         </div>
         <div className="client-actions">
           <ul className="client-tags">{labels.services.map(service=><li key={service}>{service}</li>)}</ul>
-          <button type="button" className="btn client-cta" aria-expanded={expanded} aria-controls="rafia-project-details" onClick={()=>setExpanded(value=>!value)}>
-            <span aria-hidden="true" className="client-arrow">{expanded?'−':'↗'}</span>{expanded?labels.close:labels.discover}
-          </button>
+          <div className="flex w-full flex-wrap gap-2 md:w-auto">
+            <button type="button" className="btn client-cta" aria-expanded={expanded} aria-controls="rafia-project-details" onClick={()=>setExpanded(value=>!value)}>
+              <span aria-hidden="true" className="client-arrow">{expanded?'−':'↗'}</span>{expanded?labels.close:labels.discover}
+            </button>
+            <a className="btn client-cta" href={rafiaPreviewUrl} target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true" className="client-arrow">↗</span>{labels.visit}
+            </a>
+          </div>
         </div>
         <div id="rafia-project-details" hidden={!expanded} className="client-details">
           {views.map((view,index)=><div key={view.key}><h4>{labels.titles[index]}</h4><p>{labels.details[index]}</p></div>)}
