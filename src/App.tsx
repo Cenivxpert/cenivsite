@@ -1,4 +1,5 @@
 import './index.css'
+import seoPages from './seo-pages.json'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import { Helmet, HelmetProvider } from 'react-helmet-async'
@@ -37,7 +38,8 @@ import Section18 from './components/section_head/Section18'
 
 import SocialLinksLarge from './components/SocialLinksLarge'
 
-const indexedPaths = new Set(["/","/about","/branch","/press","/contact","/photos-gallery","/mentions-legales","/politique-editoriale"])
+const seoLocales = ['fr', 'en', 'ar'] as const
+const ogLocales = { fr: 'fr_FR', en: 'en_GB', ar: 'ar_MA' }
 
 function usePageScroll() {
   const { key, pathname, hash, state } = useLocation()
@@ -171,17 +173,33 @@ export default function App() {
   useDesktopScrollbar()
   useSiteLinks()
   usePageScroll()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const { locale } = useSiteLanguage()
   useAlignedPageGrid(pathname, locale)
   const path = pathname.replace(/\/$/, '') || '/'
-  const indexed = indexedPaths.has(path)
+  const pageSeo = seoPages[path as keyof typeof seoPages]
+  const seoUrl = `https://cenivxpert.com${path}`
+  const requested = new URLSearchParams(search).get('lang')
+  const seoLocale = seoLocales.find(language => language === requested) ?? 'fr'
+  const metadata = pageSeo?.[seoLocale]
   return (
     <HelmetProvider>
       <Helmet htmlAttributes={{ lang: locale, dir: locale === "ar" ? "rtl" : "ltr" }}>
-        {indexed && <link rel="canonical" href={`https://cenivxpert.com${path}`} />}
-        {indexed && <meta property="og:url" content={`https://cenivxpert.com${path}`} />}
-        {!indexed && <meta name="robots" content="noindex,follow" />}
+        {metadata && <link rel="canonical" href={`${seoUrl}?lang=${seoLocale}`} />}
+        {metadata && seoLocales.map(language => <link key={language} rel="alternate" hrefLang={language} href={`${seoUrl}?lang=${language}`} />)}
+        {metadata && <link rel="alternate" hrefLang="x-default" href={seoUrl} />}
+        {metadata && <meta property="og:url" content={`${seoUrl}?lang=${seoLocale}`} />}
+        {metadata && <meta property="og:title" content={metadata.title} />}
+        {metadata && <meta property="og:description" content={metadata.description} />}
+        {metadata && <meta property="og:locale" content={ogLocales[seoLocale]} />}
+        {metadata && <meta property="og:type" content="website" />}
+        {metadata && <meta property="og:site_name" content="CENIV" />}
+        {metadata && <meta property="og:image" content="https://cenivxpert.com/assets/share/ceniv-plus-qu-un-media.jpg" />}
+        {metadata && <meta property="og:image:type" content="image/jpeg" />}
+        {metadata && <meta property="og:image:width" content="1200" />}
+        {metadata && <meta property="og:image:height" content="1200" />}
+        {metadata && <meta name="twitter:card" content="summary_large_image" />}
+        {!metadata && <meta name="robots" content="noindex,follow" />}
       </Helmet>
       <div id="ceniv-page" className="min-h-screen bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] text-gray-100">
         <style>{`
