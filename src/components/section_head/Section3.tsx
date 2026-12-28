@@ -76,7 +76,7 @@ export default function Section3() {
             transition={{ duration: 0.7 }}
             className="image-wrapper w-full flex items-center justify-center"
           >
-            <img
+            <img loading="lazy" decoding="async"
               src="https://r.mobirisesite.com/1844272/assets/images/photo-1561382781-76dd6a2ce0b6.jpeg"
               alt="Création"
               className="rounded-xl object-cover w-full h-[clamp(15rem,70vw,22.5rem)] md:h-[360px] xl:h-[480px] shadow-lg"

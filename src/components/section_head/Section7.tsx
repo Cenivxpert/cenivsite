@@ -182,7 +182,7 @@ export default function Section7() {
                   >
                     <div className="slide-content flex flex-col items-center">
                       <div className="item-img mb-5 lg:mb-8 w-full max-w-4xl">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={slide.img}
                           alt=""
                           className="rounded-2xl object-cover w-full transition-all duration-300 border border-transparent hover:border-[#D4A373] hover:shadow-md hover:scale-[1.005] cursor-pointer"
@@ -190,9 +190,9 @@ export default function Section7() {
                         />
                       </div>
                       <div className="item-content flex flex-col items-center text-center max-w-2xl">
-                        <h4 className="font-serif text-white text-3xl md:text-4xl font-bold mb-4">
+                        <h3 className="font-serif text-white text-3xl md:text-4xl font-bold mb-4">
                           {arabic ? slide.arTitle : english ? slide.enTitle : slide.title}
-                        </h4>
+                        </h3>
                         <p 
                           className="font-serif text-white text-base md:text-lg leading-relaxed"
                           style={{ 
@@ -227,18 +227,14 @@ export default function Section7() {
             </div>
             
             {/* Dots indicator */}
-            <div className="flex justify-center gap-2 mt-3 lg:mt-6">
+            <div className="flex justify-center gap-0 mt-3 lg:mt-6">
               {slides.map((_, idx) => (
                 <button
                   key={idx}
-                  className={`w-3 h-3 rounded-full transition-all ${
-                    selectedIndex === idx 
-                      ? 'bg-[#D4A373] scale-125' 
-                      : 'bg-white/30 hover:bg-white/50'
-                  }`}
+                  className="grid h-6 w-6 shrink-0 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4A373]"
                   onClick={() => emblaApi?.scrollTo(idx)}
                   aria-label={`${arabic ? "انتقل إلى الشريحة" : english ? "Go to slide" : "Aller à la diapositive"} ${idx + 1}`}
-                />
+                ><span aria-hidden="true" className={`h-3 w-3 rounded-full transition-all ${selectedIndex === idx ? "bg-[#D4A373] scale-125" : "bg-white/30 hover:bg-white/50"}`} /></button>
               ))}
             </div>
           </div>

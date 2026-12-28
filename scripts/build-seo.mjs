@@ -5,6 +5,7 @@ const image = origin + '/assets/share/ceniv-plus-qu-un-media.jpg';
 const locales = ['fr', 'en', 'ar'];
 const ogLocales = { fr: 'fr_FR', en: 'en_GB', ar: 'ar_MA' };
 const pages = JSON.parse(await readFile('src/seo-pages.json', 'utf8'));
+const activitySeo = JSON.parse(await readFile('src/data/activity-seo.json', 'utf8'));
 const template = await readFile('dist/index.html', 'utf8');
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -29,17 +30,24 @@ for (const [path, page] of Object.entries(pages)) {
         'image:type': 'image/jpeg', 'image:width': '1200', 'image:height': '1200', site_name: 'CENIV',
       }).map(([key, value]) => `<meta ${helmet} property="og:${key}" content="${escape(value)}">`),
       `<meta ${helmet} name="twitter:card" content="summary_large_image">`,
+      ...(path === '/' ? [
+        '<link rel="preload" as="image" href="/assets/image/ceniv-banner-mobile.webp" media="(max-width: 1023px)" fetchpriority="high">',
+        '<link rel="preload" as="image" href="/assets/image/ceniv-banner-desktop.webp" media="(min-width: 1024px)" fetchpriority="high">',
+      ] : []),
     ].join('\n    ');
     // Provide useful, equivalent page content even when JavaScript cannot execute.
     // React replaces this initial content during mount (no extra hidden text).
     const navLabel = { fr: 'Pages CENIV', en: 'CENIV pages', ar: 'صفحات سينيف' }[locale];
     const navigation = Object.entries(pages).filter(([target]) => target !== path)
       .map(([target, entry]) => `<li><a href="${escape(url(target, locale))}">${escape(entry[locale].title)}</a></li>`).join('');
-    const fallback = `<main style="max-width:60rem;margin:2rem auto;padding:1rem"><h1>${escape(title)}</h1><p>${escape(description)}</p><nav aria-label="${navLabel}"><ul>${navigation}</ul></nav><nav aria-label="Languages"><a href="${escape(url(path, 'fr'))}" lang="fr">Français</a> · <a href="${escape(url(path, 'en'))}" lang="en">English</a> · <a href="${escape(url(path, 'ar'))}" lang="ar">العربية</a></nav></main>`;
+    const activityContent = path === '/' ? `<p>${escape(activitySeo.home[locale])}</p>` : path === '/branch'
+      ? `<p>${escape(activitySeo.branch[locale])}</p>` + activitySeo.activities.map((activity) => `<section><h2>${escape(activity.name)}</h2><p>${escape(activity[locale])}</p></section>`).join('')
+      : '';
+    const fallback = `<main style="max-width:60rem;margin:2rem auto;padding:1rem"><h1>${escape(title)}</h1><p>${escape(description)}</p>${activityContent}<nav aria-label="${navLabel}"><ul>${navigation}</ul></nav><nav aria-label="Languages"><a href="${escape(url(path, 'fr'))}" lang="fr">Français</a> · <a href="${escape(url(path, 'en'))}" lang="en">English</a> · <a href="${escape(url(path, 'ar'))}" lang="ar">العربية</a></nav></main>`;
     const structuredData = JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'Organization', '@id': origin + '/#organization', name: 'CENIV', url: origin + '/' },
+        { '@type': 'Organization', '@id': origin + '/#organization', name: 'CENIV', alternateName: 'Cenivxpert', url: origin + '/', description: pages['/'][locale].description, sameAs: ['https://www.linkedin.com/company/ceniv-design-digital-communication', 'https://www.instagram.com/ceniv_official/', 'https://www.youtube.com/@CENIV-Diaspora'] },
         { '@type': 'WebSite', '@id': origin + '/#website', name: 'CENIV', url: origin + '/', publisher: { '@id': origin + '/#organization' }, inLanguage: locales },
       ],
     }).replaceAll('<', '\\u003c');

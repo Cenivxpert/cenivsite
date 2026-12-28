@@ -1,16 +1,16 @@
 {
   "/": {
     "fr": {
-      "title": "CENIV — Médias et services pour la diaspora africaine",
-      "description": "Découvrez les médias, publications, services créatifs et outils numériques de CENIV."
+      "title": "CENIV | Digital et créations multimédia à Marrakech",
+      "description": "CENIV réunit communication digitale, design graphique, création multimédia, médias, édition numérique et outils pour la diaspora africaine au Maroc."
     },
     "en": {
-      "title": "CENIV — Media and services for the African diaspora",
-      "description": "Explore CENIV’s media, publications, creative services and digital tools."
+      "title": "CENIV | Digital services and multimedia in Marrakech",
+      "description": "CENIV brings together digital communication, graphic design, multimedia creation, media, publishing and tools for the African diaspora in Morocco."
     },
     "ar": {
-      "title": "سينيف — إعلام وخدمات للجاليات الأفريقية",
-      "description": "اكتشف منصات سينيف الإعلامية ومنشوراتها وخدماتها الإبداعية وأدواتها الرقمية."
+      "title": "CENIV | خدمات رقمية وإبداع متعدد الوسائط في مراكش",
+      "description": "تجمع CENIV التواصل الرقمي والتصميم الجرافيكي والإبداع متعدد الوسائط والإعلام والنشر الرقمي وأدوات للجاليات الأفريقية في المغرب."
     }
   },
   "/about": {
@@ -29,16 +29,16 @@
   },
   "/branch": {
     "fr": {
-      "title": "Les activités de CENIV",
-      "description": "Explorez les six activités de CENIV, des médias et de l’édition aux services créatifs et aux outils numériques."
+      "title": "Activités digitales et créatives | CENIV Marrakech",
+      "description": "Découvrez les six pôles CENIV : design, création multimédia, communication digitale, guides numériques, médias africains et outils réseaux sociaux."
     },
     "en": {
-      "title": "CENIV activities",
-      "description": "Explore CENIV’s six activities across media, publishing, creative services and digital tools."
+      "title": "Digital and creative activities | CENIV Marrakech",
+      "description": "Explore six CENIV activities: design, multimedia creation, digital communication, digital guides, African media and social media tools."
     },
     "ar": {
-      "title": "أنشطة سينيف",
-      "description": "استكشف أنشطة سينيف الستة في الإعلام والنشر والخدمات الإبداعية والأدوات الرقمية."
+      "title": "الأنشطة الرقمية والإبداعية | CENIV مراكش",
+      "description": "اكتشف مجالات CENIV الستة: التصميم والإبداع متعدد الوسائط والتواصل الرقمي والأدلة الرقمية والإعلام الأفريقي وأدوات شبكات التواصل."
     }
   },
   "/press": {

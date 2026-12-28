@@ -94,7 +94,7 @@ export default function Section13() {
                 <div className="item-wrap flex flex-col h-full justify-between">
                   <div className="item-img relative">
                     <div className="image-wrap mb-8 md:mb-8">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={card.img}
                         alt={translate(card.title)}
                         className="w-full object-cover rounded-xl"
@@ -105,7 +105,7 @@ export default function Section13() {
                       />
                     </div>
                     <div className="item-content">
-                      <h4 className="item-title font-serif text-white text-xl md:text-2xl font-bold mb-4 text-center">
+                      <h3 className="item-title font-serif text-white text-xl md:text-2xl font-bold mb-4 text-center">
                         <span className="sr-only">{translate(card.title)}</span>
                         <span aria-hidden="true">
                           {arabic ? translate(card.title) : translate(card.title).split(" ").map((word, wordIndex, words) => (
@@ -121,7 +121,7 @@ export default function Section13() {
                             </span>
                           ))}
                         </span>
-                      </h4>
+                      </h3>
                     </div>
                   </div>
                   <div className="mbr-section-btn flex justify-center mt-2 mb-4">

@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import Navbar from "./Navbar";
 import useEmblaCarousel from "embla-carousel-react";
 import { activities } from "../data/activities";
+import activitySeo from "../data/activity-seo.json";
 
 import Section2 from "./section_head/Section2";
 import Section3 from "./section_head/Section3";
@@ -140,7 +141,7 @@ export default function Header() {
       <div className="relative z-10 flex flex-col items-center justify-center lg:min-h-screen pt-6 lg:pt-8 pb-4">
         {/* Logo */}
         <motion.img
-          src="https://r.mobirisesite.com/1844272/assets/images/photo-1543349689-727c21d183a6-h_mfpua919.jpg"
+          src="/assets/image/ceniv-chameleon-header.webp"
           alt="Logo CENIV"
           className="mx-auto mb-7 mt-16 lg:mb-16 lg:mt-32 w-28 h-28 object-cover"
           initial={{ scale: 0.9, opacity: 0 }}
@@ -173,7 +174,7 @@ export default function Header() {
               {universeSlides.map((slide, index) => (
                 <div key={slide.name} aria-hidden={index !== currentIndex} className="min-w-0 flex-[0_0_91%] pr-2 sm:flex-[0_0_100%] sm:pr-0">
                   <article className="relative isolate flex h-full min-h-44 items-end overflow-hidden rounded-2xl border px-4 pb-3 pt-14 sm:min-h-48 sm:px-6 sm:pb-4" style={{ backgroundColor: slide.background, borderColor: `${slide.accent}90` }}>
-                    <img src={slide.image} alt="" draggable={false} className="absolute inset-0 -z-20 h-full w-full object-cover object-top" />
+                    <img src={slide.image} alt="" draggable={false} loading={index === 0 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-top" />
                     <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#001822]/5 via-[#001822]/85 to-[#001822]" />
                     <div className="min-w-0 text-white">
                       <div aria-hidden="true" className="mb-2 h-0.5 w-9 rounded-full" style={{ backgroundColor: slide.accent }} />
@@ -224,9 +225,7 @@ export default function Header() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
         >
-          {arabic ? "تشارك CENIV الأخبار والفرص مع الجاليات الأفريقية حول العالم." : english
-            ? "CENIV shares news and opportunities with the African diaspora worldwide."
-            : "CENIV partage l’actualité et les opportunités avec la diaspora africaine dans le monde."}
+          {activitySeo.home[locale]}
         </motion.p>
         <MotionLink
           to={localizedPath("/branch")}

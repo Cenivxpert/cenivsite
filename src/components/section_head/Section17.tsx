@@ -91,7 +91,7 @@ export default function Section17() {
             <div className="content-wrapper relative flex justify-center items-center rounded-[1000px] border border-[#586102] overflow-hidden py-[100px] px-4 md:px-0 bg-transparent lg:min-h-[500px]">
               {/* Image de fond */}
               <div className="image-wrapper absolute inset-0 w-full h-full">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/assets/image/parlonsaffaire.jpg"
                   alt=""
                   className="w-full h-full object-cover absolute top-0 left-0"

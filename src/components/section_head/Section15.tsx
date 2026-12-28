@@ -90,24 +90,22 @@ export default function Section15() {
             <div
               id="bootstrap-accordion"
               className="panel-group accordionStyles"
-              role="tablist"
-              aria-multiselectable="true"
             >
               {faq.map((item, idx) => (
                 <div
                   className={`card bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] border border-[#586102] rounded-3xl mt-3 transition-all duration-300 ${open === idx ? "border-[#D4A373]" : ""}`}
                   key={idx}
                 >
-                  <div className="card-header bg-transparent border-none px-0">
+                  <h3 className="card-header bg-transparent border-none px-0">
                     <button
                       className="panel-title flex justify-between items-center gap-3 w-full px-0 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A373]"
                       aria-expanded={open === idx}
                       aria-controls={`collapse${idx}`}
                       onClick={() => setOpen(open === idx ? null : idx)}
                     >
-                      <h4 className="panel-title-edit font-serif text-white text-lg md:text-xl mb-0">
+                      <span className="panel-title-edit font-serif text-white text-lg md:text-xl mb-0">
                         {translate(item.question).replace(/ \?$/, "\u00A0?")}
-                      </h4>
+                      </span>
                       <div
                         className={`icon-wrapper w-12 h-12 min-w-12 flex items-center justify-center ml-4 rounded-full bg-[#586102] transition-all duration-300 shadow-lg`}
                       >
@@ -118,7 +116,7 @@ export default function Section15() {
                         )}
                       </div>
                     </button>
-                  </div>
+                  </h3>
                   <div
                     id={`collapse${idx}`}
                     className={`panel-collapse noScroll transition-all duration-300 ${open === idx ? "block" : "hidden"}`}
