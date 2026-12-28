@@ -1,0 +1,114 @@
+{
+  "/": {
+    "fr": {
+      "title": "CENIV — Médias et services pour la diaspora africaine",
+      "description": "Découvrez les médias, publications, services créatifs et outils numériques de CENIV."
+    },
+    "en": {
+      "title": "CENIV — Media and services for the African diaspora",
+      "description": "Explore CENIV’s media, publications, creative services and digital tools."
+    },
+    "ar": {
+      "title": "سينيف — إعلام وخدمات للجاليات الأفريقية",
+      "description": "اكتشف منصات سينيف الإعلامية ومنشوراتها وخدماتها الإبداعية وأدواتها الرقمية."
+    }
+  },
+  "/about": {
+    "fr": {
+      "title": "À propos de CENIV",
+      "description": "Découvrez l’histoire, la mission et les activités de CENIV au service de la diaspora africaine."
+    },
+    "en": {
+      "title": "About CENIV",
+      "description": "Discover CENIV’s history, mission and work for the African diaspora."
+    },
+    "ar": {
+      "title": "عن سينيف",
+      "description": "تعرّف إلى تاريخ سينيف ورسالتها وأنشطتها لخدمة الجاليات الأفريقية."
+    }
+  },
+  "/branch": {
+    "fr": {
+      "title": "Les activités de CENIV",
+      "description": "Explorez les six activités de CENIV, des médias et de l’édition aux services créatifs et aux outils numériques."
+    },
+    "en": {
+      "title": "CENIV activities",
+      "description": "Explore CENIV’s six activities across media, publishing, creative services and digital tools."
+    },
+    "ar": {
+      "title": "أنشطة سينيف",
+      "description": "استكشف أنشطة سينيف الستة في الإعلام والنشر والخدمات الإبداعية والأدوات الرقمية."
+    }
+  },
+  "/press": {
+    "fr": {
+      "title": "Presse et médias — CENIV",
+      "description": "Téléchargez le dossier de presse CENIV et contactez l’équipe pour une interview ou des ressources presse."
+    },
+    "en": {
+      "title": "Press and media — CENIV",
+      "description": "Download the CENIV press kit and contact the team for interviews or press materials."
+    },
+    "ar": {
+      "title": "الصحافة والإعلام — سينيف",
+      "description": "نزّل الملف الصحفي وتواصل مع فريق سينيف لإجراء مقابلة أو طلب مواد صحفية."
+    }
+  },
+  "/contact": {
+    "fr": {
+      "title": "Nous joindre — CENIV",
+      "description": "Contactez CENIV pour une question, un projet ou une proposition de partenariat."
+    },
+    "en": {
+      "title": "Contact CENIV",
+      "description": "Contact CENIV with questions, projects or partnership enquiries."
+    },
+    "ar": {
+      "title": "تواصل مع سينيف",
+      "description": "تواصل مع سينيف لطرح سؤال أو مناقشة مشروع أو اقتراح شراكة."
+    }
+  },
+  "/photos-gallery": {
+    "fr": {
+      "title": "Galerie photo et vidéo — CENIV",
+      "description": "Découvrez le studio, les créations et la communauté CENIV en photos et en vidéos."
+    },
+    "en": {
+      "title": "Photo and video gallery — CENIV",
+      "description": "Explore CENIV’s studio, creative work and community in photos and videos."
+    },
+    "ar": {
+      "title": "معرض الصور والفيديو — سينيف",
+      "description": "اكتشف استوديو سينيف وأعمالها الإبداعية ومجتمعها بالصور والفيديو."
+    }
+  },
+  "/mentions-legales": {
+    "fr": {
+      "title": "Mentions légales — CENIV",
+      "description": "Consultez les informations sur l’éditeur et l’hébergement du site CENIV, ainsi que les coordonnées de contact."
+    },
+    "en": {
+      "title": "Legal notice — CENIV",
+      "description": "Find information about the CENIV website publisher, hosting and contact details."
+    },
+    "ar": {
+      "title": "الإشعارات القانونية — سينيف",
+      "description": "اطّلع على معلومات ناشر موقع سينيف والاستضافة وبيانات التواصل."
+    }
+  },
+  "/politique-editoriale": {
+    "fr": {
+      "title": "Politique éditoriale — CENIV",
+      "description": "Consultez les principes, les standards de publication et le contact éditorial de CENIV."
+    },
+    "en": {
+      "title": "Editorial policy — CENIV",
+      "description": "Read CENIV’s editorial principles, publication standards and contact details."
+    },
+    "ar": {
+      "title": "السياسة التحريرية — سينيف",
+      "description": "اطّلع على مبادئ سينيف التحريرية ومعايير النشر وبيانات التواصل."
+    }
+  }
+}
