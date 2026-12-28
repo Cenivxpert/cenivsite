@@ -1,0 +1,67 @@
+name: CENIV mobile comparison
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/lighthouse-compare.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build both revisions
+        run: |
+          for revision in baseline candidate; do
+            (cd "$revision" && npm ci && npm run build && cp dist/_seo/home-fr.html dist/index.html)
+          done
+          npm install --prefix /tmp/ceniv-lighthouse --no-save --package-lock=false lighthouse@13.9.1
+      - name: Measure both revisions on the same runner
+        run: |
+          mkdir -p reports
+          export CHROME_PATH="$(command -v google-chrome)"
+          for revision in baseline candidate; do
+            python -m http.server 4173 --bind 127.0.0.1 --directory "$revision/dist" >/tmp/ceniv-server.log 2>&1 &
+            server=$!
+            trap 'kill "$server" 2>/dev/null || true' EXIT
+            for i in $(seq 1 20); do curl -fsS 'http://127.0.0.1:4173/?lang=fr' -o /dev/null && break; sleep 1; done
+            for i in 1 2 3; do
+              /tmp/ceniv-lighthouse/node_modules/.bin/lighthouse 'http://127.0.0.1:4173/?lang=fr' \
+                --chrome-flags='--headless --no-sandbox --disable-dev-shm-usage' \
+                --only-categories=performance,accessibility,best-practices,seo \
+                --output=json --output-path="reports/$revision-$i.json" --quiet
+            done
+            kill "$server"
+            wait "$server" 2>/dev/null || true
+            trap - EXIT
+          done
+      - name: Compare lab medians (local static hosting, not Vercel)
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          const median = a => [...a].sort((x,y)=>x-y)[1];
+          for (const revision of ['baseline','candidate']) {
+            const reports = [1,2,3].map(i=>JSON.parse(readFileSync(`reports/${revision}-${i}.json`,'utf8')));
+            if (reports.some(r=>r.runtimeError)) throw Error('Lighthouse runtime error');
+            console.log('MEDIAN', JSON.stringify({revision,
+              categories:Object.fromEntries(Object.keys(reports[0].categories).map(k=>[k,median(reports.map(r=>Math.round(r.categories[k].score*100)))])),
+              metrics:Object.fromEntries(['first-contentful-paint','largest-contentful-paint','cumulative-layout-shift','total-blocking-time','speed-index','total-byte-weight'].map(k=>[k,median(reports.map(r=>r.audits[k]?.numericValue??null))]))
+            }));
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-local-comparison
+          path: reports
+          retention-days: 14

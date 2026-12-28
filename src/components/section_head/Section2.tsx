@@ -1,7 +1,7 @@
 // src/components/section_head/Section2.tsx
 
-import { useEffect, useState, useRef } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 
 import { useSiteLanguage } from "../../hooks/useSiteLanguage";
@@ -10,32 +10,41 @@ export default function Section2() {
   const { locale, localizedPath } = useSiteLanguage();
   const english = locale === "en";
   const arabic = locale === "ar";
-  // Parallax dynamique
-  const [bgPos, setBgPos] = useState(0);
-  const sectionRef = useRef<HTMLElement>(null);
-
+  const backgroundRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
   useEffect(() => {
+    const layer = backgroundRef.current;
+    if (!layer || reducedMotion) return;
+    let frame = 0;
     const handleScroll = () => {
-      // Parallax speed ajustable: 0.4 = effet visible mais subtil
-      setBgPos(window.scrollY * 0.4);
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        layer.style.backgroundPosition = `center ${window.scrollY * 0.4}px`;
+        frame = 0;
+      });
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+      layer.style.backgroundPosition = "center 0px";
+    };
+  }, [reducedMotion]);
 
   return (
     <section
-      ref={sectionRef}
       className="relative w-full min-h-[clamp(18rem,42svh,28rem)] lg:min-h-[clamp(23rem,55svh,35rem)] xl:min-h-screen flex items-center justify-center overflow-hidden"
     >
       {/* Background image + Overlay + Parallax */}
       <div
+        ref={backgroundRef}
         className="absolute inset-0 w-full h-full"
         style={{
           backgroundImage:
             "url('https://r.mobirisesite.com/1844272/assets/images/g2d0682af82af162c67166596daa8-h_mfpw9mng.jpg')",
           backgroundSize: "cover",
-          backgroundPosition: `center ${bgPos}px`,
+          backgroundPosition: "center 0px",
           zIndex: 0,
         }}
       />

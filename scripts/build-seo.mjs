@@ -30,6 +30,7 @@ for (const [path, page] of Object.entries(pages)) {
         'image:type': 'image/jpeg', 'image:width': '1200', 'image:height': '1200', site_name: 'CENIV',
       }).map(([key, value]) => `<meta ${helmet} property="og:${key}" content="${escape(value)}">`),
       `<meta ${helmet} name="twitter:card" content="summary_large_image">`,
+      ...(locale !== 'ar' ? ['<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/merriweather-5.woff2" crossorigin>'] : []),
       ...(path === '/' ? [
         '<link rel="preload" as="image" href="/assets/image/ceniv-banner-mobile.webp" media="(max-width: 1023px)" fetchpriority="high">',
         '<link rel="preload" as="image" href="/assets/image/ceniv-banner-desktop.webp" media="(min-width: 1024px)" fetchpriority="high">',

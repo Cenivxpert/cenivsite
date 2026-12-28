@@ -63,28 +63,28 @@ export default function Header() {
 
   const delayAutoplay = () => setResumeAt(Date.now() + 15000);
 
-  const [bgPos, setBgPos] = useState(0);
-  const headerRef = useRef<HTMLElement>(null);
+  const backgroundRef = useRef<HTMLDivElement>(null);
 
-  // --- EFFET PARALLAX DYNAMIQUE AVEC CLEANUP SÉCURISÉ ---
+  // Keep the parallax effect without re-rendering every homepage section on scroll.
   useEffect(() => {
-    let ticking = false;
-    
+    const layer = backgroundRef.current;
+    if (!layer || reducedMotion) return;
+    let frame = 0;
     const handleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          setBgPos(window.scrollY * 0.4);
-          ticking = false;
-        });
-        ticking = true;
-      }
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        layer.style.backgroundPosition = `center ${window.scrollY * 0.4}px`;
+        frame = 0;
+      });
     };
-    
     window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+      layer.style.backgroundPosition = "center 0px";
     };
-  }, []);
+  }, [reducedMotion]);
 
   // --- EMBLA CAROUSEL AVEC CLEANUP ROBUSTE ---
   useEffect(() => {
@@ -112,7 +112,7 @@ export default function Header() {
   }, [emblaApi]);
 
   return (
-    <header ref={headerRef} className="relative min-h-screen w-full overflow-clip md:overflow-hidden">
+    <header className="relative min-h-screen w-full overflow-clip md:overflow-hidden">
       {/* Overlay */}
       <div className="absolute inset-0 bg-[#001822] opacity-80 z-5"></div>
       
@@ -123,6 +123,7 @@ export default function Header() {
 
 {/* Background image + overlay olive + PARALLAX dynamique */}
       <div
+        ref={backgroundRef}
         className="
           absolute inset-0 w-full h-full
           bg-mobile-ceniv bg-contain
@@ -131,7 +132,7 @@ export default function Header() {
           bg-center bg-no-repeat
         "
         style={{
-          backgroundPosition: `center ${bgPos}px`
+          backgroundPosition: "center 0px"
         }}
       >
         <div className="absolute inset-0 bg-gradient-to-br from-[#001822] via-[#002a3a] to-[#001822] opacity-40"></div>
@@ -141,7 +142,7 @@ export default function Header() {
       <div className="relative z-10 flex flex-col items-center justify-center lg:min-h-screen pt-6 lg:pt-8 pb-4">
         {/* Logo */}
         <motion.img
-          src="/assets/image/ceniv-chameleon-header.webp"
+          src="/assets/image/ceniv-chameleon-header-360.webp"
           alt="Logo CENIV"
           className="mx-auto mb-7 mt-16 lg:mb-16 lg:mt-32 w-28 h-28 object-cover"
           initial={{ scale: 0.9, opacity: 0 }}
@@ -174,7 +175,7 @@ export default function Header() {
               {universeSlides.map((slide, index) => (
                 <div key={slide.name} aria-hidden={index !== currentIndex} className="min-w-0 flex-[0_0_91%] pr-2 sm:flex-[0_0_100%] sm:pr-0">
                   <article className="relative isolate flex h-full min-h-44 items-end overflow-hidden rounded-2xl border px-4 pb-3 pt-14 sm:min-h-48 sm:px-6 sm:pb-4" style={{ backgroundColor: slide.background, borderColor: `${slide.accent}90` }}>
-                    <img src={slide.image} alt="" draggable={false} loading={index === 0 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-top" />
+                    <img src={slide.image} srcSet={slide.name === "Ceniv Blog" ? "/assets/image/ceniv-actu-blog-800.webp 800w, /assets/image/ceniv-actu-blog-1200.webp 1200w, /assets/image/ceniv-actu-blog.webp 1900w" : undefined} sizes={slide.name === "Ceniv Blog" ? "(max-width: 639px) 90vw, 640px" : undefined} alt="" draggable={false} loading={index === 0 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-top" />
                     <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#001822]/5 via-[#001822]/85 to-[#001822]" />
                     <div className="min-w-0 text-white">
                       <div aria-hidden="true" className="mb-2 h-0.5 w-9 rounded-full" style={{ backgroundColor: slide.accent }} />
