@@ -71,7 +71,7 @@
       "destination": "/_seo/:page-fr.html"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/:page(contact-pro|social-links-large|section[1-9]|section1[0-8])",
       "destination": "/_spa.html"
     }
   ],
