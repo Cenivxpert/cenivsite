@@ -1,0 +1,50 @@
+{
+  "home": {
+    "fr": "CENIV, à Marrakech : digital, créations multimédia, médias et outils numériques pour la diaspora africaine.",
+    "en": "CENIV in Marrakech: digital services, multimedia creations, media and digital tools for the African diaspora.",
+    "ar": "CENIV في مراكش: خدمات رقمية وإبداعات متعددة الوسائط وإعلام وأدوات رقمية للجاليات الأفريقية."
+  },
+  "branch": {
+    "fr": "Six pôles réunissant communication digitale, design graphique, création multimédia, édition numérique, médias et outils pour les réseaux sociaux.",
+    "en": "Six activities spanning digital communication, graphic design, multimedia creation, digital publishing, media and social media tools.",
+    "ar": "ستة مجالات تجمع التواصل الرقمي والتصميم الجرافيكي والإبداع متعدد الوسائط والنشر الرقمي والإعلام وأدوات شبكات التواصل الاجتماعي."
+  },
+  "activities": [
+    {
+      "name": "Ceniv Blog",
+      "fr": "En préparation : conseils et ressources pour la diaspora africaine sur les études, l’emploi, l’entrepreneuriat et les opportunités professionnelles.",
+      "en": "In development: advice and resources for the African diaspora on education, employment, entrepreneurship and career opportunities.",
+      "ar": "قيد الإعداد: نصائح وموارد للجاليات الأفريقية حول الدراسة والعمل وريادة الأعمال والفرص المهنية."
+    },
+    {
+      "name": "Ceniv News",
+      "fr": "Actualités de la diaspora africaine, de l’Afrique de l’Ouest et de l’Afrique centrale : informations locales, internationales et communautaires.",
+      "en": "African diaspora, West African and Central African news: local, international and community stories.",
+      "ar": "أخبار الجاليات الأفريقية وغرب ووسط أفريقيا: أخبار محلية ودولية ومجتمعية."
+    },
+    {
+      "name": "Ceniv Édition",
+      "fr": "Édition numérique et guides digitaux pour voyager au Maroc, découvrir Marrakech, organiser ses événements et préparer ses projets.",
+      "en": "Digital publishing and travel guides for Morocco and Marrakech, event planning and personal projects.",
+      "ar": "نشر رقمي وأدلة إلكترونية للسفر في المغرب واكتشاف مراكش وتنظيم المناسبات والتخطيط للمشاريع."
+    },
+    {
+      "name": "CENIV TV",
+      "fr": "Création de contenus multimédias : vidéos, podcasts audio et vidéo, actualités, motivation et divertissement pour la diaspora africaine.",
+      "en": "Multimedia content creation: videos, audio and video podcasts, news, motivation and entertainment for the African diaspora.",
+      "ar": "إنتاج محتوى متعدد الوسائط: فيديوهات وبودكاست صوتي ومرئي وأخبار وتحفيز وترفيه للجاليات الأفريقية."
+    },
+    {
+      "name": "Ceniv Albeta Design",
+      "fr": "Design graphique, branding, identité visuelle, création de logos et supports multimédias, web design, création de sites web et communication digitale sur les réseaux sociaux.",
+      "en": "Graphic design, branding, visual identity, logo and multimedia design, web design, website creation and digital communication on social media.",
+      "ar": "تصميم جرافيكي وبناء الهوية البصرية وتصميم الشعارات والوسائط المتعددة وتصميم وإنشاء المواقع والتواصل الرقمي عبر شبكات التواصل الاجتماعي."
+    },
+    {
+      "name": "Ceniv Pulse",
+      "fr": "Assistant numérique pour l’audit et la gestion des réseaux sociaux, le marketing digital et l’analyse de la présence en ligne.",
+      "en": "Digital assistant for social media audits and management, digital marketing and online presence analysis.",
+      "ar": "مساعد رقمي لتدقيق وإدارة شبكات التواصل الاجتماعي والتسويق الرقمي وتحليل الحضور على الإنترنت."
+    }
+  ]
+}

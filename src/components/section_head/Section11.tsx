@@ -138,7 +138,7 @@ export default function Section11() {
       <div ref={trackRef} className="activity-gallery__track" data-paused={selected !== null}>
         {[false, true].map((duplicate) => (
           <div className="activity-gallery__group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
-            {order.map(([slug, activity, french, englishCaption, arabicCaption], index) => {
+            {order.map(([slug, activity, french, englishCaption, arabicCaption]) => {
               const { name, color } = activities[activity];
               const caption = arabic ? arabicCaption : english ? englishCaption : french;
               return (
@@ -153,7 +153,7 @@ export default function Section11() {
                   onClick={() => setSelected((current) => current === slug ? null : slug)}
                 >
                   <img src={`/activity-gallery/${slug}.webp`} alt="" draggable={false} width="1200" height={activity === "pulse" ? 900 : 675}
-                    loading={index < 4 && !duplicate ? "eager" : "lazy"} decoding="async" />
+                    loading="lazy" decoding="async" />
                   <span dir={arabic ? "rtl" : "ltr"} className="activity-gallery__text">
                     <strong style={{ color }}>{name}</strong>
                     <span className="activity-gallery__caption" id={duplicate ? undefined : `activity-gallery-${slug}`}>

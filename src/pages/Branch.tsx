@@ -1,4 +1,6 @@
 import { activities } from "../data/activities";
+import activitySeo from "../data/activity-seo.json";
+import seoPages from "../seo-pages.json";
 import { useSiteLanguage } from "../hooks/useSiteLanguage";
 // src/pages/Branch.tsx
 import React from "react";
@@ -179,14 +181,6 @@ const arabicDetails: Record<string, string> = {
   "Open Pulse": "افتح Pulse"
 };
 
-const arabicDescriptions: Record<string, string> = {
-  "Ceniv News": "أخبار الجاليات الأفريقية وبلدانها الأصلية.",
-  "Ceniv Édition": "أدلّة رقمية للسفر واكتشاف الوجهات.",
-  "CENIV TV": "فيديوهات وقصص عن الجاليات الأفريقية.",
-  "Ceniv Albeta Design": "تصميم بصري وهوية إبداعية.",
-  "Ceniv Pulse": "مساعد لإدارة شبكات التواصل وتحليل الأداء.",
-};
-
 const activityThemes = [
   { name: "Ceniv Blog", actionFr: "", actionEn: "", background: "#13142e", accent: "#7c4fe0", frame: "#201b42" },
   { name: "Ceniv News", actionFr: "Lire les actualités", actionEn: "Read the news", background: "#271e11", accent: "#c48a27", frame: "#352616" },
@@ -233,9 +227,8 @@ export default function Branch() {
   return (
     <>
       <Helmet>
-        <title>{arabic ? "الأنشطة" : english ? "Activities" : "Activités"} | CENIV</title>
-        <meta name="description" content={arabic ? "تعرّف على أنشطة CENIV الإعلامية والإبداعية." : english ? "Explore CENIV’s media and creative activities." : "Découvrez les activités médias et créatives de CENIV."} />
-        <meta name="keywords" content="CENIV, branches, pages, médias, design, communication, diaspora" />
+        <title>{seoPages["/branch"][locale].title}</title>
+        <meta name="description" content={seoPages["/branch"][locale].description} />
       </Helmet>
       <Navbar />  
 
@@ -248,7 +241,7 @@ export default function Branch() {
               {arabic ? "أنشطتنا" : english ? "Our Activities" : "Nos activités"}
             </h1>
             <p className="text-base sm:text-lg lg:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              {arabic ? "تعرّف على أنشطة CENIV الستة." : english ? "Explore the six activities of CENIV." : "Découvrez les six activités de CENIV."}
+              {activitySeo.branch[locale]}
             </p>
           </div>
 
@@ -282,11 +275,7 @@ export default function Branch() {
                     <span aria-hidden="true" className="mb-2 h-0.5 w-9 rounded-full" style={{ backgroundColor: accent }} />
                     <h2 id={titleId} className="font-serif text-2xl font-bold italic text-white md:text-4xl">{activity.name}</h2>
                     <p className="mt-2 text-base leading-relaxed text-white/90 sm:text-lg">
-                      {activity.name === "Ceniv Blog"
-                        ? arabic ? "موارد للجاليات الأفريقية حول الدراسة والعمل وريادة الأعمال." : english
-                          ? "Resources for the African diaspora on studying, working and starting a business."
-                          : "Des ressources pour la diaspora africaine sur les études, l’emploi et la création d’activité."
-                        : arabic ? arabicDescriptions[name] ?? activity.fr : english ? activity.en : activity.fr}
+                      {activitySeo.activities.find((entry) => entry.name === activity.name)?.[locale] ?? (english ? activity.en : activity.fr)}
                     </p>
                     {activity.url ? (
                       <a className="mt-5 inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#15172e] shadow-md hover:bg-[#ba4b0bce] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href={activity.url}>

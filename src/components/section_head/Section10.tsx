@@ -77,7 +77,7 @@ export default function Section10() {
                 </div>
                 <div className="item-img relative">
                   <div className="image-wrap">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={card.img}
                       alt={translate(card.title)}
                       className="w-full object-cover"

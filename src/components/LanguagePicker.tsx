@@ -48,7 +48,7 @@ export default function LanguagePicker() {
         }
       `}</style>
       <button ref={activeButton} type="button" aria-expanded={expanded} aria-controls={optionsId}
-        aria-label={`${labels[locale]} · ${names[locale]}`}
+        aria-label={`${locale.toUpperCase()} · ${labels[locale]} · ${names[locale]}`}
         data-language-arrival={!expanded ? selectedSide : undefined}
         onAnimationEnd={() => setSelectedSide(null)}
         onClick={() => { setSelectedSide(null); setExpanded(value => !value); }}
@@ -58,7 +58,7 @@ export default function LanguagePicker() {
       </button>
       <div id={optionsId} aria-hidden={!expanded}>
         {alternatives.map((language, side) => (
-          <Link key={language} to={languageUrl(language)} lang={language} aria-label={names[language]} tabIndex={expanded ? 0 : -1}
+          <Link key={language} to={languageUrl(language)} lang={language} aria-label={`${language.toUpperCase()} · ${names[language]}`} tabIndex={expanded ? 0 : -1}
             onClick={() => {
               changeLanguage(language);
               setSelectedSide(side === 0 ? "left" : "right");

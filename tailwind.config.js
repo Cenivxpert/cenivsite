@@ -10,9 +10,9 @@ export default {
         'desktop': '1280px',
       },
       backgroundImage: {
-        'mobile-ceniv': "url('/assets/image/bannière-overlay-cenivsite-mobile2.png')",
-        'tablet-ceniv': "url('/assets/image/bannière-overlay-cenivsite-mobile2.png')", // Même image pour tablette
-        'desktop-ceniv': "url('/assets/image/bannière-overlay-cenivsite4.jpg')",
+        'mobile-ceniv': "url('/assets/image/ceniv-banner-mobile.webp')",
+        'tablet-ceniv': "url('/assets/image/ceniv-banner-mobile.webp')", // Même image pour tablette
+        'desktop-ceniv': "url('/assets/image/ceniv-banner-desktop.webp')",
       },
       colors: {
         ceniv: {
