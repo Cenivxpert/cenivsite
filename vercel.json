@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "ceniv.vercel.app"
+        }
+      ],
+      "destination": "https://cenivxpert.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
