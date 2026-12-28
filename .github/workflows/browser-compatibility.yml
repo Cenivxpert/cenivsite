@@ -1,0 +1,77 @@
+name: Browser compatibility
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm install --prefix /tmp/ceniv-browser --no-save --package-lock=false playwright@1.55.1
+      - run: /tmp/ceniv-browser/node_modules/.bin/playwright install --with-deps ${{ matrix.engine }}
+      - name: Start local site
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/ceniv-preview.log 2>&1 &
+          for i in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/ceniv-preview.log
+          exit 1
+      - name: Check 24 localized routes at desktop and mobile widths
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium, firefox, webkit } from '/tmp/ceniv-browser/node_modules/playwright/index.mjs';
+          import assert from 'node:assert/strict';
+          import { readFile } from 'node:fs/promises';
+          const routes = JSON.parse(await readFile('src/seo-pages.json', 'utf8'));
+          const engine = process.env.ENGINE;
+          const browser = await ({ chromium, firefox, webkit })[engine].launch();
+          let passing = 0;
+          try {
+            for (const viewport of [{width:1440,height:900},{width:390,height:844}]) {
+              const context = await browser.newContext({ viewport });
+              const page = await context.newPage();
+              for (const path of Object.keys(routes)) {
+                for (const locale of ['fr','en','ar']) {
+                  const url = 'http://127.0.0.1:4173' + path + '?lang=' + locale;
+                  try {
+                    assert.equal((await page.goto(url, { waitUntil: 'domcontentloaded' })).status(), 200);
+                    await page.locator('#ceniv-page').waitFor({state:'visible'});
+                    await page.waitForFunction(({locale,path}) =>
+                      document.documentElement.lang === locale &&
+                      document.documentElement.dir === (locale === 'ar' ? 'rtl' : 'ltr') &&
+                      document.querySelector('link[rel="canonical"]')?.getAttribute('href') === 'https://cenivxpert.com' + path + '?lang=' + locale,
+                      {locale,path});
+                    assert.equal(await page.locator('link[rel="canonical"]').count(), 1);
+                    assert.equal(await page.locator('link[rel="alternate"][hreflang]').count(), 4);
+                    assert.ok(await page.locator('#ceniv-page').evaluate(el => el.innerText.trim().length > 30));
+                    const bounds = await page.evaluate(() => ({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+                    assert.ok(bounds.scroll <= bounds.client + 2, 'horizontal overflow ' + JSON.stringify(bounds));
+                    console.log('PASS', engine, viewport.width, path, locale);
+                    passing++;
+                  } catch (error) {
+                    throw new Error(engine + ' ' + viewport.width + ' ' + path + ' ' + locale, { cause:error });
+                  }
+                }
+              }
+              await context.close();
+            }
+            assert.equal(passing, 48);
+          } finally { await browser.close(); }
+          JS

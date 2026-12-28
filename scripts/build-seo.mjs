@@ -30,10 +30,24 @@ for (const [path, page] of Object.entries(pages)) {
       }).map(([key, value]) => `<meta ${helmet} property="og:${key}" content="${escape(value)}">`),
       `<meta ${helmet} name="twitter:card" content="summary_large_image">`,
     ].join('\n    ');
+    // Provide useful, equivalent page content even when JavaScript cannot execute.
+    // React replaces this initial content during mount (no extra hidden text).
+    const navLabel = { fr: 'Pages CENIV', en: 'CENIV pages', ar: 'صفحات سينيف' }[locale];
+    const navigation = Object.entries(pages).filter(([target]) => target !== path)
+      .map(([target, entry]) => `<li><a href="${escape(url(target, locale))}">${escape(entry[locale].title)}</a></li>`).join('');
+    const fallback = `<main style="max-width:60rem;margin:2rem auto;padding:1rem"><h1>${escape(title)}</h1><p>${escape(description)}</p><nav aria-label="${navLabel}"><ul>${navigation}</ul></nav><nav aria-label="Languages"><a href="${escape(url(path, 'fr'))}" lang="fr">Français</a> · <a href="${escape(url(path, 'en'))}" lang="en">English</a> · <a href="${escape(url(path, 'ar'))}" lang="ar">العربية</a></nav></main>`;
+    const structuredData = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'Organization', '@id': origin + '/#organization', name: 'CENIV', url: origin + '/' },
+        { '@type': 'WebSite', '@id': origin + '/#website', name: 'CENIV', url: origin + '/', publisher: { '@id': origin + '/#organization' }, inLanguage: locales },
+      ],
+    }).replaceAll('<', '\\u003c');
     const html = template
       .replace(/<html lang="fr">/, `<html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}">`)
       .replace(/^\s*<meta (?:name="(?:description|twitter:card)"|property="og:[^"]+")[^>]*>/gm, '')
-      .replace(/<title>[^<]*<\/title>/, head);
+      .replace(/<title>[^<]*<\/title>/, head + '\n    <script type="application/ld+json">' + structuredData + '</script>')
+      .replace('<div id="root"></div>', `<div id="root">${fallback}</div>`);
     await writeFile(`dist/_seo/${path === '/' ? 'home' : path.slice(1)}-${locale}.html`, html);
     entries.push(`  <url>\n    <loc>${escape(canonical)}</loc>\n${links.map(([lang,href]) =>
       `    <xhtml:link rel="alternate" hreflang="${lang}" href="${escape(href)}"/>`).join('\n')}\n  </url>`);
