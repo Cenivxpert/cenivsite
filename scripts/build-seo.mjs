@@ -48,7 +48,12 @@ ${entries.join('\n')}
 
 // Let the localized Vercel rewrites handle the root URL before the SPA fallback.
 if (process.argv.includes('--vercel')) {
-  const fallback = template.replace(/^\s*<meta (?:name="(?:description|twitter:card)"|property="og:[^"]+")[^>]*>/gm, '');
+  const fallback = template
+    .replace(/^\s*<meta (?:name="(?:description|twitter:card)"|property="og:[^"]+")[^>]*>/gm, '')
+    .replace(/<title>[^<]*<\/title>/, `<title>CENIV</title>\n    <meta ${helmet} name="robots" content="noindex,follow">`);
   await writeFile('dist/_spa.html', fallback);
+  // Vercel serves this file with an HTTP 404 for unmatched non-API requests.
+  // The React router keeps the existing localized NotFound experience.
+  await writeFile('dist/404.html', fallback.replace('<title>CENIV</title>', '<title>Page introuvable | CENIV</title>'));
   await unlink('dist/index.html');
 }
