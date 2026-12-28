@@ -1,0 +1,72 @@
+name: CENIV Lighthouse audit
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/lighthouse-audit.yml'
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mobile, desktop]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned Lighthouse
+        run: |
+          npm install --prefix /tmp/ceniv-lighthouse --no-save --package-lock=false lighthouse@13.9.1
+          google-chrome --version
+      - name: Audit published CENIV homepage three times
+        env:
+          DEVICE: ${{ matrix.device }}
+          URL: https://cenivxpert.com/?lang=fr
+        run: |
+          mkdir -p reports
+          export CHROME_PATH="$(command -v google-chrome)"
+          preset=()
+          if [ "$DEVICE" = desktop ]; then preset=(--preset=desktop); fi
+          for i in 1 2 3; do
+            /tmp/ceniv-lighthouse/node_modules/.bin/lighthouse "$URL" "${preset[@]}" \
+              --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --output=json --output-path="reports/$DEVICE-$i.json" --quiet
+          done
+      - name: Print measurements and largest opportunities
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          const device = process.env.DEVICE;
+          const reports = [1,2,3].map(i => JSON.parse(readFileSync(`reports/${device}-${i}.json`, 'utf8')));
+          for (const report of reports) {
+            if (report.runtimeError) throw Error(JSON.stringify(report.runtimeError));
+            console.log('REPORT', JSON.stringify({
+              url:report.finalDisplayedUrl,
+              version:report.lighthouseVersion,
+              categories:Object.fromEntries(Object.entries(report.categories).map(([k,v])=>[k,Math.round(v.score*100)])),
+              metrics:Object.fromEntries(['first-contentful-paint','largest-contentful-paint','cumulative-layout-shift','total-blocking-time','speed-index','interactive','total-byte-weight'].map(k=>[k,report.audits[k]?.numericValue??null])),
+              opportunities:Object.values(report.audits).filter(a=>a.details?.type==='opportunity'&&a.score!==null&&a.score<1).sort((a,b)=>(b.details.overallSavingsMs??0)-(a.details.overallSavingsMs??0)).slice(0,8).map(a=>({id:a.id,title:a.title,display:a.displayValue,ms:a.details.overallSavingsMs,bytes:a.details.overallSavingsBytes})),
+              failedAudits:Object.values(report.audits).filter(a=>a.score!==null&&a.score<1&&a.scoreDisplayMode==='binary').map(a=>({id:a.id,title:a.title}))
+            }));
+          }
+          const median = values => [...values].sort((a,b)=>a-b)[1];
+          console.log('MEDIAN', JSON.stringify({
+            device,
+            categories:Object.fromEntries(Object.keys(reports[0].categories).map(k=>[k,median(reports.map(r=>Math.round(r.categories[k].score*100)))])),
+            metrics:Object.fromEntries(['first-contentful-paint','largest-contentful-paint','cumulative-layout-shift','total-blocking-time','speed-index','total-byte-weight'].map(k=>[k,median(reports.map(r=>r.audits[k]?.numericValue??null))]))
+          }));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-${{ matrix.device }}
+          path: reports
+          retention-days: 14
+          if-no-files-found: warn
