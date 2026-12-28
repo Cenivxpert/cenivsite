@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { FaXTwitter } from "react-icons/fa6";
 import { useSiteLanguage } from "../hooks/useSiteLanguage";
 
-const chameleon = "/assets/ico/ceniv-pulse-chameleon.webp";
+const chameleon = "/assets/ico/ceniv-pulse-chameleon-144.webp";
 const linkStyle = "inline-block py-1 text-white/90 hover:text-[#f3c495] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4";
 
 export default function Footer() {

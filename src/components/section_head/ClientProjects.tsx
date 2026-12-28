@@ -94,7 +94,7 @@ export default function ClientProjects() {
         <div className="client-mobile-stack">
           {views.map((view,index)=><div key={view.key} className={`client-preview client-${view.key}`}><strong>{labels.titles[index]}</strong><Devices index={index} labels={labels}/><span>{labels.captions[index]}</span></div>)}
         </div>
-        <section className="client-campaign"><img src={assets + 'official-holidays-desktop.jpg'} alt={labels.holiday + ' — Rafia Restaurant'} loading="lazy" decoding="async"/><div><p className="client-kicker">{labels.holidayKicker}</p><h4>{labels.holiday}</h4><p>{labels.holidayDescription}</p><a href={rafiaHolidayUrl} target="_blank" rel="noopener noreferrer">{labels.holidayVisit} ↗</a></div></section>
+        <section className="client-campaign"><img src={assets + 'official-holidays-desktop.jpg'} srcSet={`${assets}official-holidays-800.webp 800w, ${assets}official-holidays-desktop.jpg 1348w`} sizes="(max-width: 767px) 90vw, 600px" alt={labels.holiday + ' — Rafia Restaurant'} loading="lazy" decoding="async"/><div><p className="client-kicker">{labels.holidayKicker}</p><h4>{labels.holiday}</h4><p>{labels.holidayDescription}</p><a href={rafiaHolidayUrl} target="_blank" rel="noopener noreferrer">{labels.holidayVisit} ↗</a></div></section>
         <div className="client-actions">
           <ul className="client-tags">{labels.services.map(service=><li key={service}>{service}</li>)}</ul>
           <div className="flex w-full flex-wrap gap-2 md:w-auto">

@@ -13,7 +13,7 @@ const officialChannels = [
   { name: "Ceniv Albeta Design", url: "https://www.facebook.com/CenivAlbetaDesign/", icon: "/assets/ico/icone_réseaux/ico/facebook_logo.ico" },
   { name: "CENIV Official", url: "https://www.instagram.com/ceniv_official/", icon: "/assets/ico/icone_réseaux/ico/instagram_logo_icon_186894.ico" },
   { name: "Ceniv Édition", url: "https://ceniv-editions.cenivxpert.com/", icon: "/assets/ico/ceniv-edition-white.webp" },
-  { name: "Ceniv Pulse", url: "https://ceniv-pulse.cenivxpert.com/", icon: "/assets/ico/ceniv-pulse-chameleon.webp" },
+  { name: "Ceniv Pulse", url: "https://ceniv-pulse.cenivxpert.com/", icon: "/assets/ico/ceniv-pulse-chameleon-144.webp" },
 ];
 
 const channelColors: Record<string, string> = {
@@ -78,6 +78,7 @@ export default function Section12() {
           {/* D R O I T E : IMAGE */}
           <div className="image-wrapper relative -top-2 flex w-full items-start justify-center lg:justify-start">
             <motion.img
+              loading="lazy" decoding="async"
               src="https://r.mobirisesite.com/1844272/assets/images/photo-1470090606874-79e96ff4d3e3.jpeg"
               alt=""
               className="aspect-[3/2] w-[90%] max-w-[560px] rounded-2xl object-cover shadow-lg lg:w-full"
